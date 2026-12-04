@@ -18,32 +18,34 @@
   <meta name="twitter:title" content="Personen">
   <meta name="twitter:description" content="Das öffentliche Archiv der Welt Eldara — Personen, Orte, Fraktionen und die Chroniken der laufenden Kampagnen.">
   <meta name="twitter:image" content="https://stevenschiffmann.github.io/Eldara-Wiki/assets/hero/landing-hero.webp">
-  <link rel="icon" type="image/png" href="https://stevenschiffmann.github.io/Eldara-Wiki/assets/favicon/favicon.png">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/tokens.css?v=8da67ceaa5">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/layout.css?v=8da67ceaa5">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/fantasy.css?v=8da67ceaa5">
-  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/hover-preview.js?v=8da67ceaa5"></script>
+  <link rel="icon" type="image/png" href="https://stevenschiffmann.github.io/Eldara-Wiki/assets/favicon/favicon.png"><script>try{document.documentElement.dataset.theme=localStorage.getItem("eldara-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/tokens.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/layout.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/fantasy.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/stage.css?v=42a7a5a52b"><script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-film")</script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/film.js?v=42a7a5a52b"></script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/hover-preview.js?v=42a7a5a52b"></script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/header.js?v=42a7a5a52b"></script>
   
-<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/compendium.css?v=8da67ceaa5">
-<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/graph.css?v=8da67ceaa5">
+<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/compendium.css?v=42a7a5a52b">
+<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/graph.css?v=42a7a5a52b">
 
 </head>
-<body>
+<body class="">
   <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
 
   <header class="site-header">
     
 <div class="header-bar">
   <a class="brand" href="https://stevenschiffmann.github.io/Eldara-Wiki/">
-    <span class="brand-mark" aria-hidden="true">&#10022;</span>
+    <img class="brand-mark" src="https://stevenschiffmann.github.io/Eldara-Wiki/static/img/siegel-96.webp" alt="" width="48" height="48">
     <span class="brand-lockup">
       <span class="brand-name">Eldara</span>
       <span class="brand-subtitle">Das Archiv</span>
     </span>
   </a>
-  <nav class="main-nav" aria-label="Hauptnavigation">
+  <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
     <ul>
-      <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/">Start</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/welt/">Welt</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/">Personen</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/karten/">Karten</a></li>
@@ -55,7 +57,7 @@
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/charakterschmiede/">Charakterschmiede</a></li>
     </ul>
   </nav>
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/search.css?v=8da67ceaa5">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/search.css?v=42a7a5a52b">
 <div class="site-search" data-search-root data-base-url="https://stevenschiffmann.github.io/Eldara-Wiki/" data-index-url="https://stevenschiffmann.github.io/Eldara-Wiki/search-index.json">
   <form class="search-form" role="search" action="" method="get">
     <label class="visually-hidden" for="site-search-input">Archiv durchsuchen</label>
@@ -68,20 +70,53 @@
        hidden></div>
 </div>
 <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/vendor/flexsearch.bundle.js"></script>
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/search.js?v=8da67ceaa5"></script>
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/search.js?v=42a7a5a52b"></script>
+  <div class="header-tools">
+    <button class="header-tool header-tool--search" type="button" aria-controls="site-search-input"
+            aria-expanded="false" data-toggle="search" hidden>
+      <span class="visually-hidden">Suche öffnen</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="header-tool header-tool--theme" type="button" data-toggle="theme" hidden>
+      <span class="visually-hidden">Hell oder dunkel umschalten</span>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="header-tool header-tool--menu" type="button" aria-controls="main-nav"
+            aria-expanded="false" data-toggle="menu" hidden>
+      <span class="visually-hidden">Menü</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </div>
     
     
   </header>
 
   <main id="main-content" class="site-main ">
+<div class="stage" aria-hidden="true">
+  <img class="stage-poster" src="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/galerie.webp" alt=""
+       width="1280" height="720" fetchpriority="high" decoding="async">
+  <video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" data-loop-watch=".page-head"
+         data-loop="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/galerie.mp4"></video>
+  <div class="stage-veil"></div>
+</div>
+<header class="page-head page-head--compact">
+  <div class="page-head-inner">
+    <div class="page-head-text">
+      <p class="page-head-kicker">Das Register</p>
+      <h1>Personen</h1>
+      <p class="page-head-lede">Die bekannten Gestalten Eldaras, versammelt in einem Register: wer sie sind, wem sie dienen und ob sie noch leben.</p>
+      
+    </div>
+    
+    
+  </div>
+</header>
+
+    <div class="sheet">
     
 <section class="compendium" data-compendium-root>
-  <header class="compendium-header">
-    <p class="article-category">Personen</p>
-    <h1>Personen</h1>
-    <p class="compendium-intro">Die bekannten Gestalten Eldaras, versammelt in einem Register.</p>
-  </header>
 
   <div class="compendium-toolbar">
     <div class="compendium-filters" data-filter-controls>
@@ -102,7 +137,7 @@
         <div class="compendium-filter-options" data-filter-options="rasse"></div>
       </fieldset>
     </div>
-    <p class="compendium-count" data-filter-count aria-live="polite">28 von 28 Personen</p>
+    <p class="compendium-count" data-filter-count aria-live="polite">31 von 31 Personen</p>
   </div>
 
   
@@ -122,6 +157,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -161,6 +197,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -172,7 +209,7 @@
          data-rasse-label="Unbekannt">
   <a class="npc-card-link" href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/bern-tolly/">
     <div class="npc-card-portrait">
-      <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/placeholders/npc-portrait.svg"
+      <img src="https://stevenschiffmann.github.io/Eldara-Wiki/assets/npcs/bern-tolly.png"
            alt="Porträt von Bern Tolly" loading="lazy" width="768" height="960">
       <div class="npc-card-overlay">
         <h2>Bern Tolly</h2>
@@ -200,6 +237,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -211,7 +249,7 @@
          data-rasse-label="Unbekannt">
   <a class="npc-card-link" href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/berta/">
     <div class="npc-card-portrait">
-      <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/placeholders/npc-portrait.svg"
+      <img src="https://stevenschiffmann.github.io/Eldara-Wiki/assets/npcs/berta.png"
            alt="Porträt von Berta" loading="lazy" width="768" height="960">
       <div class="npc-card-overlay">
         <h2>Berta</h2>
@@ -238,7 +276,48 @@
 
 
 
+<article class="npc-card"
+         data-reveal
+         data-npc-card
+         data-fraktion="unbekannt"
+         data-status="lebend"
+         data-kampagne="unbekannt"
+         data-rasse="goblin"
+         data-fraktion-label="Unbekannt"
+         data-status-label="lebend"
+         data-kampagne-label="Unbekannt"
+         data-rasse-label="Goblin">
+  <a class="npc-card-link" href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/boblin/">
+    <div class="npc-card-portrait">
+      <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/placeholders/npc-portrait.svg"
+           alt="Porträt von Boblin" loading="lazy" width="768" height="960">
+      <div class="npc-card-overlay">
+        <h2>Boblin</h2>
+        <p class="npc-card-role">goblin</p>
+        <div class="npc-card-badges" aria-label="Eigenschaften">
+          
+          <span class="npc-card-badge npc-card-badge--status">lebend</span>
+          <span class="npc-card-badge">Goblin</span>
+        </div>
+      </div>
+    </div>
+  </a>
+</article>
+
+
+
+
+
+
+
+
+
+
+
+
+
 <article class="npc-card npc-card--dead"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="tot"
@@ -277,14 +356,15 @@
 
 
 
-<article class="npc-card"
+<article class="npc-card npc-card--dead"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
-         data-status="lebend"
+         data-status="tot"
          data-kampagne="unbekannt"
          data-rasse="unbekannt"
          data-fraktion-label="Unbekannt"
-         data-status-label="lebend"
+         data-status-label="tot"
          data-kampagne-label="Unbekannt"
          data-rasse-label="Unbekannt">
   <a class="npc-card-link" href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/bram/">
@@ -296,7 +376,7 @@
         <p class="npc-card-role">dorfbewohner</p>
         <div class="npc-card-badges" aria-label="Eigenschaften">
           
-          <span class="npc-card-badge npc-card-badge--status">lebend</span>
+          <span class="npc-card-badge npc-card-badge--status">tot</span>
           
         </div>
       </div>
@@ -317,6 +397,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="axiom-konklave"
          data-status="lebend"
@@ -356,6 +437,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -395,6 +477,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="innerer-zirkel"
          data-status="gefangen"
@@ -434,6 +517,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -472,7 +556,48 @@
 
 
 
+<article class="npc-card"
+         data-reveal
+         data-npc-card
+         data-fraktion="unbekannt"
+         data-status="lebend"
+         data-kampagne="unbekannt"
+         data-rasse="mensch"
+         data-fraktion-label="Unbekannt"
+         data-status-label="lebend"
+         data-kampagne-label="Unbekannt"
+         data-rasse-label="Mensch">
+  <a class="npc-card-link" href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/erwin/">
+    <div class="npc-card-portrait">
+      <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/placeholders/npc-portrait.svg"
+           alt="Porträt von Erwin" loading="lazy" width="768" height="960">
+      <div class="npc-card-overlay">
+        <h2>Erwin</h2>
+        <p class="npc-card-role">knappe</p>
+        <div class="npc-card-badges" aria-label="Eigenschaften">
+          
+          <span class="npc-card-badge npc-card-badge--status">lebend</span>
+          <span class="npc-card-badge">Mensch</span>
+        </div>
+      </div>
+    </div>
+  </a>
+</article>
+
+
+
+
+
+
+
+
+
+
+
+
+
 <article class="npc-card npc-card--dead"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="tot"
@@ -512,6 +637,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -551,6 +677,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -590,6 +717,7 @@
 
 
 <article class="npc-card npc-card--dead"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="tot"
@@ -629,6 +757,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -668,6 +797,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -707,6 +837,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -746,6 +877,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -785,6 +917,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -824,6 +957,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -863,6 +997,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -902,6 +1037,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -913,7 +1049,7 @@
          data-rasse-label="Orc">
   <a class="npc-card-link" href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/orc-anfuehrer/">
     <div class="npc-card-portrait">
-      <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/placeholders/npc-portrait.svg"
+      <img src="https://stevenschiffmann.github.io/Eldara-Wiki/assets/npcs/orc-anfuehrer.png"
            alt="Porträt von Orc-Anführer" loading="lazy" width="768" height="960">
       <div class="npc-card-overlay">
         <h2>Orc-Anführer</h2>
@@ -941,6 +1077,47 @@
 
 
 <article class="npc-card"
+         data-reveal
+         data-npc-card
+         data-fraktion="unbekannt"
+         data-status="lebend"
+         data-kampagne="unbekannt"
+         data-rasse="unbekannt"
+         data-fraktion-label="Unbekannt"
+         data-status-label="lebend"
+         data-kampagne-label="Unbekannt"
+         data-rasse-label="Unbekannt">
+  <a class="npc-card-link" href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/peter/">
+    <div class="npc-card-portrait">
+      <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/placeholders/npc-portrait.svg"
+           alt="Porträt von Peter" loading="lazy" width="768" height="960">
+      <div class="npc-card-overlay">
+        <h2>Peter</h2>
+        <p class="npc-card-role">verhandlungspartner</p>
+        <div class="npc-card-badges" aria-label="Eigenschaften">
+          
+          <span class="npc-card-badge npc-card-badge--status">lebend</span>
+          
+        </div>
+      </div>
+    </div>
+  </a>
+</article>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -980,6 +1157,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="haus-dhor"
          data-status="lebend"
@@ -1019,6 +1197,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -1058,6 +1237,7 @@
 
 
 <article class="npc-card npc-card--dead"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="tot"
@@ -1097,6 +1277,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="innerer-zirkel"
          data-status="lebend"
@@ -1136,6 +1317,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="graue-vollstrecker"
          data-status="lebend"
@@ -1175,6 +1357,7 @@
 
 
 <article class="npc-card"
+         data-reveal
          data-npc-card
          data-fraktion="unbekannt"
          data-status="lebend"
@@ -1211,6 +1394,7 @@
 </section>
 </section>
 
+    </div>
   </main>
 
   
@@ -1223,20 +1407,20 @@
   </button>
   <p class="d20-result" id="d20-result" role="status" aria-live="polite"></p>
 </div>
-<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/atmosphere.css?v=8da67ceaa5">
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/d20.js?v=8da67ceaa5"></script>
+<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/atmosphere.css?v=42a7a5a52b">
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/d20.js?v=42a7a5a52b"></script>
   <p class="footer-meta">Eldara &ndash; Das Archiv von Eldara</p>
   
   
 </footer>
 
   
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/filters.js?v=8da67ceaa5"></script>
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/filters.js?v=42a7a5a52b"></script>
 <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/vendor/d3-force/d3-quadtree.js"></script>
 <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/vendor/d3-force/d3-dispatch.js"></script>
 <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/vendor/d3-force/d3-timer.js"></script>
 <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/vendor/d3-force/d3-force.js"></script>
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/graph.js?v=8da67ceaa5"></script>
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/graph.js?v=42a7a5a52b"></script>
 
 </body>
 </html>

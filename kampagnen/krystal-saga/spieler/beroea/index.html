@@ -18,32 +18,34 @@
   <meta name="twitter:title" content="Beröa">
   <meta name="twitter:description" content="Ein ruhiger elfischer Mönch aus den Wäldern von Varyss, der seine Umgebung aufmerksam beobachtet und versucht, unnötiges Leid zu vermeiden. Beschreibung Beröa ist ein 31 Jahre alter Elf mit schwarzen…">
   <meta name="twitter:image" content="https://stevenschiffmann.github.io/Eldara-Wiki/assets/party/beroea.png">
-  <link rel="icon" type="image/png" href="https://stevenschiffmann.github.io/Eldara-Wiki/assets/favicon/favicon.png">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/tokens.css?v=8da67ceaa5">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/layout.css?v=8da67ceaa5">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/fantasy.css?v=8da67ceaa5">
-  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/hover-preview.js?v=8da67ceaa5"></script>
+  <link rel="icon" type="image/png" href="https://stevenschiffmann.github.io/Eldara-Wiki/assets/favicon/favicon.png"><script>try{document.documentElement.dataset.theme=localStorage.getItem("eldara-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/tokens.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/layout.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/fantasy.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/stage.css?v=42a7a5a52b"><script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-film")</script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/film.js?v=42a7a5a52b"></script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/hover-preview.js?v=42a7a5a52b"></script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/header.js?v=42a7a5a52b"></script>
   
-<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/article.css?v=8da67ceaa5">
-<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/collections.css?v=8da67ceaa5">
+<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/article.css?v=42a7a5a52b">
+<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/collections.css?v=42a7a5a52b">
 
 </head>
-<body>
+<body class="">
   <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
 
   <header class="site-header">
     
 <div class="header-bar">
   <a class="brand" href="https://stevenschiffmann.github.io/Eldara-Wiki/">
-    <span class="brand-mark" aria-hidden="true">&#10022;</span>
+    <img class="brand-mark" src="https://stevenschiffmann.github.io/Eldara-Wiki/static/img/siegel-96.webp" alt="" width="48" height="48">
     <span class="brand-lockup">
       <span class="brand-name">Eldara</span>
       <span class="brand-subtitle">Das Archiv</span>
     </span>
   </a>
-  <nav class="main-nav" aria-label="Hauptnavigation">
+  <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
     <ul>
-      <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/">Start</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/welt/">Welt</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/">Personen</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/karten/">Karten</a></li>
@@ -55,7 +57,7 @@
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/charakterschmiede/">Charakterschmiede</a></li>
     </ul>
   </nav>
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/search.css?v=8da67ceaa5">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/search.css?v=42a7a5a52b">
 <div class="site-search" data-search-root data-base-url="https://stevenschiffmann.github.io/Eldara-Wiki/" data-index-url="https://stevenschiffmann.github.io/Eldara-Wiki/search-index.json">
   <form class="search-form" role="search" action="" method="get">
     <label class="visually-hidden" for="site-search-input">Archiv durchsuchen</label>
@@ -68,7 +70,24 @@
        hidden></div>
 </div>
 <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/vendor/flexsearch.bundle.js"></script>
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/search.js?v=8da67ceaa5"></script>
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/search.js?v=42a7a5a52b"></script>
+  <div class="header-tools">
+    <button class="header-tool header-tool--search" type="button" aria-controls="site-search-input"
+            aria-expanded="false" data-toggle="search" hidden>
+      <span class="visually-hidden">Suche öffnen</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="header-tool header-tool--theme" type="button" data-toggle="theme" hidden>
+      <span class="visually-hidden">Hell oder dunkel umschalten</span>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="header-tool header-tool--menu" type="button" aria-controls="main-nav"
+            aria-expanded="false" data-toggle="menu" hidden>
+      <span class="visually-hidden">Menü</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </div>
     
     
@@ -85,13 +104,20 @@
     
   </header>
 
-  <main id="main-content" class="site-main ">
-    
-<article class="article article--player">
-  <header class="article-header">
-    <p class="article-category">Gefährten</p>
-    <h1>Beröa</h1>
-    
+  <main id="main-content" class="site-main "><div class="stage" aria-hidden="true">
+  <img class="stage-poster" src="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/lager.webp" alt=""
+       width="1280" height="720" fetchpriority="high" decoding="async">
+  <video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" data-loop-watch=".page-head"
+         data-loop="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/lager.mp4"></video>
+  <div class="stage-veil"></div>
+</div>
+<header class="page-head page-head--article">
+  <div class="page-head-inner">
+    <div class="page-head-text">
+      <p class="page-head-kicker">Gefährten</p>
+      <h1>Beröa</h1>
+      
+      
 
 
 
@@ -131,7 +157,23 @@
   
 </dl>
 
-  </header>
+    </div>
+    
+    <div class="page-head-figure">
+
+<div class="infobox-portrait">
+  <img src="https://stevenschiffmann.github.io/Eldara-Wiki/assets/party/beroea.png"
+       alt="Porträt von Beröa" loading="lazy"
+       width="1024" height="1280">
+</div>
+
+</div>
+  </div>
+</header>
+
+    <div class="sheet">
+    
+<article class="article article--player">
 
   <div class="article-layout article-layout--with-rail">
     <div class="article-body">
@@ -181,21 +223,14 @@
 </ul>
 <h2>Bekannte Ereignisse</h2>
 <p>In Session 09 traf Beröa im Rathaus von <a class="wikilink" href="/Eldara-Wiki/orte/gloomfen/">Gloomfen</a> die 89-jährige <a class="wikilink" href="/Eldara-Wiki/personen/berta/">Berta</a>, die ihr Haus durch Regen verloren hatte, und lud sie in den Wachturm ein. Mit Farmer Edd im Norden vereinbarte er einen dreitägigen Zwiebeltest, um zu prüfen, ob Erde aus dem Wald den Ertrag verbessert. Er stellt Kinder für 1 Silber pro Tag ein, Odo für 5 Kupfer.</p>
+<p>In Session 10 trennte sich Beröa auf der Flucht von den anderen und lenkte einen Teil der Goblin-Verfolger in den Wald. Mit einem Feuerwolf aus Druidcraft schüttelte er sie nach rund anderthalb Stunden ab. Nachts rettete er im Mooswald einen verwundeten Holzfäller vor drei Banditen und tötete sie. Der Holzfäller berichtete von einem besetzten Holzfällerlager nahe Nightshire. Später befreite Beröa das Lager und stellte den Holzhandel mit <a class="wikilink" href="/Eldara-Wiki/orte/gloomfen/">Gloomfen</a> besser auf. Er ist jetzt Stufe 4.</p>
+<p>In Session 11 kehrte Beröa nach Monaten mit seinem Verhandlungspartner <a class="wikilink" href="/Eldara-Wiki/personen/peter/">Peter</a> und hundert erhandelten Gold zurück, bot jedem nur eines an und wurde von <a class="wikilink" href="/Eldara-Wiki/kampagnen/krystal-saga/spieler/mr-arnold/">Mr. Arnold</a> und <a class="wikilink" href="/Eldara-Wiki/kampagnen/krystal-saga/spieler/saki-maki/">Saki Maki</a> gefesselt ins Loch unter dem Plumpsklo gesteckt. Er befreite sich mit einem Dolch, entdeckte mit der Gruppe das Verlies unter dem Wachturm und ging dem Kerkerfresser entgegen, den er mit rohem Krokodilfleisch gegen sich aufbrachte. Im Kampf wich er mit Deflect Attacks aus. Er ging bei Berta dem schwarzen Regen nach, nahm Haar und Speichel für eine Phiole mit und erfuhr von einem Dorf im Wald und einem Eingang, den Kinder nicht betreten durften. Er vermittelte Vale als Kunden an <span class="unresolved" title="noch nicht entdeckt">Barnabas</span> für zehn Prozent.</p>
 <hr />
 
     </div>
 
     
     <aside class="article-rail" aria-label="Archivkontext">
-      <div class="infobox">
-
-<div class="infobox-portrait">
-  <img src="https://stevenschiffmann.github.io/Eldara-Wiki/assets/party/beroea.png"
-       alt="Porträt von Beröa" loading="lazy"
-       width="1024" height="1280">
-</div>
-
-</div>
       
       
       <div class="sheet-offer">
@@ -241,6 +276,14 @@
     
     <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-09/">Session 09</a></li>
     
+    <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-10/">Session 10</a></li>
+    
+    <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-11/">Session 11</a></li>
+    
+    <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/mr-arnold/">Mr. Arnold</a></li>
+    
+    <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/saki-maki/">Saki Maki</a></li>
+    
     <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/lore/elarion/">Elarion</a></li>
     
     <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/lore/varyss/">Varyss</a></li>
@@ -250,6 +293,10 @@
     <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/berta/">Berta</a></li>
     
     <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/herbert/">Herbert</a></li>
+    
+    <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/mara/">Mara</a></li>
+    
+    <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/peter/">Peter</a></li>
     
     <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/varlon/">Varlon</a></li>
     
@@ -265,6 +312,7 @@
   </div>
 </article>
 
+    </div>
   </main>
 
   
@@ -277,8 +325,8 @@
   </button>
   <p class="d20-result" id="d20-result" role="status" aria-live="polite"></p>
 </div>
-<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/atmosphere.css?v=8da67ceaa5">
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/d20.js?v=8da67ceaa5"></script>
+<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/atmosphere.css?v=42a7a5a52b">
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/d20.js?v=42a7a5a52b"></script>
   <p class="footer-meta">Eldara &ndash; Das Archiv von Eldara</p>
   
   
@@ -300,7 +348,7 @@
     </div>
   </form>
 </dialog>
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/sheet-gate.js?v=8da67ceaa5"></script>
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/sheet-gate.js?v=42a7a5a52b"></script>
 
 
 </body>

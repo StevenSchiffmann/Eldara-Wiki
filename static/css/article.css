@@ -107,17 +107,21 @@
   max-width: var(--max-width-prose);
 }
 
-/* The lede quote reads as the chronicler's own gloss: a tinted panel rather than a
-   coloured side-stripe, which is the generic callout tell. */
+/* The lede quote reads as the chronicler's own gloss: larger italic between two gilded
+   rules, like a line set apart in a manuscript (no panel, no side-stripe callout). */
 .article-body blockquote {
-  margin: var(--space-4) 0;
-  padding: var(--space-3) var(--space-4);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-base);
-  background: var(--color-bg-alt);
+  margin: var(--space-4) 0 var(--space-5);
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line-gold, var(--color-border));
+  border-bottom: 1px solid var(--line-gold, var(--color-border));
   color: var(--color-ink);
+  font-size: clamp(1.12rem, 1.5vw, 1.28rem);
   font-style: italic;
+  line-height: 1.6;
 }
+
+.article-body blockquote > :last-child { margin-bottom: 0; }
+.article-body blockquote > :first-child { margin-top: 0; }
 
 .article-body a,
 .article-backlinks a {
@@ -138,14 +142,28 @@
 
 .article-rail { display: grid; gap: var(--space-4); }
 
-.infobox,
-.article-rail-context {
+.infobox {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-base);
   padding: var(--space-3);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
+
+/* The rail is a margin note, not a box: a gilded rule and small-capital headings. */
+.article-rail-context {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-gold, var(--color-border));
+}
+
+.article-rail-context h2 {
+  color: var(--color-accent);
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+[data-theme="light"] .article-rail-context h2 { color: #8a5a12; }
 
 .infobox-portrait img {
   width: 100%;
@@ -190,10 +208,8 @@
   border-top: var(--border-width) solid var(--color-border);
 }
 
-.article-rail .article-backlinks h2 {
-  font-size: var(--font-size-lg);
-  margin-bottom: var(--space-3);
-}
+.article-rail .article-backlinks h2 { margin-bottom: var(--space-3); }
+.article-rail-context > :first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 
 .backlinks-list {
   list-style: none;
@@ -205,7 +221,7 @@
 }
 
 .article-rail-section { padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border); }
-.article-rail-section h2 { margin-bottom: var(--space-1); font-size: var(--font-size-lg); }
+.article-rail-section h2 { margin-bottom: var(--space-1); }
 .article-rail-section p { margin: 0; color: var(--color-ink-muted); }
 /* Per-type decoration (a coloured top rule for locations, a side stripe for creatures, a
    box for artifacts) was arbitrary — four different treatments carrying no information the

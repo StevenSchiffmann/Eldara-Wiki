@@ -34,11 +34,12 @@ body {
 
 .header-bar {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) minmax(14rem, 24rem);
+  grid-template-columns: auto minmax(0, 1fr) minmax(12rem, 20rem) auto;
   align-items: center;
+  gap: 0.5rem var(--space-3);
   max-width: var(--max-width-content);
-  padding-top: 0.8rem;
-  padding-bottom: 0.8rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
 }
 
 .brand {
@@ -48,17 +49,14 @@ body {
 }
 
 .brand-mark {
-  display: grid;
-  width: 2.55rem;
-  height: 2.55rem;
-  place-items: center;
-  border: 1px solid var(--color-accent);
-  border-radius: 50%;
-  color: var(--color-accent);
-  font-size: 1.35rem;
-  line-height: 1;
-  box-shadow: inset 0 0 0 3px var(--color-bg), inset 0 0 0 4px var(--color-accent);
+  width: 2.6rem;
+  height: 2.6rem;
+  filter: drop-shadow(0 0.15rem 0.4rem rgba(0, 0, 0, 0.45));
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.brand:hover .brand-mark,
+.brand:focus-visible .brand-mark { transform: rotate(22.5deg); }
 
 .brand-lockup {
   display: grid;
@@ -82,12 +80,11 @@ body {
 
 .main-nav {
   min-width: 0;
-  margin: 0 var(--space-4);
 }
 
 .main-nav ul {
   justify-content: center;
-  gap: 0.15rem 0.8rem;
+  gap: 0.15rem 0.9rem;
 }
 
 .main-nav a {
@@ -95,13 +92,111 @@ body {
   padding: 0.35rem 0.25rem;
   border-bottom: 1px solid transparent;
   color: var(--color-ink-muted);
-  font-size: var(--font-size-sm);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 160ms ease, border-color 160ms ease;
 }
 
 .main-nav a:hover,
 .main-nav a:focus-visible {
   border-color: var(--color-accent);
   color: var(--color-ink);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.header-tool {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.header-tool:hover,
+.header-tool:focus-visible {
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-ink);
+}
+
+.header-tool[hidden] { display: none; }
+
+/* Light shows the moon (switch to dark), dark shows the sun. */
+.header-tool--theme .icon-sun,
+[data-theme="light"] .header-tool--theme .icon-moon { display: none; }
+[data-theme="light"] .header-tool--theme .icon-sun { display: block; }
+
+/* Desktop: everything in one row; the search button and menu are not needed. */
+@media (min-width: 64.01rem) {
+  .header-tool--search,
+  .header-tool--menu { display: none; }
+}
+
+/* Phone and tablet with JS: seal, name and three buttons on one row. Nav and search fold
+   out below on demand and push the page down instead of covering it. */
+@media (max-width: 64rem) {
+  .header-bar.is-enhanced {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .header-bar.is-enhanced .brand { order: 0; }
+  .header-bar.is-enhanced .header-tools { order: 1; }
+
+  .header-bar.is-enhanced .main-nav,
+  .header-bar.is-enhanced .site-search {
+    display: none;
+    grid-column: 1 / -1;
+    order: 2;
+  }
+
+  .header-bar.is-menu-open .main-nav,
+  .header-bar.is-search-open .site-search {
+    display: block;
+    animation: header-unfold 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .header-bar.is-enhanced .main-nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding-bottom: 0.4rem;
+  }
+
+  .header-bar.is-enhanced .main-nav a {
+    display: block;
+    padding: 0.8rem 0.25rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.9rem;
+  }
+
+  .header-bar.is-enhanced .site-search { padding-bottom: 0.4rem; }
+
+  .brand-mark { width: 2.25rem; height: 2.25rem; }
+}
+
+/* Without JS on a narrow screen: the old wrapping header, still complete. */
+@media (max-width: 64rem) {
+  .header-bar:not(.is-enhanced) { grid-template-columns: 1fr; }
+}
+
+@keyframes header-unfold {
+  from { opacity: 0; transform: translateY(-0.4rem); }
+  to   { opacity: 1; transform: none; }
 }
 
 .breadcrumbs {

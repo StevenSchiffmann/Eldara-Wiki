@@ -79,6 +79,14 @@
     "excerpt": "Der Wachturm von Gloomfen war die Base der Gruppe, und wie jede Base brauchte er zuerst einmal Arbeit. Am schlimmsten stand es um das Klo, und dort begann der Tag. Eimer, Preise und ein Weinfass Saki ",
     "title": "Session 09"
   },
+  "kampagnen/krystal-saga/sessions/session-10": {
+    "excerpt": "Die Flucht aus der Südhöhle war noch nicht zu Ende. Hinter der Gruppe rannten die Goblins, und sie waren genauso schnell wie ihre Beute. Ulfgar Eisenherz fehlte, und auf die Frage, wo er sei, kam nur ",
+    "title": "Session 10"
+  },
+  "kampagnen/krystal-saga/sessions/session-11": {
+    "excerpt": "Der Winter war vorbei, und die Gruppe hatte ihn überlebt. Jeder hatte seine Monate gefüllt, so gut es ging. Sevran DVeyl hatte die Händler ersetzt, die am Brunnen gestorben waren, Handelskontakte zu d",
+    "title": "Session 11"
+  },
   "kampagnen/krystal-saga/spieler/beroea": {
     "excerpt": "Beröa Ein ruhiger elfischer Mönch aus den Wäldern von Varyss, der seine Umgebung aufmerksam beobachtet und versucht, unnötiges Leid zu vermeiden. Beschreibung Beröa ist ein 31 Jahre alter Elf mit schw",
     "title": "Beröa"
@@ -255,6 +263,10 @@
     "excerpt": "Berta 89-jährige Einwohnerin von Gloomfen, die ihr Haus durch Regen verlor und nun im Wachturm der Gruppe lebt und kocht. Rolle in Gloomfen Beröa traf Berta im Rathaus und lud sie ein. Sevran begleite",
     "title": "Berta"
   },
+  "personen/boblin": {
+    "excerpt": "Boblin Ein kleiner Goblin aus der Südhöhle, der Sakis Kleider zum Wachturm brachte und der Gruppe verriet, wie es drinnen aussieht. Rolle in der Südhöhle Der Ork-König schickte Boblin mit Sakis Kleidu",
+    "title": "Boblin"
+  },
   "personen/borik-eisenherz": {
     "excerpt": "Borik Eisenherz Ein zwergischer Paladin Moradins, der einen Tiefling-Säugling aus den Trümmern einer überfallenen Karawane zog und ihn als seinen Sohn großzog. Ziehvater von Ulfgar Eisenherz. Beschrei",
     "title": "Borik Eisenherz"
@@ -278,6 +290,10 @@
   "personen/elidran-vox": {
     "excerpt": "Elidran Vox Ein nervöser Gelehrter und ehemaliger Arkanmechaniker, der die Gruppe mit seltsamen Fragen prüft. Hinter seinem zerstreuten Auftreten steckt ein scharfer Verstand und ein tiefes Misstrauen",
     "title": "Elidran Vox"
+  },
+  "personen/erwin": {
+    "excerpt": "Erwin Gorms Sohn aus Gloomfen, der beim Goblin-Überfall seinen Vater verlor und nun Knappe von Mr. Arnold ist. Rolle in Gloomfen Erwin überlebte den Kampf am Brunnen in Gloomfen, bei dem sein Vater Go",
+    "title": "Erwin"
   },
   "personen/gildam-blauschild": {
     "excerpt": "Gildam Blauschild Ein einflussreicher Händler aus Kharvos, der als Gast zum Bankett eingeladen war. Während eines Gnollüberfalls wurden seine Wachen überwältigt; Gildam kam in den Flammen ums Leben. B",
@@ -308,7 +324,7 @@
     "title": "Magdilda"
   },
   "personen/mara": {
-    "excerpt": "Mara Wirtin der Taverne „Zum roten Hirsch“ in Gloomfen, auch Tamara genannt. Rolle in Gloomfen Mara ist 50 Jahre alt und verheiratet. Sie führt den Roten Hirsch, in dem die Gruppe nach dem Erntefest e",
+    "excerpt": "Mara Wirtin der Taverne „Zum roten Hirsch“ in Gloomfen, auch Tamara genannt. Rolle in Gloomfen Mara ist 50 Jahre alt und seit dem Kampf am Brunnen verwitwet. Sie führt den Roten Hirsch, in dem die Gru",
     "title": "Mara"
   },
   "personen/marek-schwarzbart": {
@@ -326,6 +342,10 @@
   "personen/orc-anfuehrer": {
     "excerpt": "Orc-Anführer Anführer der Orcs in der Südhöhle, der dort ein Goblin-Bataillon befehligt und Ulfgar Eisenherz getötet hat. Rolle in der Südhöhle Die Gruppe traf den Anführer hinter einem Gang mit Schie",
     "title": "Orc-Anführer"
+  },
+  "personen/peter": {
+    "excerpt": "Peter Beröas Verhandlungspartner, der mit ihm nach Gloomfen zurückkam und seither für ihn Handel treibt. Rolle in Gloomfen Peter kam in Session 11 mit Beröa zum Wachturm, als dieser nach Monaten zurüc",
+    "title": "Peter"
   },
   "personen/pippin-zwieback": {
     "excerpt": "Pippin Zwieback Besitzer des Arcadium Umbra in Kharvos und Bruder von Nippin Zwieback. Rolle in Kharvos Pippin Zwieback führt das Arcadium Umbra in Kharvos. Sein Bruder Nippin Zwieback betreibt mit de",

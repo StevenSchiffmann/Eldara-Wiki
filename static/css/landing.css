@@ -1,157 +1,277 @@
-/* --- The archive entrance -------------------------------------------------------------
-   One dominant idea per fold: you are standing in the hall, and the chronicle's index is
-   written in the dark beside the light. Everything here serves that single image.
+/* --- The archive entrance (landing) ----------------------------------------------------
+   The one page allowed to be a showpiece (PRODUCT.md, "Startseite"). Two scroll films carry
+   it: walking into the archive, then the book's map turning into the land. Everything is
+   dark regardless of the theme switch: it is a stage, not a reading surface.
 
-   The type sits in the left half of the photograph, which is composed as deep shadow.
-   Parchment-cream on that clears 14:1, so there is no scrim, no glow and no text-shadow
-   crutch — the picture carries the contrast. The previous entrance wrote the title onto a
-   photographed open book: flat type over a receding perspective, on a surface too uneven
-   to reach 4.5:1, with light pools added to rescue it that read as white circles.
+   Without film.js (no JS, reduced motion) every film is a single screen with its poster
+   and the text set statically; nothing is hidden behind the animation.
 --------------------------------------------------------------------------------------- */
 
-.hero {
+/* Shared tokens, the floating header, buttons, reveals and tiles live in stage.css. */
+.page-landing { background: #0d0a07; }
+
+/* The landing stays candlelit even when the reader picked the light theme. */
+.site-main--landing {
+  --color-bg: #17120d;
+  --color-bg-alt: #241b12;
+  --color-surface: #2a2015;
+  --color-ink: #f0e6d2;
+  --color-ink-muted: #bbaa88;
+  --color-accent: #e5a34d;
+  --color-accent-contrast: #17120d;
+  --color-border: #4a3b28;
+  --color-focus: #e5a34d;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: var(--color-ink);
+}
+
+.site-main--landing::before { display: none; }
+
+/* --- Scroll film ----------------------------------------------------------------------- */
+
+.film {
   position: relative;
-  display: grid;
-  align-items: center;
-  min-height: min(100svh, 52rem);
-  /* Full-bleed out of the centred main column. */
-  margin: calc(-1 * clamp(2rem, 5vw, 4rem)) calc(50% - 50vw) clamp(3rem, 8vw, 6rem);
-  overflow: hidden;
   background: #0b0806;
+}
+
+.js-film .film--archiv { height: 330svh; }
+.js-film .film--welt { height: 300svh; }
+
+.film-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
   isolation: isolate;
 }
 
-.hero-scene {
+.film picture { display: contents; }
+
+.film-poster,
+.film-canvas {
   position: absolute;
   inset: 0;
-  z-index: 0;
-}
-
-.hero-image {
+  z-index: -3;
   width: 100%;
   height: 100%;
   max-width: none;
   object-fit: cover;
-  /* Holds the lectern and the light shaft in frame as the viewport narrows. */
-  object-position: 68% center;
-  /* A slow settle inward: the room is still being entered while you read the title.
-     Transform only — the image is never hidden, so a renderer that ignores the animation
-     shows the finished frame rather than nothing. */
-  animation: hero-settle 24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes hero-settle {
-  from { transform: scale(1.075); }
-  to   { transform: scale(1); }
+.film-canvas {
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 700ms ease;
 }
 
-/* The shaft of light, breathing. Sits over the painted beam on the right of the image. */
-.hero-shaft {
+.is-film-ready .film-canvas { opacity: 1; }
+
+.film-veil {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse 26% 68% at 78% 26%,
-    rgba(255, 214, 148, 0.20) 0%,
-    rgba(255, 200, 126, 0.09) 42%,
-    rgba(255, 190, 110, 0) 74%
-  );
-  mix-blend-mode: screen;
+  z-index: -1;
   pointer-events: none;
-  animation: hero-flicker 7s ease-in-out infinite;
+  background:
+    linear-gradient(90deg, rgba(8, 6, 4, calc(0.88 - var(--p, 0) * 0.6)) 0%, rgba(8, 6, 4, calc(0.55 - var(--p, 0) * 0.4)) 34%, rgba(8, 6, 4, 0) 62%),
+    linear-gradient(180deg, rgba(8, 6, 4, 0.7) 0%, rgba(8, 6, 4, 0) 22%, rgba(8, 6, 4, 0) 66%, rgba(8, 6, 4, 0.94) 100%);
 }
 
-/* Irregular on purpose — an even pulse reads as a loading indicator, not a flame. */
-@keyframes hero-flicker {
-  0%,
-  100% { opacity: 0.82; }
-  17%  { opacity: 1; }
-  31%  { opacity: 0.74; }
-  46%  { opacity: 0.95; }
-  58%  { opacity: 0.8; }
-  73%  { opacity: 1; }
-  86%  { opacity: 0.86; }
+/* Even darkening for centred type; it deepens as the land comes into view. */
+.film-veil--even {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(8, 6, 4, calc(0.12 + var(--p, 0) * 0.4)), rgba(8, 6, 4, calc(0.4 + var(--p, 0) * 0.3))),
+    linear-gradient(180deg, #0b0806 0%, rgba(8, 6, 4, 0) 14%, rgba(8, 6, 4, 0) 84%, #0d0a07 100%);
 }
 
-/* Dust caught in the beam: sparse points at different sizes, drifting up through the
-   light. Slow enough that it registers as air, not as animation. */
-.hero-motes {
+/* Background loops inside the films: the hall breathes before the walk begins, the land
+   lives once the map has become it. They fade with the scroll position, never on their own. */
+.film-loop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.film-loop--start.is-playing { opacity: clamp(0, calc(1 - var(--p, 0) * 30), 1); }
+.film-loop--end.is-playing { opacity: clamp(0, calc((var(--p, 0) - 0.94) * 25), 1); }
+
+/* Every other loop on the page fades in over its still once it really runs. */
+.forge-invite-plate video,
+.landing-skyline video,
+.campaign-card-loop {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.forge-invite-plate video.is-playing,
+.landing-skyline video.is-playing,
+.campaign-card-loop.is-playing { opacity: 1; }
+
+.campaign-card-loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dust in the light: sparse points drifting up, slow enough to read as air. */
+.film-motes {
   position: absolute;
   inset: -20% 0 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 72% 18%, rgba(255, 232, 190, 0.55), transparent 60%),
-    radial-gradient(1px 1px at 80% 42%, rgba(255, 232, 190, 0.45), transparent 60%),
-    radial-gradient(1.5px 1.5px at 86% 70%, rgba(255, 226, 178, 0.4), transparent 60%),
-    radial-gradient(1px 1px at 66% 58%, rgba(255, 232, 190, 0.35), transparent 60%),
-    radial-gradient(1.5px 1.5px at 91% 30%, rgba(255, 226, 178, 0.5), transparent 60%),
-    radial-gradient(1px 1px at 76% 84%, rgba(255, 232, 190, 0.3), transparent 60%);
+  z-index: -1;
   pointer-events: none;
-  animation: hero-drift 42s linear infinite;
+  background-image:
+    radial-gradient(1.5px 1.5px at 52% 18%, rgba(255, 232, 190, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 58% 42%, rgba(255, 232, 190, 0.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 46% 70%, rgba(255, 226, 178, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 41% 58%, rgba(255, 232, 190, 0.35), transparent 60%),
+    radial-gradient(1.5px 1.5px at 61% 30%, rgba(255, 226, 178, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 55% 84%, rgba(255, 232, 190, 0.3), transparent 60%),
+    radial-gradient(1px 1px at 72% 64%, rgba(255, 232, 190, 0.3), transparent 60%),
+    radial-gradient(1.5px 1.5px at 34% 36%, rgba(255, 226, 178, 0.35), transparent 60%);
+  animation: motes-drift 42s linear infinite;
 }
 
-@keyframes hero-drift {
+@keyframes motes-drift {
   from { transform: translate3d(0, 0, 0); }
   to   { transform: translate3d(-1.5%, -20%, 0); }
 }
 
-/* Deepens the left for the type and closes the frame top and bottom. */
-.hero-veil {
+/* Text beats: each fades in and out over its own stretch [--a, --b] of the film. */
+.film-beat {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(8, 6, 4, 0.9) 0%, rgba(8, 6, 4, 0.62) 34%, rgba(8, 6, 4, 0) 62%),
-    linear-gradient(180deg, rgba(8, 6, 4, 0.78) 0%, rgba(8, 6, 4, 0) 26%, rgba(8, 6, 4, 0) 68%, rgba(8, 6, 4, 0.92) 100%);
+  display: none;
+  place-items: center;
+  margin: 0;
+  padding: 0 var(--gutter);
+  color: var(--ink-strong);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5.4vw, 4.8rem);
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  text-align: center;
+  text-shadow: 0 0.2rem 2.4rem rgba(0, 0, 0, 0.75);
+  text-wrap: balance;
   pointer-events: none;
+  isolation: isolate;
+  --fade: clamp(0, min(calc((var(--p, 0) - var(--a)) * 12), calc((var(--b) - var(--p, 0)) * 12)), 1);
+  opacity: var(--fade);
+  transform: translate3d(0, calc((1 - var(--fade)) * 1.6rem), 0) scale(calc(0.97 + var(--fade) * 0.03));
 }
 
+.js-film .film-beat { display: grid; }
+
+/* A pool of shadow behind each line, so it reads over the brightest frames. */
+.film-beat::before {
+  position: absolute;
+  inset: 32% 4%;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, rgba(8, 6, 4, 0.62), rgba(8, 6, 4, 0));
+  content: "";
+}
+
+/* --- First film: the hall --------------------------------------------------------------- */
+
 .hero-content {
-  position: relative;
-  z-index: 1;
-  width: min(100% - 2 * clamp(1.25rem, 5vw, 4rem), var(--max-width-content));
+  align-self: center;
+  width: min(100% - 2 * var(--gutter), var(--max-width-content));
   margin-inline: auto;
+  padding-top: 4.5rem;
   color: #f4ecdb;
+}
+
+.js-film .hero-content,
+.js-film .hero-latest {
+  opacity: clamp(0, calc(1 - var(--p, 0) * 6.5), 1);
+  transform: translate3d(0, calc(var(--p, 0) * -14vh), 0);
+}
+
+.js-film .is-past-intro .hero-content,
+.js-film .is-past-intro .hero-latest { visibility: hidden; }
+.js-film .hero-content:focus-within,
+.js-film .hero-latest:focus-visible { opacity: 1; visibility: visible; transform: none; }
+
+.hero-seal {
+  width: clamp(3.25rem, 5vw, 4.5rem);
+  height: auto;
+  margin-bottom: clamp(0.75rem, 2vw, 1.4rem);
+  filter: drop-shadow(0 0 1.2rem rgba(229, 163, 77, 0.35));
+  animation: seal-arrive 1.6s var(--ease-out) both;
+}
+
+@keyframes seal-arrive {
+  from { opacity: 0; transform: rotate(-45deg) scale(0.8); }
+  to   { opacity: 1; transform: none; }
 }
 
 .hero-kicker {
   margin: 0 0 clamp(0.75rem, 1.6vw, 1.4rem);
-  /* A shade lighter than --color-accent: at this size the token itself lands exactly on
-     4.5:1 against the darkest part of the shadow, with no margin for the flicker. */
-  color: #f2c07a;
+  /* A shade lighter than the accent: at this size the token itself sits right on 4.5:1
+     against the darkest shadow, with no margin for the flicker. */
+  color: var(--gold-light);
   font-family: var(--font-display);
   font-size: clamp(0.72rem, 1vw, 0.85rem);
   letter-spacing: 0.42em;
   text-transform: uppercase;
 }
 
-.hero h1 {
+.hero-content h1 {
   max-width: 14ch;
   margin: 0 0 clamp(1rem, 2vw, 1.6rem);
-  color: #f7f0e1;
-  /* Ceiling deliberately under 6rem: the hall behind it should still read as vast. */
-  font-size: clamp(2.7rem, 7.6vw, 5.8rem);
+  color: var(--ink-strong);
+  font-size: clamp(2.7rem, min(7.6vw, 9.5svh), 5.8rem);
   line-height: 1.02;
-  /* Cinzel sets Roman capitals; they need air, not the negative tracking a lowercase
-     display face would want. */
   letter-spacing: 0.015em;
   text-wrap: balance;
 }
 
 .hero-lede {
   max-width: 30ch;
-  margin: 0 0 clamp(1.75rem, 3.5vw, 2.75rem);
-  color: #cdbfa4;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.4rem);
+  color: var(--ink-soft);
   font-size: clamp(1.05rem, 1.5vw, 1.3rem);
   line-height: 1.5;
 }
+
+/* Arrival: title, lede and index rise in one after another. */
+.hero-kicker,
+.hero-content h1,
+.hero-lede,
+.hero-index li,
+.hero-latest {
+  animation: rise-in 1.2s var(--ease-out) both;
+}
+
+.hero-kicker { animation-delay: 150ms; }
+.hero-content h1 { animation-delay: 280ms; }
+.hero-lede { animation-delay: 420ms; }
+.hero-index li:nth-child(1) { animation-delay: 540ms; }
+.hero-index li:nth-child(2) { animation-delay: 610ms; }
+.hero-index li:nth-child(3) { animation-delay: 680ms; }
+.hero-index li:nth-child(4) { animation-delay: 750ms; }
+.hero-index li:nth-child(5) { animation-delay: 820ms; }
+.hero-latest { animation-delay: 950ms; }
 
 /* The index: a hand-ruled table of contents, not a row of buttons. */
 .hero-index ul {
   list-style: none;
   display: grid;
-  gap: 0;
   max-width: 22rem;
   margin: 0;
   padding: 0;
-  border-top: 1px solid rgba(229, 163, 77, 0.28);
+  border-top: 1px solid var(--line-gold);
 }
 
 .hero-index a {
@@ -160,22 +280,21 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: clamp(0.6rem, 1.2vw, 0.85rem) 0;
-  border-bottom: 1px solid rgba(229, 163, 77, 0.28);
+  border-bottom: 1px solid var(--line-gold);
   color: #f0e6d2;
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+  font-size: clamp(1.1rem, 1.9vw, 1.45rem);
   line-height: 1.15;
   text-decoration: none;
-  transition: color 200ms ease, padding-left 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 200ms ease, padding-left 260ms var(--ease-out);
 }
 
-/* The entry steps toward the light and a mark is set beside it. */
 .hero-index a::after {
-  color: var(--color-accent);
+  color: var(--gold);
   content: "\203A";
   opacity: 0;
   transform: translateX(-0.4rem);
-  transition: opacity 200ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 200ms ease, transform 260ms var(--ease-out);
 }
 
 .hero-index a:hover,
@@ -190,120 +309,501 @@
   transform: translateX(0);
 }
 
+/* "What happened last time?" — the most asked question at the table, one tap away.
+   Desktop: a card in the lower right of the hall; phones: its own row under the index. */
+.hero-latest {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(4.5rem, 10svh, 6.5rem);
+  display: grid;
+  gap: 0.2rem;
+  width: min(20rem, 100% - 2 * var(--gutter));
+  padding: 0.85rem 1rem 0.9rem;
+  border: 1px solid var(--line-gold);
+  border-left: 2px solid var(--gold);
+  background: rgba(14, 10, 7, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f0e6d2;
+  text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.hero-latest:hover,
+.hero-latest:focus-visible {
+  background: rgba(30, 21, 13, 0.75);
+  border-color: rgba(229, 163, 77, 0.6);
+}
+
+.hero-latest-kicker {
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero-latest-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.hero-latest-action {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
 .hero-scroll {
   position: absolute;
-  z-index: 1;
-  right: clamp(1.25rem, 5vw, 4rem);
+  right: var(--gutter);
   bottom: clamp(1.1rem, 3vw, 2.2rem);
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  color: #cdbfa4;
+  color: var(--ink-soft);
   font-family: var(--font-display);
   font-size: var(--font-size-sm);
   letter-spacing: 0.16em;
   text-decoration: none;
   text-transform: uppercase;
+  opacity: clamp(0, calc(1 - var(--p, 0) * 8), 1);
 }
 
 .hero-scroll:hover,
-.hero-scroll:focus-visible { color: var(--color-accent); }
+.hero-scroll:focus-visible { color: var(--gold); }
 
-.hero-scroll-arrow {
-  animation: hero-beckon 2.6s ease-in-out infinite;
-}
+.hero-scroll-arrow { animation: beckon 2.6s ease-in-out infinite; }
 
-@keyframes hero-beckon {
+@keyframes beckon {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(0.3rem); }
 }
 
-/* Narrow viewports: cropping the 16:9 frame moves the composed dark half off-screen, so
-   the veil becomes a bottom-up gradient and the type sits over that instead. */
-@media (max-width: 46rem) {
-  .hero {
-    align-items: end;
-    min-height: min(88svh, 40rem);
-    padding-bottom: clamp(3.5rem, 12vw, 5rem);
-  }
+/* --- Second film: the map comes alive ---------------------------------------------------- */
 
-  .hero-image { object-position: 74% center; }
-
-  .hero-veil {
-    background: linear-gradient(180deg, rgba(8, 6, 4, 0.72) 0%, rgba(8, 6, 4, 0.35) 30%, rgba(8, 6, 4, 0.9) 72%, rgba(8, 6, 4, 0.97) 100%);
-  }
-
-  .hero h1,
-  .hero-lede,
-  .hero-index ul { max-width: 100%; }
-
-  .hero-scroll { left: clamp(1.25rem, 5vw, 4rem); right: auto; }
+.film-finale {
+  align-self: center;
+  justify-self: center;
+  width: min(100% - 2 * var(--gutter), 40rem);
+  text-align: center;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-image,
-  .hero-shaft,
-  .hero-motes,
-  .hero-scroll-arrow { animation: none; }
-  /* The shaft still contributes its warmth, just without the breathing. */
-  .hero-shaft { opacity: 0.9; }
-  .hero-index a,
-  .hero-index a::after { transition: none; }
+.js-film .film-finale {
+  --fade: clamp(0, calc((var(--p, 0) - var(--a)) * 7), 1);
+  opacity: var(--fade);
+  transform: translate3d(0, calc((1 - var(--fade)) * 2rem), 0);
+  visibility: hidden;
 }
 
-/* --- Charakterschmiede invite ---------------------------------------------------------
- * The landing page's only outbound call to action. Kept quieter than the campaign cards
- * (no cover art, no shadow) so it reads as a doorway off to one side rather than a sixth
- * chronicle competing with the five real ones.
- */
+.js-film .is-finale .film-finale { visibility: visible; }
+
+.film-finale h2 {
+  margin: 0 0 0.4em;
+  color: var(--ink-strong);
+  font-size: clamp(3.4rem, 12vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0.3rem 3rem rgba(0, 0, 0, 0.7);
+}
+
+.film-finale-lede {
+  max-width: 32ch;
+  margin: 0 auto clamp(1.5rem, 3vw, 2.2rem);
+  color: #e6dac2;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  text-shadow: 0 0.1rem 1.2rem rgba(0, 0, 0, 0.8);
+}
+
+.film-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* --- Shared landing pieces ---------------------------------------------------------------- */
+
+.section-head {
+  max-width: 40rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.section-head h2 {
+  margin: 0 0 0.6rem;
+  color: var(--ink-strong);
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  letter-spacing: 0.02em;
+}
+
+.section-head p:last-child {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+}
+
+/* --- Chapters ------------------------------------------------------------------------------ */
+
+.chapters {
+  width: min(100% - 2 * var(--gutter), 80rem);
+  margin: 0 auto;
+  padding: clamp(5rem, 12vw, 9rem) 0 clamp(4rem, 9vw, 7rem);
+}
+
+.chapter-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+}
+
+.chapter a {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(229, 163, 77, 0.2);
+  border-radius: 3px;
+  background: #120d09;
+  color: #f4ecdb;
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), border-color 300ms ease;
+}
+
+.chapter-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.chapter-media img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  filter: saturate(0.85) brightness(0.78);
+  transform: scale(1.12);
+  transition: filter 500ms ease;
+}
+
+.chapter a::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 6, 4, 0.35) 0%, rgba(8, 6, 4, 0) 30%, rgba(8, 6, 4, 0.2) 55%, rgba(8, 6, 4, 0.92) 100%);
+  content: "";
+}
+
+/* The inner ruled frame of an illuminated page, drawn in on hover. */
+.chapter a::before {
+  position: absolute;
+  inset: 0.55rem;
+  z-index: 1;
+  border: 1px solid rgba(229, 163, 77, 0);
+  content: "";
+  pointer-events: none;
+  transition: border-color 400ms ease, inset 500ms var(--ease-out);
+}
+
+.chapter a:hover,
+.chapter a:focus-visible {
+  border-color: rgba(229, 163, 77, 0.55);
+  box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.55), 0 0 2.5rem rgba(229, 163, 77, 0.12);
+  transform: translateY(-0.4rem);
+}
+
+.chapter a:hover::before,
+.chapter a:focus-visible::before {
+  inset: 0.7rem;
+  border-color: rgba(229, 163, 77, 0.5);
+}
+
+.chapter a:hover .chapter-media img,
+.chapter a:focus-visible .chapter-media img { filter: saturate(1) brightness(0.95); }
+
+.chapter-number {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.2rem;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+}
+
+.chapter-text {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.25rem 1.2rem 1.35rem;
+}
+
+.chapter-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.55vw, 1.45rem);
+  line-height: 1.1;
+}
+
+.chapter-line {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+/* Phone and tablet: the chapters become a row you swipe through. */
+@media (max-width: 56rem) {
+  .chapter-list {
+    grid-template-columns: none;
+    grid-auto-columns: min(68%, 17rem);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .chapter-list::-webkit-scrollbar { display: none; }
+  .chapter { scroll-snap-align: start; }
+}
+
+/* --- Campaigns ----------------------------------------------------------------------------- */
+
+.site-main--landing .campaign-section {
+  width: min(100% - 2 * var(--gutter), 72rem);
+  margin: 0 auto;
+  padding: clamp(5rem, 12vw, 9rem) 0 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.site-main--landing .campaign-section-heading { max-width: none; }
+
+.site-main--landing .campaign-card {
+  aspect-ratio: 16 / 10;
+  border-color: rgba(229, 163, 77, 0.22);
+}
+
+.site-main--landing .campaign-card-cover img { transition: transform 900ms var(--ease-out); }
+
+.site-main--landing .campaign-card:hover img,
+.site-main--landing .campaign-card:focus-visible img { transform: scale(1.05); }
+
+/* --- Charakterschmiede invite -------------------------------------------------------------
+   The landing's one outbound call to action, now a full-width band lit by the forge. */
 
 .forge-invite {
-  max-width: var(--max-width-content);
-  margin: 0 auto var(--space-6);
-  padding: 0 var(--space-3);
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(30rem, 82svh, 46rem);
+  margin: clamp(5rem, 12vw, 9rem) 0 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.forge-invite-media {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+}
+
+.forge-invite-plate {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.12);
+}
+
+.forge-invite-plate img,
+.forge-invite-plate video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 72% center;
+}
+
+.forge-invite::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(10, 7, 5, 0.94) 0%, rgba(10, 7, 5, 0.7) 40%, rgba(10, 7, 5, 0.15) 75%),
+    linear-gradient(180deg, #0d0a07 0%, rgba(13, 10, 7, 0) 18%, rgba(13, 10, 7, 0) 80%, #0d0a07 100%);
+  content: "";
+}
+
+/* Embers rising from the forge. */
+.forge-invite-embers {
+  position: absolute;
+  inset: 0 0 -30%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 62% 80%, rgba(255, 170, 80, 0.9), transparent 60%),
+    radial-gradient(1.5px 1.5px at 70% 60%, rgba(255, 190, 110, 0.8), transparent 60%),
+    radial-gradient(2px 2px at 78% 88%, rgba(255, 150, 60, 0.85), transparent 60%),
+    radial-gradient(1px 1px at 66% 40%, rgba(255, 200, 120, 0.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 84% 52%, rgba(255, 160, 70, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 74% 24%, rgba(255, 200, 120, 0.5), transparent 60%);
+  animation: embers-rise 9s linear infinite;
+}
+
+@keyframes embers-rise {
+  from { transform: translate3d(0, 0, 0); opacity: 1; }
+  to   { transform: translate3d(2%, -30%, 0); opacity: 0.35; }
 }
 
 .forge-invite-body {
-  max-width: var(--max-width-prose);
-  margin: 0 auto;
-  padding: var(--space-4);
-  text-align: center;
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  width: min(100% - 2 * var(--gutter), 72rem);
+  margin-inline: auto;
 }
 
+.forge-invite-body > * { max-width: 32rem; }
+
 .forge-invite-kicker {
+  margin: 0 0 0.9rem;
+  color: var(--gold-light);
   font-family: var(--font-display);
-  font-size: var(--font-size-sm);
-  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
-  color: var(--color-ink-muted);
-  margin: 0 0 var(--space-2);
 }
 
 .forge-invite-body h2 {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-size-xl);
+  margin: 0 0 1rem;
+  color: var(--ink-strong);
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  line-height: 1.05;
 }
 
 .forge-invite-body p {
-  margin: 0 0 var(--space-3);
-  color: var(--color-ink-muted);
+  margin: 0 0 1.8rem;
+  color: #ddd0b6;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
 }
 
-.forge-invite-action {
-  display: inline-block;
-  padding: var(--space-2) var(--space-4);
-  font-family: var(--font-display);
-  color: var(--color-accent-contrast);
-  background: var(--color-accent);
-  border-radius: var(--radius-base);
-  text-decoration: none;
+/* --- Closing skyline over the footer ------------------------------------------------------- */
+
+.landing-skyline {
+  margin-top: clamp(3rem, 8vw, 6rem);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 80%, transparent 100%);
 }
 
-.forge-invite-action:hover,
-.forge-invite-action:focus-visible {
-  filter: brightness(1.06);
-  text-decoration: none;
+.landing-skyline { position: relative; }
+
+.landing-skyline video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
 }
+
+.landing-skyline img {
+  width: 100%;
+  max-width: none;
+  height: clamp(12rem, 34vw, 30rem);
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.page-landing .site-footer {
+  margin-top: 0;
+  border-top: 0;
+}
+
+/* --- Narrow screens -------------------------------------------------------------------------- */
+
+@media (max-height: 52rem) and (min-width: 46.01rem) {
+  .hero-seal { display: none; }
+}
+
+@media (max-width: 46rem) {
+  .film--archiv .film-stage { grid-template-rows: minmax(0, 1fr) auto; }
+
+  .hero-content {
+    align-self: end;
+    padding-top: 4rem;
+    padding-bottom: 1rem;
+  }
+
+  .hero-latest {
+    position: static;
+    justify-self: center;
+    width: calc(100% - 2 * var(--gutter));
+    margin-bottom: clamp(1.5rem, 6vw, 2.5rem);
+  }
+
+  .film--archiv .film-veil {
+    background: linear-gradient(180deg, rgba(8, 6, 4, 0.7) 0%, rgba(8, 6, 4, 0.2) 26%, rgba(8, 6, 4, calc(0.88 - var(--p, 0) * 0.6)) 58%, rgba(8, 6, 4, calc(0.97 - var(--p, 0) * 0.3)) 100%);
+  }
+
+  .hero-seal { display: none; }
+
+  .hero-content h1,
+  .hero-lede,
+  .hero-index ul,
+  .hero-latest { max-width: 100%; }
+
+  .hero-index a { padding-block: 0.7rem; }
+
+  .hero-scroll { display: none; }
+
+  /* The portrait map is bright all over: more shadow behind the centred lines. */
+  .film-veil--even {
+    background:
+      radial-gradient(ellipse 90% 50% at 50% 50%, rgba(8, 6, 4, calc(0.42 + var(--p, 0) * 0.25)), rgba(8, 6, 4, calc(0.5 + var(--p, 0) * 0.2))),
+      linear-gradient(180deg, #0b0806 0%, rgba(8, 6, 4, 0) 14%, rgba(8, 6, 4, 0) 84%, #0d0a07 100%);
+  }
+
+  .film-beat::before { inset: 22% -10%; background: radial-gradient(ellipse closest-side, rgba(8, 6, 4, 0.8), rgba(8, 6, 4, 0)); }
+
+  .forge-invite-body h2 {
+    font-size: clamp(1.8rem, 8.4vw, 2.6rem);
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-motes,
+  .forge-invite-embers,
+  .hero-scroll-arrow,
+  .hero-seal,
+  .hero-kicker,
+  .hero-content h1,
+  .hero-lede,
+  .hero-index li,
+  .hero-latest { animation: none; }
+
+  .hero-index a,
+  .hero-index a::after,
+  .chapter a,
+  .chapter a::before,
+  .button { transition: none; }
+
+  .chapter a:hover,
+  .chapter a:focus-visible,
+  .button:hover,
+  .button:focus-visible { transform: none; }
+}
+
+.site-main--landing .campaign-card-loop { transition: opacity 1.2s ease, transform 900ms var(--ease-out); }
+.site-main--landing .campaign-card:hover .campaign-card-loop,
+.site-main--landing .campaign-card:focus-visible .campaign-card-loop { transform: scale(1.05); }

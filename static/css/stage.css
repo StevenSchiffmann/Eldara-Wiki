@@ -1,0 +1,585 @@
+/* --- The stage: the landing's cinematic layer, shared by every page ------------------------
+   Steven, 04.12.2026: the whole archive in the style of the landing, with moving backgrounds.
+   Every page stands on a stage (partials/stage.html): a seamless loop of its section's key
+   art, fixed behind the page. The page head sits on it; the sheet below carries the content,
+   dark and nearly opaque, so text never sits on the moving picture (PRODUCT.md). The stage
+   dims and drifts as the page scrolls (--scroll from film.js). The head is always candlelit,
+   whatever the theme; the sheet follows the theme switch.
+--------------------------------------------------------------------------------------------- */
+
+:root {
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --night: #0d0a07;
+  --ink-strong: #f7f0e1;
+  --ink-soft: #cdbfa4;
+  --gold: #e5a34d;
+  --gold-light: #f2c07a;
+  --line-gold: rgba(229, 163, 77, 0.28);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The text column, aligned with the header's brand (header-bar keeps 1.5rem padding). */
+  --column: calc(var(--max-width-content) - 3rem);
+}
+
+/* No library wallpaper any more: the stage is the backdrop. */
+body { background: var(--color-bg); }
+
+/* --- Header: floats over the stage, turns solid once the page moves (header.js) ------------- */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  border-bottom-color: transparent;
+  background: linear-gradient(180deg, rgba(8, 6, 4, 0.82), rgba(8, 6, 4, 0));
+  box-shadow: none;
+  transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+/* Over the stage the header is candlelit in both themes (search field included). */
+body:not(.is-scrolled) .site-header {
+  --color-bg: #17120d;
+  --color-bg-alt: #241b12;
+  --color-surface: rgba(23, 18, 13, 0.6);
+  --color-border: rgba(229, 163, 77, 0.32);
+  --color-ink: #f4ecdb;
+  --color-ink-muted: #d6c8ab;
+}
+
+.is-scrolled .site-header {
+  border-bottom-color: var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 0.35rem 1.6rem rgba(0, 0, 0, 0.35);
+}
+
+/* A menu or search unfolded over the stage needs a floor under it. */
+.header-bar.is-menu-open,
+.header-bar.is-search-open {
+  background: color-mix(in srgb, #17120d 94%, transparent);
+}
+
+.breadcrumbs a:hover,
+.breadcrumbs a:focus-visible { color: var(--gold-light); }
+
+/* --- Stage ------------------------------------------------------------------------------------ */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--night);
+  pointer-events: none;
+}
+
+.stage-poster,
+.stage-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  /* Key art keeps its subject in the right half; on a phone the crop follows it there. */
+  object-position: 68% center;
+  transform: translate3d(0, calc(var(--scroll, 0) * -5vh), 0) scale(1.08);
+  transform-origin: 50% 30%;
+}
+
+.stage-video {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.stage-video.is-playing { opacity: 1; }
+
+.stage-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 6, 4, 0.86) 0%, rgba(8, 6, 4, 0.5) 36%, rgba(8, 6, 4, 0.06) 70%),
+    linear-gradient(180deg, rgba(8, 6, 4, 0.62) 0%, rgba(8, 6, 4, 0) 26%);
+}
+
+/* Deepens as the reader scrolls into the content. */
+.stage-veil::after {
+  position: absolute;
+  inset: 0;
+  background: #0a0705;
+  content: "";
+  opacity: calc(var(--scroll, 0) * 0.5);
+}
+
+/* --- Page head --------------------------------------------------------------------------------- */
+
+.page-head {
+  /* The head is a stage, never a reading surface: candlelit in both themes. */
+  --color-ink: #f0e6d2;
+  --color-ink-muted: #cdbfa4;
+  --color-border: rgba(229, 163, 77, 0.3);
+  --color-surface: rgba(14, 10, 7, 0.55);
+  --color-accent: #e5a34d;
+  --color-status-alive: #9fd08a;
+  --color-status-gone: #f0a0a0;
+  --color-status-warn: #f2c07a;
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: clamp(30rem, 72svh, 50rem);
+  padding: clamp(8rem, 16svh, 10rem) var(--gutter) clamp(2.5rem, 7svh, 4.5rem);
+  color: var(--color-ink);
+}
+
+.page-head--article { min-height: clamp(26rem, 58svh, 40rem); }
+.page-head--compact { min-height: clamp(22rem, 46svh, 32rem); }
+
+.page-head-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  width: min(100%, var(--column));
+  margin-inline: auto;
+}
+
+.page-head-text { max-width: 46rem; }
+
+.page-head-kicker {
+  margin: 0 0 clamp(0.6rem, 1.4vw, 1.1rem);
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: clamp(0.7rem, 0.95vw, 0.8rem);
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+}
+
+.page-head h1 {
+  max-width: 18ch;
+  margin: 0 0 clamp(0.8rem, 1.6vw, 1.3rem);
+  color: var(--ink-strong);
+  font-size: clamp(2.3rem, min(6.4vw, 9svh), 5.2rem);
+  line-height: 1.03;
+  letter-spacing: 0.015em;
+  text-shadow: 0 0.2rem 2.4rem rgba(0, 0, 0, 0.6);
+  text-wrap: balance;
+}
+
+.page-head-lede {
+  max-width: 36ch;
+  margin: 0 0 clamp(1.2rem, 2.4vw, 1.8rem);
+  color: var(--ink-soft);
+  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+  line-height: 1.5;
+}
+
+.page-head-text > :last-child { margin-bottom: 0; }
+
+/* Arrival: kicker, title and the rest rise in one after another. */
+.page-head-text > *,
+.page-head-figure {
+  animation: rise-in 1.1s var(--ease-out) both;
+}
+
+.page-head-text > :nth-child(2) { animation-delay: 120ms; }
+.page-head-text > :nth-child(3) { animation-delay: 240ms; }
+.page-head-text > :nth-child(n + 4) { animation-delay: 340ms; }
+.page-head-figure { animation-delay: 200ms; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, 1.1rem, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Portrait or emblem beside the title, framed like a painting in the archive. */
+.page-head-figure {
+  position: relative;
+  width: clamp(9rem, 17vw, 15rem);
+}
+
+.page-head-figure .infobox-portrait {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.page-head-figure img {
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid rgba(229, 163, 77, 0.55);
+  border-radius: 2px;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.6), 0 0 3rem rgba(229, 163, 77, 0.12);
+}
+
+.page-head-figure .infobox-emblem img {
+  aspect-ratio: 1;
+  object-fit: contain;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 0.8rem 1.8rem rgba(0, 0, 0, 0.6)) drop-shadow(0 0 1.4rem rgba(229, 163, 77, 0.25));
+  animation: emblem-breathe 7s ease-in-out infinite;
+}
+
+@keyframes emblem-breathe {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-0.35rem); }
+}
+
+/* The inner ruled frame of an illuminated page. */
+.page-head-figure .infobox-portrait:not(.infobox-emblem)::after {
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid rgba(242, 192, 122, 0.35);
+  content: "";
+  pointer-events: none;
+}
+
+/* Facts in the head: a ruled ledger line, the answer before anything else. */
+.page-head .fact-bar {
+  gap: 0.6rem clamp(1.4rem, 3vw, 2.6rem);
+  margin: 0;
+  padding: 0.85rem 0 0.9rem;
+  border-top: 1px solid var(--line-gold);
+  border-bottom: 1px solid var(--line-gold);
+}
+
+.page-head .fact dt {
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.page-head .fact dd {
+  color: var(--ink-strong);
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+}
+
+/* Ways onward from a head: a hand-ruled index, as on the landing. */
+.head-index {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0 clamp(1rem, 2.5vw, 2rem);
+  max-width: 44rem;
+  margin: 0;
+  padding: 0;
+}
+
+.head-index a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line-gold);
+  color: #f0e6d2;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.15;
+  text-decoration: none;
+  transition: color 200ms ease, padding-left 260ms var(--ease-out);
+}
+
+.head-index a::after {
+  color: var(--gold);
+  content: "\203A";
+  opacity: 0;
+  transform: translateX(-0.4rem);
+  transition: opacity 200ms ease, transform 260ms var(--ease-out);
+}
+
+.head-index a:hover,
+.head-index a:focus-visible {
+  padding-left: 0.6rem;
+  color: #fff6e4;
+}
+
+.head-index a:hover::after,
+.head-index a:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+.head-index-count {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+/* --- Sheet: the reading surface under the head ------------------------------------------------- */
+
+.site-main:not(.site-main--landing) {
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.site-main:not(.site-main--landing)::before { display: none; }
+
+.sheet {
+  position: relative;
+  padding: clamp(2.5rem, 6vw, 4.5rem) max(var(--gutter), (100% - var(--column)) / 2) clamp(4rem, 9vw, 7rem);
+  background:
+    linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--color-bg) 93%, transparent) 9rem);
+}
+
+/* Light theme: parchment all the way, nothing moving under the text. */
+[data-theme="light"] .sheet {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 0%, transparent) 0, var(--color-bg) 1.5rem);
+}
+
+/* A hairline of gold where the sheet meets the stage. */
+.sheet::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100% - 2 * var(--gutter), var(--column));
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-gold) 20%, var(--line-gold) 80%, transparent);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.site-main--landing .sheet { display: contents; }
+.site-main--landing .sheet::before { display: none; }
+
+/* Dust in the candlelight drifts over every page, slow enough to read as air. Points only, no
+   surfaces, so it never touches legibility; dark theme only. */
+.site-main::after {
+  position: fixed;
+  inset: -30% 0 0;
+  z-index: 2;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 226, 178, 0.38), transparent 60%),
+    radial-gradient(1px 1px at 27% 64%, rgba(255, 232, 190, 0.3), transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 38%, rgba(255, 226, 178, 0.26), transparent 60%),
+    radial-gradient(1px 1px at 58% 82%, rgba(255, 232, 190, 0.3), transparent 60%),
+    radial-gradient(1.5px 1.5px at 71% 18%, rgba(255, 226, 178, 0.34), transparent 60%),
+    radial-gradient(1px 1px at 83% 56%, rgba(255, 232, 190, 0.28), transparent 60%),
+    radial-gradient(1.5px 1.5px at 92% 88%, rgba(255, 226, 178, 0.3), transparent 60%),
+    radial-gradient(1px 1px at 6% 76%, rgba(255, 232, 190, 0.24), transparent 60%);
+  background-size: 100% 50%;
+  content: "";
+  pointer-events: none;
+  animation: dust-drift 60s linear infinite;
+}
+
+@keyframes dust-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-2%, -23%, 0); }
+}
+
+[data-theme="light"] .site-main::after { display: none; }
+
+/* --- Shared pieces (landing and every other page) -------------------------------------------- */
+
+.section-eyebrow {
+  margin: 0 0 0.9rem;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+}
+
+[data-theme="light"] .sheet .section-eyebrow { color: #8a5a12; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.35rem;
+  border: 1px solid rgba(229, 163, 77, 0.55);
+  border-radius: 2px;
+  background: rgba(14, 10, 7, 0.45);
+  color: #f4ecdb;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--ease-out), box-shadow 200ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: rgba(229, 163, 77, 0.16);
+  transform: translateY(-2px);
+}
+
+.button--primary {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #17120d;
+}
+
+.button--primary:hover,
+.button--primary:focus-visible {
+  background: var(--gold-light);
+  box-shadow: 0 0.5rem 1.8rem rgba(229, 163, 77, 0.35);
+}
+
+.head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.head-actions .button { white-space: nowrap; }
+
+/* Reveal on arrival (film.js adds .js-reveal, then .is-visible per element). Only for
+   things below the first screen: the answer is never hidden behind an animation. */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 2rem, 0);
+  transition:
+    opacity 900ms var(--ease-out) calc(var(--i, 0) * 70ms),
+    transform 1100ms var(--ease-out) calc(var(--i, 0) * 70ms);
+}
+
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Gilded tiles: an image card with a ruled inner frame that draws in on hover (landing
+   chapters, world index, campaign pages). */
+.tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(229, 163, 77, 0.2);
+  border-radius: 3px;
+  background: #120d09;
+  color: #f4ecdb;
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), border-color 300ms ease;
+}
+
+.tile-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.tile-media img,
+.tile-media video {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  filter: saturate(0.85) brightness(0.72);
+  transition: filter 500ms ease, transform 1.2s var(--ease-out);
+}
+
+.tile::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 6, 4, 0.3) 0%, rgba(8, 6, 4, 0) 32%, rgba(8, 6, 4, 0.25) 55%, rgba(8, 6, 4, 0.94) 100%);
+  content: "";
+}
+
+.tile::before {
+  position: absolute;
+  inset: 0.55rem;
+  z-index: 1;
+  border: 1px solid rgba(229, 163, 77, 0);
+  content: "";
+  pointer-events: none;
+  transition: border-color 400ms ease, inset 500ms var(--ease-out);
+}
+
+.tile:hover,
+.tile:focus-visible {
+  border-color: rgba(229, 163, 77, 0.55);
+  box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.55), 0 0 2.5rem rgba(229, 163, 77, 0.12);
+  transform: translateY(-0.35rem);
+}
+
+.tile:hover::before,
+.tile:focus-visible::before {
+  inset: 0.7rem;
+  border-color: rgba(229, 163, 77, 0.5);
+}
+
+.tile:hover .tile-media img,
+.tile:focus-visible .tile-media img,
+.tile:hover .tile-media video,
+.tile:focus-visible .tile-media video {
+  filter: saturate(1) brightness(0.92);
+  transform: scale(1.05);
+}
+
+/* --- Phones ------------------------------------------------------------------------------------ */
+
+@media (max-width: 46rem) {
+  .page-head { padding-top: 7rem; }
+  .page-head--article { min-height: clamp(24rem, 62svh, 34rem); }
+
+  .page-head-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  /* The portrait moves up beside the title instead of pushing the facts down. */
+  .page-head-figure {
+    grid-row: 1;
+    grid-column: 2;
+    width: clamp(5.5rem, 26vw, 7.5rem);
+  }
+
+  .page-head-text { grid-row: 1; grid-column: 1; }
+
+  /* Long German compounds (Charakterschmiede) must fit a phone line. */
+  .page-head h1 {
+    font-size: clamp(1.8rem, 8.4vw, 2.8rem);
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .page-head-lede,
+  .page-head .fact-bar { text-shadow: 0 0.1rem 0.8rem rgba(0, 0, 0, 0.85); }
+
+  .stage-veil {
+    background:
+      linear-gradient(180deg, rgba(8, 6, 4, 0.62) 0%, rgba(8, 6, 4, 0.34) 26%, rgba(8, 6, 4, 0.7) 56%, rgba(8, 6, 4, 0.95) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-head-text > *,
+  .page-head-figure,
+  .page-head-figure .infobox-emblem img,
+  .site-main::after { animation: none; }
+
+  .stage-poster,
+  .stage-video { transform: scale(1.02); }
+
+  .head-index a,
+  .head-index a::after,
+  .tile,
+  .tile::before,
+  .tile-media img,
+  .button { transition: none; }
+
+  .tile:hover,
+  .tile:focus-visible,
+  .button:hover,
+  .button:focus-visible { transform: none; }
+}
+
+/* Under a fact ledger the sheet needs no second rule. */
+.page-head:has(.fact-bar) ~ .sheet::before { display: none; }

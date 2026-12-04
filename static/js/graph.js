@@ -76,6 +76,10 @@
       .force("charge", window.d3.forceManyBody().strength(-170))
       .force("center", window.d3.forceCenter(width / 2, height / 2))
       .force("collide", window.d3.forceCollide(46))
+      // Gentle pull to the middle: most nodes have no edge, and without it the charge
+      // force piled them all against the frame (the clamp below only hides that).
+      .force("x", window.d3.forceX(width / 2).strength(0.04))
+      .force("y", window.d3.forceY(height / 2).strength(0.14))
       .stop();
 
     var TICKS = 300;

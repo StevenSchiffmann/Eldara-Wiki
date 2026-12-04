@@ -18,32 +18,34 @@
   <meta name="twitter:title" content="Krystal-Saga">
   <meta name="twitter:description" content="Das öffentliche Archiv der Welt Eldara — Personen, Orte, Fraktionen und die Chroniken der laufenden Kampagnen.">
   <meta name="twitter:image" content="https://stevenschiffmann.github.io/Eldara-Wiki/assets/hero/landing-hero.webp">
-  <link rel="icon" type="image/png" href="https://stevenschiffmann.github.io/Eldara-Wiki/assets/favicon/favicon.png">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/tokens.css?v=8da67ceaa5">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/layout.css?v=8da67ceaa5">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/fantasy.css?v=8da67ceaa5">
-  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/hover-preview.js?v=8da67ceaa5"></script>
+  <link rel="icon" type="image/png" href="https://stevenschiffmann.github.io/Eldara-Wiki/assets/favicon/favicon.png"><script>try{document.documentElement.dataset.theme=localStorage.getItem("eldara-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/tokens.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/layout.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/fantasy.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/stage.css?v=42a7a5a52b"><script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-film")</script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/film.js?v=42a7a5a52b"></script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/hover-preview.js?v=42a7a5a52b"></script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/header.js?v=42a7a5a52b"></script>
   
-<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/map.css?v=8da67ceaa5">
-<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/changelog.css?v=8da67ceaa5">
+<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/map.css?v=42a7a5a52b">
+<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/changelog.css?v=42a7a5a52b">
 
 </head>
-<body>
+<body class="">
   <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
 
   <header class="site-header">
     
 <div class="header-bar">
   <a class="brand" href="https://stevenschiffmann.github.io/Eldara-Wiki/">
-    <span class="brand-mark" aria-hidden="true">&#10022;</span>
+    <img class="brand-mark" src="https://stevenschiffmann.github.io/Eldara-Wiki/static/img/siegel-96.webp" alt="" width="48" height="48">
     <span class="brand-lockup">
       <span class="brand-name">Eldara</span>
       <span class="brand-subtitle">Das Archiv</span>
     </span>
   </a>
-  <nav class="main-nav" aria-label="Hauptnavigation">
+  <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
     <ul>
-      <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/">Start</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/welt/">Welt</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/">Personen</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/karten/">Karten</a></li>
@@ -55,7 +57,7 @@
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/charakterschmiede/">Charakterschmiede</a></li>
     </ul>
   </nav>
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/search.css?v=8da67ceaa5">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/search.css?v=42a7a5a52b">
 <div class="site-search" data-search-root data-base-url="https://stevenschiffmann.github.io/Eldara-Wiki/" data-index-url="https://stevenschiffmann.github.io/Eldara-Wiki/search-index.json">
   <form class="search-form" role="search" action="" method="get">
     <label class="visually-hidden" for="site-search-input">Archiv durchsuchen</label>
@@ -68,7 +70,24 @@
        hidden></div>
 </div>
 <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/vendor/flexsearch.bundle.js"></script>
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/search.js?v=8da67ceaa5"></script>
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/search.js?v=42a7a5a52b"></script>
+  <div class="header-tools">
+    <button class="header-tool header-tool--search" type="button" aria-controls="site-search-input"
+            aria-expanded="false" data-toggle="search" hidden>
+      <span class="visually-hidden">Suche öffnen</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="header-tool header-tool--theme" type="button" data-toggle="theme" hidden>
+      <span class="visually-hidden">Hell oder dunkel umschalten</span>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="header-tool header-tool--menu" type="button" aria-controls="main-nav"
+            aria-expanded="false" data-toggle="menu" hidden>
+      <span class="visually-hidden">Menü</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </div>
     
     
@@ -84,28 +103,35 @@
   </header>
 
   <main id="main-content" class="site-main ">
-    
-<section class="hub-hero">
-  
-  <img class="hub-hero-media" src="https://stevenschiffmann.github.io/Eldara-Wiki/assets/campaigns/krystal-saga.jpg" alt="" width="1600" height="900">
-  
-  <div class="hub-hero-scrim" aria-hidden="true"></div>
-  <div class="hub-hero-content">
-    <p class="hub-kicker">Kampagnenchronik</p>
-    <h1>Krystal-Saga</h1>
-    <p class="hub-session-count">
+<div class="stage" aria-hidden="true">
+  <img class="stage-poster" src="https://stevenschiffmann.github.io/Eldara-Wiki/assets/campaigns/krystal-saga.jpg" alt=""
+       width="1280" height="720" fetchpriority="high" decoding="async">
+  <video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" data-loop-watch=".page-head"
+         data-loop="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/krystal.mp4"></video>
+  <div class="stage-veil"></div>
+</div>
+<header class="page-head page-head--hub">
+  <div class="page-head-inner">
+    <div class="page-head-text">
+      <p class="page-head-kicker">Kampagnenchronik</p>
+      <h1>Krystal-Saga</h1>
+      <p class="page-head-lede">11 Sitzungen verzeichnet</p>
       
-      9 Sitzungen verzeichnet
-      
-    </p>
-  </div>
-</section>
-
-<nav class="hub-quick-links" aria-label="Sammlungen dieser Kampagne">
-  <a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/">Gefährten <span aria-hidden="true">→</span></a>
-  <a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/quests/">Aufträge <span aria-hidden="true">→</span></a>
-  <a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/handouts/">Handouts <span aria-hidden="true">→</span></a>
+<nav class="head-actions" aria-label="Sammlungen dieser Kampagne">
+  <a class="button button--primary" href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-11/">Letzte Sitzung <span aria-hidden="true">&rarr;</span></a>
+  <a class="button" href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/">Gefährten</a>
+  <a class="button" href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/quests/">Aufträge</a>
+  <a class="button" href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/handouts/">Handouts</a>
 </nav>
+
+    </div>
+    
+    
+  </div>
+</header>
+
+    <div class="sheet">
+    
 
 <div class="hub-layout">
   <section class="hub-chronicle" aria-labelledby="chronicle-heading">
@@ -115,10 +141,34 @@
     
     <ol class="chronicle-list">
       
-      <li class="chronicle-entry">
-        <span class="chronicle-ornament" aria-hidden="true">01</span>
+      <li class="chronicle-entry" data-reveal>
+        <span class="chronicle-ornament" aria-hidden="true">11</span>
         <div class="chronicle-entry-content">
-          <p class="chronicle-kicker">Kapitel 01</p>
+          <p class="chronicle-kicker">Kapitel 11</p>
+          <h3><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-11/">Session 11</a></h3>
+          
+          <div class="chronicle-excerpt"><p>Der Winter war vorbei, und die Gruppe hatte ihn überlebt. Jeder hatte seine Monate gefüllt, so gut es ging. Sevran DVeyl hatte die Händler ersetzt, die am Brunnen gestorben waren, Handelskontakte zu den Nachbarn geknüpft und einen Teil der Verwaltung</p></div>
+          
+          <a class="text-link" href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-11/">Eintrag lesen <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      
+      <li class="chronicle-entry" data-reveal>
+        <span class="chronicle-ornament" aria-hidden="true">10</span>
+        <div class="chronicle-entry-content">
+          <p class="chronicle-kicker">Kapitel 10</p>
+          <h3><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-10/">Session 10</a></h3>
+          
+          <div class="chronicle-excerpt"><p>Die Flucht aus der Südhöhle war noch nicht zu Ende. Hinter der Gruppe rannten die Goblins, und sie waren genauso schnell wie ihre Beute. Ulfgar Eisenherz fehlte, und auf die Frage, wo er sei, kam nur eine Antwort: Er ist</p></div>
+          
+          <a class="text-link" href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-10/">Eintrag lesen <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      
+      <li class="chronicle-entry" data-reveal>
+        <span class="chronicle-ornament" aria-hidden="true">09</span>
+        <div class="chronicle-entry-content">
+          <p class="chronicle-kicker">Kapitel 09</p>
           <h3><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-09/">Session 09</a></h3>
           
           <div class="chronicle-excerpt"><p>Der Wachturm von Gloomfen war die Base der Gruppe, und wie jede Base brauchte er zuerst einmal Arbeit. Am schlimmsten stand es um das Klo, und dort begann der Tag. Eimer, Preise und ein Weinfass Saki Maki half Odo, dem</p></div>
@@ -127,10 +177,10 @@
         </div>
       </li>
       
-      <li class="chronicle-entry">
-        <span class="chronicle-ornament" aria-hidden="true">02</span>
+      <li class="chronicle-entry" data-reveal>
+        <span class="chronicle-ornament" aria-hidden="true">08</span>
         <div class="chronicle-entry-content">
-          <p class="chronicle-kicker">Kapitel 02</p>
+          <p class="chronicle-kicker">Kapitel 08</p>
           <h3><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-08/">Session 08</a></h3>
           
           <div class="chronicle-excerpt"><p>Der Morgen nach dem Erntefest in Gloomfen kam für alle zu früh. Saki Maki erwachte mit der Schmiedin des Dorfes neben sich, die in der Nacht auf ihm gelandet war. Mit einem kleinen Zauber machte er sie beide wieder halbwegs</p></div>
@@ -139,10 +189,10 @@
         </div>
       </li>
       
-      <li class="chronicle-entry">
-        <span class="chronicle-ornament" aria-hidden="true">03</span>
+      <li class="chronicle-entry" data-reveal>
+        <span class="chronicle-ornament" aria-hidden="true">07</span>
         <div class="chronicle-entry-content">
-          <p class="chronicle-kicker">Kapitel 03</p>
+          <p class="chronicle-kicker">Kapitel 07</p>
           <h3><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-07/">Session 07</a></h3>
           
           <div class="chronicle-excerpt"><p>Mr. Arnold hatte den Zettel aus dem verlassenen Labor die ganze Rast über bei sich getragen. Als die Gruppe ihn endlich las, blieb niemand mehr sitzen. Wenn ihr das hier findet, bin ich entweder fort, oder sie waren schneller als</p></div>
@@ -151,10 +201,10 @@
         </div>
       </li>
       
-      <li class="chronicle-entry">
-        <span class="chronicle-ornament" aria-hidden="true">04</span>
+      <li class="chronicle-entry" data-reveal>
+        <span class="chronicle-ornament" aria-hidden="true">06</span>
         <div class="chronicle-entry-content">
-          <p class="chronicle-kicker">Kapitel 04</p>
+          <p class="chronicle-kicker">Kapitel 06</p>
           <h3><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-06/">Session 06</a></h3>
           
           <div class="chronicle-excerpt"><p>Zethis Karn gibt Quest Runen Tabellen zu besorgen die gestohlen wurden. Dafür versiegelt er die Verbindung zu der Quelle und gibt Fähigkeiten durch anbindung der Seele durch doppelten Strang. Jeder entwickelt so persönliche Fähigkeiten nach Auslösern. Sie finden auch noch</p></div>
@@ -163,7 +213,7 @@
         </div>
       </li>
       
-      <li class="chronicle-entry">
+      <li class="chronicle-entry" data-reveal>
         <span class="chronicle-ornament" aria-hidden="true">05</span>
         <div class="chronicle-entry-content">
           <p class="chronicle-kicker">Kapitel 05</p>
@@ -175,10 +225,10 @@
         </div>
       </li>
       
-      <li class="chronicle-entry">
-        <span class="chronicle-ornament" aria-hidden="true">06</span>
+      <li class="chronicle-entry" data-reveal>
+        <span class="chronicle-ornament" aria-hidden="true">04</span>
         <div class="chronicle-entry-content">
-          <p class="chronicle-kicker">Kapitel 06</p>
+          <p class="chronicle-kicker">Kapitel 04</p>
           <h3><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-04/">Session 04</a></h3>
           
           <div class="chronicle-excerpt"><p>Ein Wagen ohne Fenster Der Planwagen war aus Holz, ringsum abgeschirmt und für Fragen nicht eingerichtet. Zwei Gefangene lagen darin, ohne Habe, ohne Erklärung. Beröa erwachte als Erster, sah sich um, fand nichts, was sich ändern ließ, und meditierte, bis</p></div>
@@ -187,10 +237,10 @@
         </div>
       </li>
       
-      <li class="chronicle-entry">
-        <span class="chronicle-ornament" aria-hidden="true">07</span>
+      <li class="chronicle-entry" data-reveal>
+        <span class="chronicle-ornament" aria-hidden="true">03</span>
         <div class="chronicle-entry-content">
-          <p class="chronicle-kicker">Kapitel 07</p>
+          <p class="chronicle-kicker">Kapitel 03</p>
           <h3><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-03/">Session 03</a></h3>
           
           <div class="chronicle-excerpt"><p>Bewaffnet mit mehr Zuversicht als Stoff – die Anzüge passten bestenfalls »mit Wohlwollen«, aber das Türpersonal des Zum Goldenen Reh ließ Geld überzeugender sprechen als Schneiderkunst – gelangten Ophiria Lunara und Ikan Breathe schließlich ins Innere. Mr. Arnold und Saki</p></div>
@@ -199,10 +249,10 @@
         </div>
       </li>
       
-      <li class="chronicle-entry">
-        <span class="chronicle-ornament" aria-hidden="true">08</span>
+      <li class="chronicle-entry" data-reveal>
+        <span class="chronicle-ornament" aria-hidden="true">02</span>
         <div class="chronicle-entry-content">
-          <p class="chronicle-kicker">Kapitel 08</p>
+          <p class="chronicle-kicker">Kapitel 02</p>
           <h3><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-02/">Session 02</a></h3>
           
           <div class="chronicle-excerpt"><p>Saki Maki versuchte es zuerst auf dem direkten Weg und ging ins Zum Goldenen Reh. Er stand nicht auf der Liste und stand kurz darauf wieder draußen. Ein Mittagessen mit Folgen Die Gruppe kehrte in einer Filiale von VarrekDonalds ein,</p></div>
@@ -211,10 +261,10 @@
         </div>
       </li>
       
-      <li class="chronicle-entry">
-        <span class="chronicle-ornament" aria-hidden="true">09</span>
+      <li class="chronicle-entry" data-reveal>
+        <span class="chronicle-ornament" aria-hidden="true">01</span>
         <div class="chronicle-entry-content">
-          <p class="chronicle-kicker">Kapitel 09</p>
+          <p class="chronicle-kicker">Kapitel 01</p>
           <h3><a href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-01/">Session 01</a></h3>
           
           <div class="chronicle-excerpt"><p>Beginn der Kampagne im Kerker Die Gruppe erwachte in einem unterirdischen Gefängnis, ohne Erinnerung an den Vortag. In der rechten Hand steckte bei jedem ein Kristall, frisch eingesetzt und schmerzend. Banditen bewachten sie und trieben sie zur Arbeit an. Wozu,</p></div>
@@ -262,6 +312,7 @@
   </aside>
 </div>
 
+    </div>
   </main>
 
   
@@ -274,16 +325,16 @@
   </button>
   <p class="d20-result" id="d20-result" role="status" aria-live="polite"></p>
 </div>
-<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/atmosphere.css?v=8da67ceaa5">
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/d20.js?v=8da67ceaa5"></script>
+<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/atmosphere.css?v=42a7a5a52b">
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/d20.js?v=42a7a5a52b"></script>
   <p class="footer-meta">Eldara &ndash; Das Archiv von Eldara</p>
   
   
 </footer>
 
   
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/map.js?v=8da67ceaa5"></script>
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/changelog.js?v=8da67ceaa5"></script>
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/map.js?v=42a7a5a52b"></script>
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/changelog.js?v=42a7a5a52b"></script>
 
 </body>
 </html>

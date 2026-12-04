@@ -18,31 +18,35 @@
   <meta name="twitter:title" content="Das Archiv von Eldara">
   <meta name="twitter:description" content="Das öffentliche Archiv der Welt Eldara — Personen, Orte, Fraktionen und die Chroniken der laufenden Kampagnen.">
   <meta name="twitter:image" content="https://stevenschiffmann.github.io/Eldara-Wiki/assets/hero/landing-hero.webp">
-  <link rel="icon" type="image/png" href="https://stevenschiffmann.github.io/Eldara-Wiki/assets/favicon/favicon.png">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/tokens.css?v=8da67ceaa5">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/layout.css?v=8da67ceaa5">
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/fantasy.css?v=8da67ceaa5">
-  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/hover-preview.js?v=8da67ceaa5"></script>
+  <link rel="icon" type="image/png" href="https://stevenschiffmann.github.io/Eldara-Wiki/assets/favicon/favicon.png"><script>try{document.documentElement.dataset.theme=localStorage.getItem("eldara-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/tokens.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/layout.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/fantasy.css?v=42a7a5a52b">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/stage.css?v=42a7a5a52b"><script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-film")</script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/film.js?v=42a7a5a52b"></script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/hover-preview.js?v=42a7a5a52b"></script>
+  <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/header.js?v=42a7a5a52b"></script>
   
-<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/landing.css?v=8da67ceaa5">
+<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/landing.css?v=42a7a5a52b">
+<link rel="preload" as="image" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/film/archiv/d/001.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/film/archiv/m/001.webp" media="(max-aspect-ratio: 4/5)">
 
 </head>
-<body>
+<body class="page-landing">
   <a class="skip-link" href="#archive-portals">Zum Inhalt springen</a>
 
   <header class="site-header">
     
 <div class="header-bar">
   <a class="brand" href="https://stevenschiffmann.github.io/Eldara-Wiki/">
-    <span class="brand-mark" aria-hidden="true">&#10022;</span>
+    <img class="brand-mark" src="https://stevenschiffmann.github.io/Eldara-Wiki/static/img/siegel-96.webp" alt="" width="48" height="48">
     <span class="brand-lockup">
       <span class="brand-name">Eldara</span>
       <span class="brand-subtitle">Das Archiv</span>
     </span>
   </a>
-  <nav class="main-nav" aria-label="Hauptnavigation">
+  <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
     <ul>
-      <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/">Start</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/welt/">Welt</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/">Personen</a></li>
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/karten/">Karten</a></li>
@@ -54,7 +58,7 @@
       <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/charakterschmiede/">Charakterschmiede</a></li>
     </ul>
   </nav>
-  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/search.css?v=8da67ceaa5">
+  <link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/search.css?v=42a7a5a52b">
 <div class="site-search" data-search-root data-base-url="https://stevenschiffmann.github.io/Eldara-Wiki/" data-index-url="https://stevenschiffmann.github.io/Eldara-Wiki/search-index.json">
   <form class="search-form" role="search" action="" method="get">
     <label class="visually-hidden" for="site-search-input">Archiv durchsuchen</label>
@@ -67,80 +71,232 @@
        hidden></div>
 </div>
 <script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/vendor/flexsearch.bundle.js"></script>
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/search.js?v=8da67ceaa5"></script>
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/search.js?v=42a7a5a52b"></script>
+  <div class="header-tools">
+    <button class="header-tool header-tool--search" type="button" aria-controls="site-search-input"
+            aria-expanded="false" data-toggle="search" hidden>
+      <span class="visually-hidden">Suche öffnen</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="header-tool header-tool--theme" type="button" data-toggle="theme" hidden>
+      <span class="visually-hidden">Hell oder dunkel umschalten</span>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="header-tool header-tool--menu" type="button" aria-controls="main-nav"
+            aria-expanded="false" data-toggle="menu" hidden>
+      <span class="visually-hidden">Menü</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </div>
     
     
   </header>
 
   <main id="main-content" class="site-main site-main--landing">
+    <div class="sheet">
     
 
-<section id="archive-portals" class="hero" aria-labelledby="archive-title">
-  <div class="hero-scene">
-    <img class="hero-image"
-         src="https://stevenschiffmann.github.io/Eldara-Wiki/assets/hero/landing-hero.webp"
-         alt="Eine in den Fels geschlagene Archivhalle. Regale voller Bücher und Schriftrollen verlieren sich in der Dunkelheit; ein Lichtschacht fällt auf ein steinernes Lesepult mit aufgeschlagenem Buch und einer brennenden Kerze."
-         width="1672" height="941" fetchpriority="high" decoding="async">
-    <div class="hero-shaft" aria-hidden="true"></div>
-    <div class="hero-motes" aria-hidden="true"></div>
-    <div class="hero-veil" aria-hidden="true"></div>
+<section id="archive-portals" class="film film--archiv" aria-labelledby="archive-title"
+         data-film="https://stevenschiffmann.github.io/Eldara-Wiki/static/film/archiv/" data-frames="41">
+  <div class="film-stage">
+    <picture>
+  <source media="(max-aspect-ratio: 4/5)" srcset="https://stevenschiffmann.github.io/Eldara-Wiki/static/film/archiv/m/001.webp">
+  <img class="film-poster" src="https://stevenschiffmann.github.io/Eldara-Wiki/static/film/archiv/d/001.webp" alt="Eine in den Fels geschlagene Archivhalle. Regale voller Bücher und Schriftrollen säumen einen langen Gang; ein Lichtschacht fällt auf ein steinernes Lesepult mit aufgeschlagenem Buch und einer brennenden Kerze."
+       width="1280" height="720" decoding="async" fetchpriority="high">
+</picture>
+    <canvas class="film-canvas" aria-hidden="true"></canvas><video class="film-loop film-loop--start" aria-hidden="true" muted loop playsinline preload="none"
+           data-loop="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/halle.mp4" data-loop-watch="#archive-portals" data-loop-media="(min-aspect-ratio: 4/5)"></video>
+    <div class="film-veil" aria-hidden="true"></div>
+    <div class="film-motes" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <img class="hero-seal" src="https://stevenschiffmann.github.io/Eldara-Wiki/static/img/siegel-256.webp" alt="" width="128" height="128">
+      <p class="hero-kicker">Eine illuminierte Chronik</p>
+      <h1 id="archive-title">Das Archiv<br>von Eldara</h1>
+      <p class="hero-lede">Hier bewahrt der Chronist die Wege, Taten und Wendungen von Eldara.</p>
+
+      <nav class="hero-index" aria-label="Wege ins Archiv">
+        <ul>
+          <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/welt/">Die Welt</a></li>
+          <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/">Die Personen</a></li>
+          
+          <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/karten/">Die Karten</a></li>
+          
+          <li><a href="#campaigns">Die Chroniken</a></li>
+          <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/charakterschmiede/">Die Schmiede</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    
+    
+    
+    <a class="hero-latest" href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-11/">
+      <span class="hero-latest-kicker">Zuletzt in der Chronik &middot; Krystal-Saga</span>
+      <span class="hero-latest-title">Session 11</span>
+      <span class="hero-latest-action">Weiterlesen <span aria-hidden="true">&rarr;</span></span>
+    </a>
+    
+
+
+    <p class="film-beat" style="--a: 0.3; --b: 0.56" aria-hidden="true">Jede Tat hinterlässt eine Spur.</p>
+    <p class="film-beat" style="--a: 0.6; --b: 0.86" aria-hidden="true">Der Chronist schreibt sie nieder.</p>
+
+    <a class="hero-scroll" href="#chapters">
+      <span>Tiefer ins Archiv</span>
+      <span class="hero-scroll-arrow" aria-hidden="true">&darr;</span>
+    </a>
   </div>
+</section>
 
-  <div class="hero-content">
-    <p class="hero-kicker">Eine illuminierte Chronik</p>
-    <h1 id="archive-title">Das Archiv<br>von Eldara</h1>
-    <p class="hero-lede">Hier bewahrt der Chronist die Wege, Taten und Wendungen von Eldara.</p>
+<section id="chapters" class="chapters" aria-labelledby="chapters-heading">
+  <header class="section-head" data-reveal>
+    <p class="section-eyebrow">Das Verzeichnis</p>
+    <h2 id="chapters-heading">Die Kapitel des Archivs</h2>
+    <p>Jedes Kapitel beantwortet eine Frage. Wähle die deine.</p>
+  </header>
+  <ol class="chapter-list">
+    
+    
+    <li class="chapter" data-reveal style="--i: 0">
+      <a href="https://stevenschiffmann.github.io/Eldara-Wiki/welt/">
+        <span class="chapter-media" aria-hidden="true">
+          <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/img/k-welt.webp" alt="" width="640" height="960" loading="lazy" decoding="async" data-parallax="0.08">
+        </span>
+        <span class="chapter-number" aria-hidden="true">I</span>
+        <span class="chapter-text">
+          <span class="chapter-title">Die Welt</span>
+          <span class="chapter-line">Orte, Fraktionen, Überlieferungen.</span>
+        </span>
+      </a>
+    </li>
+    
+    <li class="chapter" data-reveal style="--i: 1">
+      <a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/">
+        <span class="chapter-media" aria-hidden="true">
+          <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/img/k-personen.webp" alt="" width="640" height="960" loading="lazy" decoding="async" data-parallax="0.08">
+        </span>
+        <span class="chapter-number" aria-hidden="true">II</span>
+        <span class="chapter-text">
+          <span class="chapter-title">Die Personen</span>
+          <span class="chapter-line">Wer ist wer, und wer lebt noch.</span>
+        </span>
+      </a>
+    </li>
+    
+    <li class="chapter" data-reveal style="--i: 2">
+      <a href="https://stevenschiffmann.github.io/Eldara-Wiki/karten/">
+        <span class="chapter-media" aria-hidden="true">
+          <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/img/k-karten.webp" alt="" width="640" height="960" loading="lazy" decoding="async" data-parallax="0.08">
+        </span>
+        <span class="chapter-number" aria-hidden="true">III</span>
+        <span class="chapter-text">
+          <span class="chapter-title">Die Karten</span>
+          <span class="chapter-line">Länder und Städte, vermessen.</span>
+        </span>
+      </a>
+    </li>
+    
+    <li class="chapter" data-reveal style="--i: 3">
+      <a href="#campaigns">
+        <span class="chapter-media" aria-hidden="true">
+          <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/img/k-chroniken.webp" alt="" width="640" height="960" loading="lazy" decoding="async" data-parallax="0.08">
+        </span>
+        <span class="chapter-number" aria-hidden="true">IV</span>
+        <span class="chapter-text">
+          <span class="chapter-title">Die Chroniken</span>
+          <span class="chapter-line">Was in jeder Sitzung geschah.</span>
+        </span>
+      </a>
+    </li>
+    
+    <li class="chapter" data-reveal style="--i: 4">
+      <a href="https://stevenschiffmann.github.io/Eldara-Wiki/charakterschmiede/">
+        <span class="chapter-media" aria-hidden="true">
+          <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/img/k-schmiede.webp" alt="" width="640" height="960" loading="lazy" decoding="async" data-parallax="0.08">
+        </span>
+        <span class="chapter-number" aria-hidden="true">V</span>
+        <span class="chapter-text">
+          <span class="chapter-title">Die Schmiede</span>
+          <span class="chapter-line">Dein Charakter, Schritt für Schritt.</span>
+        </span>
+      </a>
+    </li>
+    
+  </ol>
+</section>
 
-    <nav class="hero-index" aria-label="Wege ins Archiv">
-      <ul>
-        <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/welt/">Die Welt</a></li>
-        <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/personen/">Die Personen</a></li>
+<section class="film film--welt" aria-labelledby="world-title"
+         data-film="https://stevenschiffmann.github.io/Eldara-Wiki/static/film/welt/" data-frames="41">
+  <div class="film-stage">
+    <picture>
+  <source media="(max-aspect-ratio: 4/5)" srcset="https://stevenschiffmann.github.io/Eldara-Wiki/static/film/welt/m/041.webp">
+  <img class="film-poster" src="https://stevenschiffmann.github.io/Eldara-Wiki/static/film/welt/d/041.webp" alt="Luftbild bei Abendlicht: eine Küste mit Gebirge, Wäldern, einem Fluss und einer ummauerten Hafenstadt an einer Bucht."
+       width="1280" height="720" decoding="async" loading="lazy">
+</picture>
+    <canvas class="film-canvas" aria-hidden="true"></canvas>
+    <video class="film-loop film-loop--end" aria-hidden="true" muted loop playsinline preload="none"
+           data-loop="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/land.mp4" data-loop-watch=".film--welt" data-loop-media="(min-aspect-ratio: 4/5)"></video>
+    <div class="film-veil film-veil--even" aria-hidden="true"></div>
+    <p class="film-beat" style="--a: 0.04; --b: 0.34" aria-hidden="true">Was auf diesen Seiten steht,</p>
+    <p class="film-beat" style="--a: 0.38; --b: 0.68" aria-hidden="true">ist dort draußen geschehen.</p>
+    <div class="film-finale" style="--a: 0.74">
+      <p class="section-eyebrow">Die Welt</p>
+      <h2 id="world-title">Eldara</h2>
+      <p class="film-finale-lede">Städte, Wildnis und alte Mächte. Alles, was die Gefährten gesehen haben, ist verzeichnet.</p>
+      <div class="film-actions">
+        <a class="button button--primary" href="https://stevenschiffmann.github.io/Eldara-Wiki/welt/">Die Welt erkunden <span aria-hidden="true">&rarr;</span></a>
         
-        <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/karten/">Die Karten</a></li>
+        <a class="button" href="https://stevenschiffmann.github.io/Eldara-Wiki/karten/">Zu den Karten</a>
         
-        <li><a href="#campaigns">Die Chroniken</a></li>
-        <li><a href="https://stevenschiffmann.github.io/Eldara-Wiki/charakterschmiede/">Die Schmiede</a></li>
-      </ul>
-    </nav>
+      </div>
+    </div>
   </div>
-
-  <a class="hero-scroll" href="#campaigns">
-    <span>Tiefer ins Archiv</span>
-    <span class="hero-scroll-arrow" aria-hidden="true">&darr;</span>
-  </a>
 </section>
 
 <section id="campaigns" class="campaign-section" aria-labelledby="campaign-heading">
-  <header class="campaign-section-heading">
+  <header class="section-head" data-reveal>
+    <p class="section-eyebrow">Die Chroniken</p>
     <h2 id="campaign-heading">Kampagnen Eldaras</h2>
     <p>Wähle eine Chronik, um ihre Kapitel und die darin bewahrten Geschichten zu öffnen.</p>
   </header>
   <div class="campaign-grid">
   
-  <a class="campaign-card" href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/">
+  <a class="campaign-card" href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/" data-reveal style="--i: 0">
     <div class="campaign-card-cover">
       
       <img src="https://stevenschiffmann.github.io/Eldara-Wiki/assets/campaigns/krystal-saga.jpg"
            alt="Titelbild der Kampagne Krystal-Saga" loading="lazy" width="1600" height="900">
+      
+      
+      <video class="campaign-card-loop" aria-hidden="true" muted loop playsinline preload="none"
+             data-loop="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/krystal.mp4" data-loop-hover></video>
+      
       
     </div>
     <div class="campaign-card-body">
       <h2>Krystal-Saga</h2>
       <p class="campaign-card-tagline">
         
-        9 Sitzungen in der Chronik
+        11 Sitzungen in der Chronik
         
       </p>
       <span class="campaign-card-action">Chronik öffnen <span aria-hidden="true">→</span></span>
     </div>
   </a>
   
-  <a class="campaign-card" href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/a-rift-opens/">
+  <a class="campaign-card" href="https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/a-rift-opens/" data-reveal style="--i: 1">
     <div class="campaign-card-cover">
       
       <img src="https://stevenschiffmann.github.io/Eldara-Wiki/assets/campaigns/a-rift-opens.jpg"
            alt="Titelbild der Kampagne A Rift Opens" loading="lazy" width="1600" height="900">
+      
+      
+      <video class="campaign-card-loop" aria-hidden="true" muted loop playsinline preload="none"
+             data-loop="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/rift.mp4" data-loop-hover></video>
+      
       
     </div>
     <div class="campaign-card-body">
@@ -159,7 +315,14 @@
 
 
 <section class="forge-invite" aria-labelledby="forge-invite-heading">
-  <div class="forge-invite-body">
+  <div class="forge-invite-media" aria-hidden="true">
+    <span class="forge-invite-plate" data-parallax="0.12">
+      <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/schmiede.webp" alt="" width="1280" height="738" loading="lazy">
+      <video muted loop playsinline preload="none" data-loop="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/schmiede.mp4"></video>
+    </span>
+  </div>
+  <div class="forge-invite-embers" aria-hidden="true"></div>
+  <div class="forge-invite-body" data-reveal>
     <p class="forge-invite-kicker">F&uuml;r Spieler</p>
     <h2 id="forge-invite-heading">Die Charakterschmiede</h2>
     <p>
@@ -167,12 +330,18 @@
       deinen Charakter: neu erschaffen, bestehende anpassen, Stufe aufsteigen. Am Ende
       stehen ein fertiger Bogen und Spielhilfen f&uuml;r Kampf und Rollenspiel.
     </p>
-    <a class="forge-invite-action" href="https://stevenschiffmann.github.io/Eldara-Wiki/charakterschmiede/">
+    <a class="button button--primary" href="https://stevenschiffmann.github.io/Eldara-Wiki/charakterschmiede/">
       Zur Schmiede <span aria-hidden="true">&rarr;</span>
     </a>
   </div>
 </section>
 
+<div class="landing-skyline" aria-hidden="true">
+  <img src="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/skyline.webp" alt="" width="1280" height="738" loading="lazy" decoding="async">
+  <video muted loop playsinline preload="none" data-loop="https://stevenschiffmann.github.io/Eldara-Wiki/static/loop/skyline.mp4"></video>
+</div>
+
+    </div>
   </main>
 
   
@@ -185,8 +354,8 @@
   </button>
   <p class="d20-result" id="d20-result" role="status" aria-live="polite"></p>
 </div>
-<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/atmosphere.css?v=8da67ceaa5">
-<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/d20.js?v=8da67ceaa5"></script>
+<link rel="stylesheet" href="https://stevenschiffmann.github.io/Eldara-Wiki/static/css/atmosphere.css?v=42a7a5a52b">
+<script defer src="https://stevenschiffmann.github.io/Eldara-Wiki/static/js/d20.js?v=42a7a5a52b"></script>
   <p class="footer-meta">Eldara &ndash; Das Archiv von Eldara</p>
   
   

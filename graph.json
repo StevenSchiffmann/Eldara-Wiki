@@ -62,6 +62,13 @@
     {
       "campaign": null,
       "fraktion": null,
+      "id": "personen/boblin",
+      "title": "Boblin",
+      "type": "npc"
+    },
+    {
+      "campaign": null,
+      "fraktion": null,
       "id": "personen/borik-eisenherz",
       "title": "Borik Eisenherz",
       "type": "npc"
@@ -99,6 +106,13 @@
       "fraktion": null,
       "id": "personen/elidran-vox",
       "title": "Elidran Vox",
+      "type": "npc"
+    },
+    {
+      "campaign": null,
+      "fraktion": null,
+      "id": "personen/erwin",
+      "title": "Erwin",
       "type": "npc"
     },
     {
@@ -183,6 +197,13 @@
       "fraktion": null,
       "id": "personen/orc-anfuehrer",
       "title": "Orc-Anführer",
+      "type": "npc"
+    },
+    {
+      "campaign": null,
+      "fraktion": null,
+      "id": "personen/peter",
+      "title": "Peter",
       "type": "npc"
     },
     {

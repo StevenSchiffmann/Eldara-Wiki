@@ -46,7 +46,6 @@
 
 .timeline-page {
   max-width: var(--max-width-prose);
-  margin: 0 auto;
 }
 
 .timeline-header {
