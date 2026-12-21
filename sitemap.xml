@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/artefakte/armband-des-letzten-widerstands/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/artefakte/kristallimplantat/</loc></url>
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/artefakte/sonnengrossschwert/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/charakterschmiede/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/fraktionen/axiom-konklave/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/fraktionen/innerer-zirkel/</loc></url>
@@ -27,9 +29,11 @@
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-09/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-10/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-11/</loc></url>
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/sessions/session-12/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/beroea/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/ikan-breathe/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/</loc></url>
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/lorena/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/mr-arnold/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/ophiria-lunara/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/saki-maki/</loc></url>
@@ -83,6 +87,7 @@
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/personen/erwin/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/personen/gildam-blauschild/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/personen/grix/</loc></url>
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/personen/gruk/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/personen/harek/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/personen/hendrick-gogolo/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/personen/herbert/</loc></url>

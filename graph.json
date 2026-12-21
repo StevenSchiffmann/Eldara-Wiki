@@ -132,6 +132,13 @@
     {
       "campaign": null,
       "fraktion": null,
+      "id": "personen/gruk",
+      "title": "Gruk",
+      "type": "npc"
+    },
+    {
+      "campaign": null,
+      "fraktion": null,
       "id": "personen/harek",
       "title": "Harek",
       "type": "npc"

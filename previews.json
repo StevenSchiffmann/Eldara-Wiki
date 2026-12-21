@@ -1,7 +1,15 @@
 {
+  "artefakte/armband-des-letzten-widerstands": {
+    "excerpt": "Armband des letzten Widerstands Armband, das Vale in Session 12 in der Südhöhle fand. Fundort Vale entdeckte das Armband nach dem Kampf gegen die Orcs und Goblins. Eigenschaften sind noch nicht bekann",
+    "title": "Armband des letzten Widerstands"
+  },
   "artefakte/kristallimplantat": {
     "excerpt": "Ein schmerzhafter Kristall ist in die rechte Hand der SCs eingesetzt. Er wirkt frisch, reagiert auf Stress und kann nicht entfernt werden. Ein Entfernungsversuch führt zu einer tödlichen Explosion. In",
     "title": "Kristallimplantat"
+  },
+  "artefakte/sonnengrossschwert": {
+    "excerpt": "Sonnengroßschwert Großschwert, das Mr. Arnold in Session 12 in der Südhöhle fand. Fundort Arnold entdeckte das Sonnengroßschwert nach dem Kampf gegen die Orcs und Goblins. Eigenschaften sind noch nich",
+    "title": "Sonnengroßschwert"
   },
   "fraktionen/axiom-konklave": {
     "excerpt": "Eine im Verborgenen operierende Organisation, von der die Öffentlichkeit nichts weiß. Ihr Name taucht nur im Untergrund, in Fragmenten von Symbolen, Gerüchten und alten Aufzeichnungen auf. Sie kontrol",
@@ -87,6 +95,10 @@
     "excerpt": "Der Winter war vorbei, und die Gruppe hatte ihn überlebt. Jeder hatte seine Monate gefüllt, so gut es ging. Sevran DVeyl hatte die Händler ersetzt, die am Brunnen gestorben waren, Handelskontakte zu d",
     "title": "Session 11"
   },
+  "kampagnen/krystal-saga/sessions/session-12": {
+    "excerpt": "Der Winter war lange vorbei, doch die Rechnung mit den Orks und Goblins war es nicht. In der Südhöhle kam es zum Kampf, und er begann nach Plan, bis er es nicht mehr tat. Die Südhöhle Orks, Goblins un",
+    "title": "Session 12"
+  },
   "kampagnen/krystal-saga/spieler/beroea": {
     "excerpt": "Beröa Ein ruhiger elfischer Mönch aus den Wäldern von Varyss, der seine Umgebung aufmerksam beobachtet und versucht, unnötiges Leid zu vermeiden. Beschreibung Beröa ist ein 31 Jahre alter Elf mit schw",
     "title": "Beröa"
@@ -94,6 +106,10 @@
   "kampagnen/krystal-saga/spieler/ikan-breathe": {
     "excerpt": "IkanBreathe.pdf Ikan Breathe Grunddaten Name: Ikan Breathe Volk: High Elf Klasse: Wizard Hintergrund: Noble Gesinnung: Neutral Good Alter: über 150 Jahre --- Aussehen - Blonde Haare - Blau-grüne Augen",
     "title": "Ikan Breathe"
+  },
+  "kampagnen/krystal-saga/spieler/lorena": {
+    "excerpt": "Lorena Tiefling-Barbarin, die in Session 12 in der Taverne von Gloomfen auf die Gruppe traf. Bekannte Ereignisse In der Taverne spielte Lorena zusammen mit Pippin Zwieback Glücksspiele. Mr. Arnold gab",
+    "title": "Lorena"
   },
   "kampagnen/krystal-saga/spieler/mr-arnold": {
     "excerpt": "Mr. Arnold Ein Steingoliath aus dem Felsenreich Stonearch, der nach langen Jahren als Einsiedler nach Kharvos aufbrach. Dort sucht er nach seinem verschwundenen Gefährten Guliver und nach einer Spur z",
@@ -302,6 +318,10 @@
   "personen/grix": {
     "excerpt": "Grix Ein Händler aus den tiefen Bereichen des Schwarzmarkts von Kharvos, der mit Erinnerungen, Emotionen und Seelenfragmenten handelt. Kein Gesicht, nur Schatten — und eine Stimme, die aus mehreren Ri",
     "title": "Grix"
+  },
+  "personen/gruk": {
+    "excerpt": "Gruk Goblinboss, den die Gruppe in Session 12 im Kerker der Südhöhle traf. Begegnung in der Südhöhle Nach dem Kampf sprach die Gruppe im Kerker mit Gruk, fütterte ihn und zeigte ihm Godrick als Gefang",
+    "title": "Gruk"
   },
   "personen/harek": {
     "excerpt": "Harek Ein alter, barfüßiger Mann aus Gloomfen, den das ganze Dorf als „alten Verrückten“ kennt. Die Prophezeiung Auf dem Erntefest erschien Harek und warf drei kleine Knochenstücke auf einen Tisch, in",
