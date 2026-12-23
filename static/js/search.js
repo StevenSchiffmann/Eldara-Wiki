@@ -18,7 +18,8 @@
     artifact: "Artefakte",
     creature: "Kreaturen",
     campaign_hub: "Kampagnen",
-    landing: "Archiv"
+    landing: "Archiv",
+    merchant: "Mitspielen"
   };
 
   // One spelling for everything typed or written: Beröa = Beroa = Beroea, Il'Shar = Ilshar.
@@ -178,7 +179,7 @@
   // Who is asked for by name gets the first line of the page; a word from the text gets the
   // sentence it stands in.
   function line(hit, terms) {
-    var text = hit.entry.text, opening = (previews[hit.entry.slug] || {}).excerpt || "";
+    var text = hit.entry.text, opening = (previews[hit.entry.slug] || {}).excerpt || text.slice(0, 260);
     var named = terms.every(function (each) { return isAsked(hit.entry.title, [each]); });
     if (named || isAsked(opening, terms)) return opening;
     var word = /[\p{L}\p{N}'’]+/gu, found;

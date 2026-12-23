@@ -1,0 +1,16 @@
+/* Quellen und Lizenzen: plain text, one column. */
+.quellen { max-width: 46rem; }
+.quellen section { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.quellen h2 { font-size: var(--font-size-2xl); }
+.quellen h3 { margin: 2rem 0 0.5rem; font-size: var(--font-size-lg); }
+.quellen p { margin: 0 0 1rem; }
+
+.quellen blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+.quellen dt { font-weight: 700; }
+.quellen dd { margin: 0 0 1rem; color: var(--color-ink-muted); }

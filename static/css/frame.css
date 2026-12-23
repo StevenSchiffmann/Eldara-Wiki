@@ -21,7 +21,7 @@ body:not(.is-scrolled) .site-header {
 }
 
 /* The last entries stand in the beam of light on the landing: they bring their own night. */
-@media (min-width: 72.01rem) {
+@media (min-width: 79.51rem) {
   body:not(.is-scrolled) .main-nav a { text-shadow: 0 0 0.3rem rgba(8, 6, 4, 0.85), 0 0 0.8rem rgba(8, 6, 4, 0.85), 0 0 1.6rem rgba(8, 6, 4, 0.7); }
 }
 
@@ -161,19 +161,19 @@ body:not(.is-scrolled) .site-header {
 .header-tool--menu[aria-expanded="true"] path:first-child { transform: translateY(4px) rotate(45deg); }
 .header-tool--menu[aria-expanded="true"] path:last-child { transform: translateY(-4px) rotate(-45deg); }
 
-@media (min-width: 72.01rem) {
+@media (min-width: 79.51rem) {
   .header-tool--menu { display: none; }
 }
 
-/* Seven entries and the search in one row: on small laptops the search gives up its key. */
-@media (min-width: 72.01rem) and (max-width: 82rem) {
-  .main-nav ul { gap: 1.1rem; }
+/* Eight entries and the search in one row: on small laptops the search gives up its key. */
+@media (min-width: 79.51rem) and (max-width: 94rem) {
+  .main-nav ul { gap: 0.95rem; }
   .header-search { width: 11.5rem; }
   .header-search kbd { display: none; }
 }
 
 /* Phone and tablet: name, search, theme, menu in one row; the nav folds out below. */
-@media (max-width: 72rem) {
+@media (max-width: 79.5rem) {
   .header-bar { min-height: 4.25rem; }
   .header-bar { flex-wrap: wrap; row-gap: 0; }
   .brand { min-height: 4.25rem; }
@@ -225,7 +225,7 @@ body:not(.is-scrolled) .site-header {
 }
 
 /* Without JS the nav cannot fold: it stays open above the page and scrolls away with it. */
-@media (max-width: 72rem) and (scripting: none) {
+@media (max-width: 79.5rem) and (scripting: none) {
   .site-header { position: static; }
   .main-nav { display: block; }
   .main-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }

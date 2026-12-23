@@ -657,6 +657,61 @@ a.film-beat:hover { color: var(--color-mark); }
   font-size: var(--font-size-md);
 }
 
+/* --- The merchant's stall: a price list, not a row of cards ----------------------------------- */
+
+.stall {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 2.5rem clamp(2.5rem, 8vw, 9rem);
+  align-items: center;
+  padding: clamp(3rem, 8vw, 7rem) max(var(--gutter), (100% - var(--column)) / 2);
+  background: var(--color-bg);
+}
+
+.stall h2 { font-size: var(--display-2); }
+
+.stall-text p {
+  max-width: 27em;
+  margin: 0 0 2rem;
+  font-size: var(--font-size-md);
+}
+
+.stall-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stall-list a {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.stall-list li:last-child a { border: 0; }
+.stall-list a:hover { color: var(--color-mark); }
+
+.stall-list svg {
+  width: 3.5rem;
+  height: 3.5rem;
+  fill: var(--gold);
+  filter: drop-shadow(0 0 1.1rem rgba(229, 163, 77, 0.4));
+}
+
+.stall-price { color: var(--color-ink-muted); }
+
+@media (max-width: 52rem) {
+  .stall { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* --- Closing skyline over the footer ------------------------------------------------------- */
 
 .skyline {
