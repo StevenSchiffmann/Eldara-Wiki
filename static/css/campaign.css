@@ -1,0 +1,101 @@
+/* Campaign hub: where the story stands, every session by what happened in it, the company,
+   and what to look up beside the table. */
+
+.latest {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.latest h2 { margin: 0; font-size: var(--display-2); }
+.latest h2 a,
+.sessions h3 a,
+.hub-party h2 a { text-decoration: underline transparent 1px; text-underline-offset: 0.15em; }
+.latest h2 a:hover,
+.latest h2 a:focus-visible,
+.sessions h3 a:hover,
+.sessions h3 a:focus-visible,
+.hub-party h2 a:hover,
+.hub-party h2 a:focus-visible { color: var(--color-mark); text-decoration-color: currentColor; }
+
+.latest-story p { max-width: 34em; margin: 1.25rem 0 0; font-size: clamp(1.25rem, 1.6vw, 1.4375rem); line-height: 1.5; }
+.latest-story p:last-child { margin-top: 1.75rem; }
+.latest .faces-row { grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr)); }
+
+[data-theme="light"] .button--primary { border-color: #8a2717; background: #8a2717; color: #f7f0e1; }
+
+.sessions,
+.hub-party,
+.beside { margin-top: clamp(4.5rem, 10vw, 9rem); }
+
+:is(.sessions, .hub-party, .beside) h2 { margin: 0 0 clamp(1.5rem, 3vw, 2.75rem); font-size: var(--display-2); }
+
+.sessions ol { list-style: none; margin: 0; padding: 0; }
+
+.sessions li {
+  display: grid;
+  grid-template-columns: clamp(3.5rem, 6vw, 6rem) minmax(0, 36rem) minmax(0, 1fr);
+  gap: 0 clamp(1rem, 3vw, 3rem);
+  padding: clamp(1.25rem, 2.2vw, 2rem) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* The session numbers players use, in rubric. */
+.session-number {
+  color: var(--color-mark);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.4vw, 4rem);
+  letter-spacing: -0.03em;
+  line-height: 0.85;
+}
+
+.sessions h3 { margin: 0 0 0.5rem; font-size: clamp(1.625rem, 2.5vw, 2.25rem); }
+.sessions li p { margin: 0; font-size: var(--font-size-md); line-height: 1.45; text-wrap: pretty; }
+.sessions .session-scenes { padding-top: 0.35rem; color: var(--color-ink-muted); font-size: var(--font-size-base); }
+
+.beside {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.beside-lists { display: grid; align-content: start; gap: 2rem; }
+.beside h2 { margin-bottom: 0.4rem; font-size: var(--display-3); }
+.beside ul { list-style: none; margin: 0; padding: 0; font-size: var(--font-size-md); }
+.beside li { padding: 0.2rem 0; }
+.beside-lists a { text-decoration: underline var(--color-accent) 1px; text-underline-offset: 0.2em; }
+.beside-lists a:hover,
+.beside-lists a:focus-visible { color: var(--color-mark); }
+
+/* New since the last session: one fold per kind, so a big update never becomes a wall. */
+.changelog[hidden] { display: none; }
+.changelog summary { padding: 0.25rem 0; cursor: pointer; font-size: var(--font-size-md); }
+.changelog summary::marker { color: var(--color-accent); }
+.changelog ul { padding-left: 1.2rem; }
+
+/* --- /kampagnen/ --------------------------------------------------------------------------------- */
+
+.campaigns { list-style: none; display: grid; gap: clamp(3rem, 7vw, 6rem); margin: 0; padding: 0; }
+.campaigns li { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); align-items: end; gap: 0 clamp(1.5rem, 4vw, 4rem); }
+.campaigns li > a { display: contents; text-decoration: none; }
+.campaigns img { grid-row: span 2; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.campaigns h2 { margin: 0; font-size: var(--display-2); }
+.campaigns li > a:hover h2,
+.campaigns li > a:focus-visible h2 { color: var(--color-mark); }
+.campaigns p { align-self: start; margin: 1rem 0 0; font-size: var(--font-size-md); }
+.campaigns p a { text-decoration: underline var(--color-accent) 1px; text-underline-offset: 0.2em; }
+
+@media (max-width: 60rem) {
+  .latest,
+  .beside { grid-template-columns: minmax(0, 1fr); }
+  .sessions li { grid-template-columns: clamp(3rem, 12vw, 5rem) minmax(0, 1fr); }
+  .sessions .session-scenes { grid-column: 2; }
+}
+
+@media (max-width: 46rem) {
+  .campaigns li { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .campaigns img { grid-row: auto; }
+  .campaigns p { margin-top: 0; }
+  .sessions li p { font-size: var(--font-size-base); }
+}

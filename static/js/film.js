@@ -2,18 +2,16 @@
    Scroll films (landing page): each [data-film] section is a tall track with a sticky stage;
    the scroll position inside the track picks the frame of a pre-rendered image sequence
    (<base>/d/001.webp … for wide screens, <base>/m/… for portrait phones), drawn to a canvas.
-   Between two frames the next one is blended in, so 81 frames still scrub smoothly.
-   The section gets --p (0…1) for the CSS text beats. Also drives [data-reveal],
-   [data-parallax], the background loops (video[data-loop]) and the stage's --scroll
+   Between two frames the next one is blended in, so 41 frames still scrub smoothly.
+   The section gets --p (0…1) for the CSS text beats. Also drives the
+   background loops (video[data-loop]) and the stage's --scroll
    (0 at the top, 1 one screen down). Reduced motion: nothing here runs; the stills stay. */
 (function () {
   "use strict";
   var root = document.documentElement;
   if (!root.classList.contains("js-film")) return;
-  root.classList.add("js-reveal"); // hide [data-reveal] only once this script is surely running
 
   var films = Array.prototype.map.call(document.querySelectorAll("[data-film]"), setup);
-  var parallax = document.querySelectorAll("[data-parallax]");
   var stage = document.querySelector(".stage");
   var active = new Set();
   var ticking = false;
@@ -24,6 +22,9 @@
       section: section,
       canvas: canvas,
       ctx: canvas.getContext("2d"),
+      beats: Array.prototype.map.call(section.querySelectorAll("a.film-beat"), function (beat) {
+        return { link: beat, from: +beat.style.getPropertyValue("--a"), to: +beat.style.getPropertyValue("--b") };
+      }),
       base: section.getAttribute("data-film"),
       count: parseInt(section.getAttribute("data-frames"), 10) || 1,
       frames: [],
@@ -94,6 +95,7 @@
     var s = Math.max(film.w / img.naturalWidth, film.h / img.naturalHeight);
     var dw = img.naturalWidth * s;
     var dh = img.naturalHeight * s;
+    film.ctx.imageSmoothingQuality = "high";
     film.ctx.globalAlpha = alpha;
     film.ctx.drawImage(img, (film.w - dw) / 2, (film.h - dh) / 2, dw, dh);
   }
@@ -123,7 +125,9 @@
     ticking = false;
     var moving = false;
     active.forEach(function (film) {
-      film.target = progress(film);
+      // Aim at a whole frame: two frames are blended only while the camera moves, so a page
+      // at rest never shows a double exposure.
+      film.target = Math.round(progress(film) * (film.count - 1)) / (film.count - 1);
       // Eased follow, like a camera on a dolly: never jumps, settles within ~0.3 s.
       var d = film.target - film.p;
       film.p = Math.abs(d) < 0.0005 ? film.target : film.p + d * 0.14;
@@ -131,17 +135,12 @@
       film.section.style.setProperty("--p", film.p.toFixed(4));
       film.section.classList.toggle("is-past-intro", film.p > 0.14);
       film.section.classList.toggle("is-finale", film.p > 0.8);
+      film.beats.forEach(function (beat) { beat.link.classList.toggle("is-on", film.p > beat.from && film.p < beat.to); });
       resize(film);
       draw(film);
     });
     var vh = window.innerHeight;
     if (stage) stage.style.setProperty("--scroll", Math.min(1, window.scrollY / vh).toFixed(3));
-    parallax.forEach(function (el) {
-      var r = el.parentElement.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      var shift = (r.top + r.height / 2 - vh / 2) * -parseFloat(el.getAttribute("data-parallax"));
-      el.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0) scale(1.12)";
-    });
     if (moving) request();
   }
 
@@ -158,13 +157,6 @@
   }, { rootMargin: "150% 0px" });
   films.forEach(function (film) { seen.observe(film.section); });
 
-  var reveal = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); reveal.unobserve(entry.target); }
-    });
-  }, { rootMargin: "0px 0px -12% 0px" });
-  document.querySelectorAll("[data-reveal]").forEach(function (el) { reveal.observe(el); });
-
   // Background loops get their source only here, so a reader who asked for less motion or
   // is saving data never downloads them. They play while their watch target is on screen
   // (the page head for the fixed stage) and fade in over the still once they really run.
@@ -174,19 +166,10 @@
     var playing = video.play();
     if (playing) playing.catch(function () { /* autoplay refused: the still stays */ });
   }
-  var hover = window.matchMedia("(hover: hover)").matches;
   document.querySelectorAll("video[data-loop]").forEach(function (video) {
     var media = video.getAttribute("data-loop-media");
     if (saveData || (media && !window.matchMedia(media).matches)) return;
     video.addEventListener("playing", function () { video.classList.add("is-playing"); });
-    // Tiles wake up only under the cursor; on touch screens they stay still.
-    if (video.hasAttribute("data-loop-hover")) {
-      var tile = video.closest(".tile, a");
-      if (!hover || !tile) return;
-      tile.addEventListener("pointerenter", function () { start(video); });
-      tile.addEventListener("pointerleave", function () { video.pause(); });
-      return;
-    }
     var watch = document.querySelector(video.getAttribute("data-loop-watch")) || video;
     new IntersectionObserver(function (entries) {
       if (entries[0].isIntersecting) {

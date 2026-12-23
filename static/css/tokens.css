@@ -6,19 +6,46 @@
    wins, (3) `[data-theme="dark"]` — explicit manual override regardless of system preference.
    `theme.js` only ever sets/removes the `data-theme` attribute; it never touches these values. */
 
-/* --- Self-hosted faces (site/static/fonts/, no CDN) ---------------------------------
-   These files shipped with B10 but were never declared, so every page in the archive has
-   been rendering in the Times New Roman fallback. `swap` because the text matters more
-   than the face: the chronicle is readable from the first paint either way.
-
-   Cinzel is vendored at 600 only. Headings therefore ask for 600 rather than 700 — a
-   700 request against a 600-only family makes the browser synthesise a smeared faux-bold. */
+/* --- Self-hosted faces (site/static/fonts/, no CDN, see site/fonts-provenance) -------
+   IM Fell Double Pica sets every heading: Oxford types of the 1670s, in normal upper and
+   lower case, large and tight. It exists in one weight, so headings always ask for 400.
+   EB Garamond sets the text. `swap`: the chronicle is readable from the first paint. */
 @font-face {
-  font-family: "Cinzel";
-  src: url("../fonts/Cinzel-SemiBold.woff2") format("woff2");
-  font-weight: 600;
+  font-family: "IM Fell Double Pica";
+  src: url("../fonts/IMFellDoublePica-Regular.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: "IM Fell Double Pica";
+  src: url("../fonts/IMFellDoublePica-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Fell cuts its 1 like a Roman I ("11" reads as "II"): figures come from EB Garamond, brought
+   up to the size of Fell's capitals. */
+@font-face {
+  font-family: "IM Fell Double Pica";
+  src: url("../fonts/EBGaramond-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+30-39;
+  size-adjust: 108%;
+}
+
+@font-face {
+  font-family: "IM Fell Double Pica";
+  src: url("../fonts/EBGaramond-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+30-39;
+  size-adjust: 108%;
 }
 
 @font-face {
@@ -45,7 +72,72 @@
   font-display: swap;
 }
 
+/* Until the two faces arrive their stand-ins take the same room, so no line of text jumps:
+   size and height of each are measured against the real face. */
+@font-face {
+  font-family: "Garamond on Georgia";
+  src: local("Georgia");
+  font-style: normal;
+  size-adjust: 85.9%;
+  ascent-override: 117.2%;
+  descent-override: 34.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Garamond on Georgia";
+  src: local("Georgia Italic"), local("Georgia-Italic");
+  font-style: italic;
+  size-adjust: 83.0%;
+  ascent-override: 121.4%;
+  descent-override: 35.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Garamond on Noto";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  font-style: normal;
+  size-adjust: 79.5%;
+  ascent-override: 126.7%;
+  descent-override: 37.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Garamond on Noto";
+  src: local("Noto Serif Italic"), local("NotoSerif-Italic");
+  font-style: italic;
+  size-adjust: 78.1%;
+  ascent-override: 128.9%;
+  descent-override: 38.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fell on Georgia";
+  src: local("Georgia");
+  font-style: normal;
+  size-adjust: 90.5%;
+  ascent-override: 103.8%;
+  descent-override: 34.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fell on Noto";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  font-style: normal;
+  size-adjust: 84.1%;
+  ascent-override: 111.6%;
+  descent-override: 37.3%;
+  line-gap-override: 0%;
+}
+
 :root {
+  /* the travelling light (funke.css): the hall in the dark and its candle, in both themes */
+  --funke-grund: 12 9 6;
+  --funke-licht: 255 176 84;
   /* --- Color tokens: parchment-chronicle light mode --- */
   --color-bg: #f0e6d2;
   --color-bg-alt: #e6d5ae;
@@ -56,6 +148,7 @@
   --color-accent-contrast: #3b2f1e;
   --color-border: #d8c2a0;
   --color-focus: #7c1f1f;
+  --color-mark: #8c2323; /* found words, the latest entry: rubric red, gold by candlelight */
 
   /* Status vocabulary for NPC/player lookup. Always paired with the status word itself —
      never the only carrier of the meaning. Tuned for >=4.5:1 on --color-surface. */
@@ -64,18 +157,25 @@
   --color-status-warn: #8a5a12;
 
   /* --- Type tokens: self-hosted serif pair (site/static/fonts/, no CDN) --- */
-  --font-display: "Cinzel", "Times New Roman", serif;
-  --font-body: "EB Garamond", "Iowan Old Style", "Georgia", serif;
+  --font-display: "IM Fell Double Pica", "Fell on Georgia", "Fell on Noto", serif;
+  --font-body: "EB Garamond", "Garamond on Georgia", "Garamond on Noto", serif;
 
-  --font-size-sm: 0.875rem;
-  --font-size-base: 1rem;
-  --font-size-md: 1.125rem;
-  --font-size-lg: 1.375rem;
-  --font-size-xl: 1.875rem;
-  --font-size-2xl: 2.5rem;
+  /* Garamond runs small: 18px is the floor for text, 16px for side notes. */
+  --font-size-sm: 1rem;
+  --font-size-base: 1.125rem;
+  --font-size-md: 1.25rem;
+  --font-size-lg: 1.625rem;
+  --font-size-xl: 2.25rem;
+  --font-size-2xl: 3rem;
 
-  --line-height-tight: 1.2;
-  --line-height-base: 1.6;
+  /* Display sizes for IM Fell, one per role. `display-1` is a page's one big title. */
+  --display-1: clamp(3.5rem, 9.4vw, 9rem);
+  --display-2: clamp(2.6rem, 5.6vw, 5.25rem);
+  --display-3: clamp(1.6rem, 2.3vw, 2.1rem);
+  --display-tracking: -0.015em;
+
+  --line-height-tight: 1.05;
+  --line-height-base: 1.55;
 
   /* --- Spacing scale --- */
   --space-1: 0.25rem;
@@ -115,6 +215,7 @@
     --color-accent-contrast: #17120d;
     --color-border: #4a3b28;
     --color-focus: #e5a34d;
+    --color-mark: #f2c07a;
     --color-status-alive: #8fbf7a;
     --color-status-gone: #e08a8a;
     --color-status-warn: #e5a34d;
@@ -133,6 +234,7 @@
   --color-accent-contrast: #17120d;
   --color-border: #4a3b28;
   --color-focus: #e5a34d;
+  --color-mark: #f2c07a;
   --color-status-alive: #8fbf7a;
   --color-status-gone: #e08a8a;
   --color-status-warn: #e5a34d;

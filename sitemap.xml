@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/artefakte/armband-des-letzten-widerstands/</loc></url>
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/artefakte/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/artefakte/kristallimplantat/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/artefakte/sonnengrossschwert/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/charakterschmiede/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/fraktionen/axiom-konklave/</loc></url>
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/fraktionen/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/fraktionen/innerer-zirkel/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/fraktionen/varrekdonalds/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/</loc></url>
@@ -12,6 +14,7 @@
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/a-rift-opens/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/a-rift-opens/quests/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/a-rift-opens/spieler/</loc></url>
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/events/bankett/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/events/blutturnier/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/handouts/</loc></url>
@@ -40,12 +43,14 @@
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/sevran-dveyl/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kampagnen/krystal-saga/spieler/ulfgar-eisenherz/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/karten/</loc></url>
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kreaturen/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kreaturen/kristalltraeger/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/kreaturen/modron/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/lore/ancient-tongue/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/lore/arbeitslager/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/lore/elarion/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/lore/il-shar/</loc></url>
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/lore/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/lore/mana/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/lore/relikte/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/lore/runen/</loc></url>
@@ -61,6 +66,7 @@
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/orte/eldara/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/orte/gloomfen/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/orte/grosses-hospital/</loc></url>
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/orte/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/orte/kharvos/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/orte/lighthaven/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/orte/marktviertel/</loc></url>
@@ -114,5 +120,6 @@
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/zeitlinie/der-fall-der-zivilisation/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/zeitlinie/der-schwarze-regen/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/zeitlinie/der-tag-ohne-mana/</loc></url>
+  <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/zeitlinie/</loc></url>
   <url><loc>https://stevenschiffmann.github.io/Eldara-Wiki/zeitlinie/siebenjaehriger-krieg-von-andurin/</loc></url>
 </urlset>

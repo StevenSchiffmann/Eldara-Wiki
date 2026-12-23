@@ -1,0 +1,358 @@
+/* The frame around every page: header and footer. ------------------------------------------- */
+
+/* --- Header: one quiet line. Transparent over the stage, solid once the page moves
+   (header.js sets .is-scrolled). ------------------------------------------------------------- */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-sticky);
+  background: linear-gradient(180deg, rgba(8, 6, 4, 0.8), rgba(8, 6, 4, 0));
+  transition: background-color 300ms ease;
+}
+
+/* Over the stage the header is candlelit in both themes. */
+body:not(.is-scrolled) .site-header {
+  --color-bg: #17120d;
+  --color-border: rgba(229, 163, 77, 0.45);
+  --color-ink: #f4ecdb;
+  --color-ink-muted: #d6c8ab;
+  --color-focus: #e5a34d;
+}
+
+/* The last entries stand in the beam of light on the landing: they bring their own night. */
+@media (min-width: 72.01rem) {
+  body:not(.is-scrolled) .main-nav a { text-shadow: 0 0 0.3rem rgba(8, 6, 4, 0.85), 0 0 0.8rem rgba(8, 6, 4, 0.85), 0 0 1.6rem rgba(8, 6, 4, 0.7); }
+}
+
+.is-scrolled .site-header { background: var(--color-bg); }
+
+/* Without JS nothing notices the scrolling: the ground is there from the start. */
+@media (scripting: none) {
+  .site-header { background: #0d0a07; }
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.6vw, 2.75rem);
+  width: min(100% - 2 * var(--gutter), var(--column));
+  min-height: 5rem;
+  margin-inline: auto;
+}
+
+.brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 2.75rem;
+  height: 2.75rem;
+  transition: transform 600ms var(--ease-out);
+}
+
+.brand:hover .brand-mark,
+.brand:focus-visible .brand-mark { transform: rotate(22.5deg); }
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: var(--display-tracking);
+  line-height: 1;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: clamp(1rem, 1.9vw, 2rem);
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  display: block;
+  padding: 0.5rem 0;
+  color: var(--color-ink-muted);
+  font-size: 1.1875rem;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.35em;
+  white-space: nowrap;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-accent);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.header-search,
+.header-tool {
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+/* A line to write on, not a button: the search is the widest thing in the bar. */
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: clamp(13rem, 21vw, 18rem);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font: inherit;
+  text-align: left;
+}
+
+.header-search-label { flex: 1; }
+
+.header-search kbd {
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.header-tool {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+}
+
+.header-search:hover,
+.header-search:focus-visible,
+.header-tool:hover,
+.header-tool:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.header-search[hidden],
+.header-tool[hidden] { display: none; }
+
+/* Light shows the moon (switch to dark), dark shows the sun. */
+.header-tool--theme .icon-sun,
+[data-theme="light"] .header-tool--theme .icon-moon { display: none; }
+[data-theme="light"] .header-tool--theme .icon-sun { display: block; }
+
+/* Open, the two lines of the menu cross. */
+.header-tool--menu path { transition: transform 200ms var(--ease-out); }
+.header-tool--menu path:first-child { transform-origin: 12px 8px; }
+.header-tool--menu path:last-child { transform-origin: 12px 16px; }
+.header-tool--menu[aria-expanded="true"] path:first-child { transform: translateY(4px) rotate(45deg); }
+.header-tool--menu[aria-expanded="true"] path:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+@media (min-width: 72.01rem) {
+  .header-tool--menu { display: none; }
+}
+
+/* Seven entries and the search in one row: on small laptops the search gives up its key. */
+@media (min-width: 72.01rem) and (max-width: 82rem) {
+  .main-nav ul { gap: 1.1rem; }
+  .header-search { width: 11.5rem; }
+  .header-search kbd { display: none; }
+}
+
+/* Phone and tablet: name, search, theme, menu in one row; the nav folds out below. */
+@media (max-width: 72rem) {
+  .header-bar { min-height: 4.25rem; }
+  .header-bar { flex-wrap: wrap; row-gap: 0; }
+  .brand { min-height: 4.25rem; }
+  .header-tools { gap: 0.25rem; margin-right: -0.6rem; }
+
+  .header-search {
+    width: auto;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    justify-content: center;
+    border: 0;
+    color: var(--color-ink);
+  }
+
+  .header-search kbd { display: none; }
+
+  .main-nav {
+    display: none;
+    order: 1;
+    width: 100%;
+    padding-bottom: 1.25rem;
+  }
+
+  .is-menu-open .main-nav { display: block; }
+  .main-nav ul { display: block; }
+
+  .main-nav a {
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    letter-spacing: var(--display-tracking);
+    line-height: 1.2;
+  }
+
+  /* An unfolded menu needs a floor under it, whatever it covers; the page behind it steps back
+     into the dark, and a tap there folds the menu up again (header.js). */
+  .site-header:has(.is-menu-open) { background: var(--color-bg); }
+
+  body:has(.is-menu-open)::after {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-sticky) - 1);
+    background: rgba(8, 6, 4, 0.72);
+    content: "";
+    cursor: pointer; /* iOS sends no click without it */
+  }
+}
+
+/* Without JS the nav cannot fold: it stays open above the page and scrolls away with it. */
+@media (max-width: 72rem) and (scripting: none) {
+  .site-header { position: static; }
+  .main-nav { display: block; }
+  .main-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .main-nav a { border: 0; font-size: 1.375rem; }
+}
+
+@media (max-width: 40rem) {
+  .header-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .brand { gap: 0.6rem; }
+  .brand-mark { width: 2.4rem; height: 2.4rem; }
+}
+
+.breadcrumbs {
+  /* Each step is 44 px tall for a thumb; the negative margin keeps the line where it looks right. */
+  width: min(100% - 2 * var(--gutter), var(--column));
+  margin: -0.65rem auto 0;
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-sm);
+}
+
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumbs li { display: flex; align-items: center; min-height: 2.75rem; }
+
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: "\203A";
+  margin-left: 0.4rem;
+}
+
+.breadcrumbs a:hover,
+.breadcrumbs a:focus-visible { color: var(--color-ink); }
+
+/* --- Footer: the last page of the book. Every way back in, the die, the name. ---------------- */
+
+.site-footer { background: var(--color-bg); }
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(3rem, 7vw, 6rem) 3rem;
+  width: min(100% - 2 * var(--gutter), var(--column));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 2.5vw, 2.5rem) 0 clamp(2rem, 4vw, 3rem);
+}
+
+.footer-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+}
+
+.footer-ways h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.625rem;
+}
+
+.footer-ways ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-ways a {
+  display: block;
+  padding: 0.3rem 0;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.footer-ways a:hover,
+.footer-ways a:focus-visible {
+  color: var(--color-ink);
+  text-decoration: underline var(--color-accent) 1px;
+  text-underline-offset: 0.3em;
+}
+
+.footer-credit {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-size: var(--display-3);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.2;
+}
+
+.footer-credit a {
+  text-decoration: underline var(--color-accent) 1px;
+  text-underline-offset: 0.2em;
+}
+
+.footer-credit a:hover,
+.footer-credit a:focus-visible { color: var(--color-mark); }
+
+.footer-legal {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+@media (max-width: 52rem) {
+  .footer-inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark { transition: none; }
+}

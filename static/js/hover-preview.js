@@ -1,11 +1,11 @@
-/* Eldara Wiki — B20 hover previews. */
+/* Eldara Wiki — B20 hover previews: a card with the first sentences of a linked page. Names
+   without a page (.unresolved) say so in the same card, also on a tap. */
 (function () {
   "use strict";
 
-  if (window.matchMedia("(pointer: coarse)").matches) {
-    return;
-  }
-
+  // A finger opens links at once; for it only the undiscovered names have something to say.
+  var coarse = window.matchMedia("(pointer: coarse)").matches;
+  var selector = coarse ? ".unresolved" : "a.wikilink, .unresolved";
   var stylesheet = document.createElement("link");
   var scriptUrl = document.currentScript && document.currentScript.src;
   stylesheet.rel = "stylesheet";
@@ -13,6 +13,8 @@
     ? scriptUrl.replace(/js\/hover-preview\.js(?:\?.*)?$/, "css/hover-preview.css")
     : "static/css/hover-preview.css";
   document.head.appendChild(stylesheet);
+  // The site may live under a sub-path (GitHub Pages: /Eldara-Wiki/); this script knows where.
+  var baseUrl = scriptUrl ? scriptUrl.replace(/static\/js\/hover-preview\.js(?:\?.*)?$/, "") : "/";
 
   var previewPromise = null;
   var card = document.createElement("aside");
@@ -27,7 +29,7 @@
 
   function getPreviews() {
     if (!previewPromise) {
-      previewPromise = fetch("/previews.json")
+      previewPromise = fetch(baseUrl + "previews.json")
         .then(function (response) {
           if (!response.ok) {
             return null;
@@ -42,7 +44,7 @@
   }
 
   function linkFor(target) {
-    return target && target.closest ? target.closest("a.wikilink") : null;
+    return target && target.closest ? target.closest(selector) : null;
   }
 
   function hideCard() {
@@ -66,8 +68,25 @@
     card.style.top = Math.max(8, top) + "px";
   }
 
+  function fillCard(link, heading, text) {
+    var title = document.createElement("strong");
+    var excerpt = document.createElement("span");
+    title.textContent = heading;
+    excerpt.textContent = text;
+    card.replaceChildren(title, excerpt);
+    card.hidden = false;
+    card.classList.add("is-visible");
+    link.setAttribute("aria-describedby", "eldara-hover-preview");
+    card.id = "eldara-hover-preview";
+    positionCard(link);
+  }
+
   function showCard(link) {
-    var slug = link.getAttribute("href").replace(/^\/+|\/+$/g, "");
+    if (link.classList.contains("unresolved")) {
+      fillCard(link, "Noch nicht entdeckt", "Zu diesem Namen gibt es im Archiv noch keinen Eintrag.");
+      return;
+    }
+    var slug = link.href.split("#")[0].replace(baseUrl, "").replace(/^\/+|\/+$/g, "");
 
     if (!slug) {
       return;
@@ -77,18 +96,7 @@
       if (!preview || currentLink !== link) {
         return;
       }
-      card.textContent = "";
-      var title = document.createElement("strong");
-      var excerpt = document.createElement("span");
-      title.textContent = preview.title || "";
-      excerpt.textContent = preview.excerpt || "";
-      card.appendChild(title);
-      card.appendChild(excerpt);
-      card.hidden = false;
-      card.classList.add("is-visible");
-      link.setAttribute("aria-describedby", "eldara-hover-preview");
-      card.id = "eldara-hover-preview";
-      positionCard(link);
+      fillCard(link, preview.title || "", preview.excerpt || "");
     });
   }
 
@@ -117,6 +125,15 @@
     var link = linkFor(event.target);
     if (link && !link.contains(event.relatedTarget)) {
       hideTimer = window.setTimeout(hideCard, 40);
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    var name = event.target.closest(".unresolved");
+    if (name) {
+      requestCard(name, true);
+    } else if (coarse) {
+      hideCard();
     }
   });
 

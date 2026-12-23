@@ -1,4 +1,4 @@
-/* Eldara Wiki — B22 "Neu seit letzter Session" panel.
+/* Eldara Wiki — B22 "Neu seit der letzten Sitzung" panel (campaign hub).
  * Fetch failure or empty additions never shows an error box — the panel just stays quiet.
  */
 (function () {
@@ -35,23 +35,8 @@
       return entry.campaign === campaign || entry.campaign === null;
     });
 
-    var heading = document.createElement("h3");
-    heading.className = "changelog-heading";
-    heading.textContent = "Neu seit letzter Session";
-    panel.appendChild(heading);
-
-    if (data.baseline_session === null) {
-      var subline = document.createElement("p");
-      subline.className = "changelog-subline";
-      subline.textContent = "Der Anfang der Aufzeichnungen.";
-      panel.appendChild(subline);
-    }
-
-    if (additions.length === 0) {
-      var empty = document.createElement("p");
-      empty.className = "changelog-empty";
-      empty.textContent = "Nichts Neues seit der letzten Sitzung.";
-      panel.appendChild(empty);
+    // Without a baseline everything would count as new, and the panel would list the archive.
+    if (data.baseline_session === null || additions.length === 0) {
       return;
     }
 
@@ -68,11 +53,9 @@
 
     order.forEach(function (key) {
       var label = TYPE_LABELS[key] || "Archiv";
-      var group = document.createElement("div");
-      group.className = "changelog-group";
-
-      var groupHeading = document.createElement("h4");
-      groupHeading.textContent = label;
+      var group = document.createElement("details");
+      var groupHeading = document.createElement("summary");
+      groupHeading.textContent = label + " (" + groups[key].length + ")";
       group.appendChild(groupHeading);
 
       var list = document.createElement("ul");
@@ -87,5 +70,6 @@
       group.appendChild(list);
       panel.appendChild(group);
     });
+    panel.hidden = false;
   }
 })();

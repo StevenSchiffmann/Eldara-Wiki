@@ -1,69 +1,163 @@
-/* Eldara Wiki — search panel (B12), using the frozen theme tokens. */
-.site-search {
-  position: relative;
-  z-index: 40;
-  flex: 1 1 18rem;
-  max-width: 28rem;
+/* The search dialog: one large line to write on, answers underneath. Search is how the
+   archive is used at the table, so it gets the whole width and the big type. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* The page stays where it is while a dialog (search, map table) lies on it. */
+:root:has(dialog[open]) { overflow: hidden; }
+
+.search-dialog {
+  --search-top: clamp(0.75rem, 9svh, 7rem);
+  width: min(100% - 2 * var(--gutter), 54rem);
+  max-width: none;
+  height: calc(100dvh - var(--search-top));
+  max-height: none;
+  margin: var(--search-top) auto auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  overflow: visible;
 }
+
+.search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-dialog::backdrop { background: var(--color-bg); }
 
 .search-form {
   display: flex;
-  gap: var(--space-1);
+  flex: none;
+  align-items: center;
+  border-bottom: 2px solid var(--color-accent);
 }
 
 .search-form input {
   min-width: 0;
   flex: 1;
-  padding: var(--space-1) var(--space-2);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-base);
-  background: var(--color-surface);
+  padding: 0.35rem 0;
+  border: 0;
+  outline: 0; /* the gold line under the field is its focus mark */
+  background: none;
   color: var(--color-ink);
-  font: inherit;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw, 3.5rem);
+  letter-spacing: var(--display-tracking);
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-.search-form button {
-  padding: var(--space-1) var(--space-2);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-base);
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
-  font: inherit;
+.search-form input::-webkit-search-cancel-button { display: none; }
+.search-form input::placeholder { color: var(--color-ink-muted); opacity: 0.75; }
+
+.search-close {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  place-items: center;
+  margin-right: -0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
   cursor: pointer;
 }
 
-.search-results {
-  position: absolute;
-  z-index: 100;
-  top: calc(100% + var(--space-1));
-  left: 0;
-  right: 0;
-  max-height: 70vh;
-  overflow-y: auto;
-  padding: var(--space-2);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-base);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
+.search-close:hover { color: var(--color-ink); }
 
-.search-form input::placeholder {
+.search-hint {
+  margin: 0.9rem 0 0;
   color: var(--color-ink-muted);
-  opacity: 1;
 }
 
-.search-group + .search-group { margin-top: var(--space-2); }
-.search-group h2 { margin: 0 0 var(--space-1); font-size: var(--font-size-sm); color: var(--color-ink-muted); }
-.search-group ul { list-style: none; margin: 0; padding: 0; }
-.search-result { display: block; padding: var(--space-2); text-decoration: none; border-radius: var(--radius-base); }
-.search-result:hover, .search-result:focus-visible { background: var(--color-bg-alt); }
-.search-result strong, .search-result-type, .search-result-snippet { display: block; }
-.search-result-type { color: var(--color-ink-muted); font-size: var(--font-size-sm); }
-.search-result-snippet { overflow: hidden; color: var(--color-ink-muted); font-size: var(--font-size-sm); text-overflow: ellipsis; white-space: nowrap; }
-.search-empty { margin: var(--space-2); color: var(--color-ink-muted); }
-.search-results mark { background: var(--color-accent); color: var(--color-accent-contrast); }
-.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.search-dialog:has(.search-results > *) .search-hint,
+.search-dialog:has(.search-result) .search-browse { display: none; }
 
-@media (max-width: 42rem) {
-  .site-search { flex-basis: 100%; max-width: none; }
+.search-browse {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin-top: 0.75rem;
+}
+
+.search-browse a {
+  padding: 0.5rem 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  text-decoration: underline var(--color-accent) 1px;
+  text-underline-offset: 0.2em;
+}
+
+.search-browse a:hover,
+.search-browse a:focus-visible { color: var(--color-mark); }
+
+.search-results {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Group name in the margin, its hits beside it. */
+.search-group {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0 1.5rem;
+  padding: 1rem 0;
+}
+
+.search-group + .search-group { border-top: 1px solid var(--color-border); }
+
+.search-group h2 {
+  margin: 0;
+  padding-top: 0.55rem;
+  color: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+.search-group ul { list-style: none; margin: 0; padding: 0; }
+
+.search-result {
+  display: block;
+  padding: 0.35rem 0.75rem 0.5rem;
+  text-decoration: none;
+}
+
+.search-result:hover,
+.search-result:focus-visible { background: color-mix(in srgb, var(--color-accent) 16%, transparent); }
+
+.search-result strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Two lines of the page, cut with an ellipsis. */
+.search-result span {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.15rem;
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.search-results mark { background: none; color: var(--color-mark); }
+.search-note { margin: 1rem 0 0; font-size: var(--font-size-md); }
+
+@media (max-width: 40rem) {
+  .search-dialog { --search-top: 0.75rem; }
+  .search-group { grid-template-columns: minmax(0, 1fr); }
+  .search-group h2 { padding-top: 0; }
+  .search-result { padding-inline: 0; }
 }

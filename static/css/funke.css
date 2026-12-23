@@ -1,0 +1,9 @@
+/* Der Funke: first picture on arrival (same as the last one of the leaving site) and the stage for funke.js */
+.funke { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2147483000; pointer-events: none; }
+html[data-funke]::before, html[data-funke]::after { content: ''; position: fixed; z-index: 2147482999; pointer-events: none; animation: funke-notausgang .4s 6s forwards; }
+html[data-funke]::before { inset: 0; background: rgb(var(--funke-grund)); }
+html[data-funke]::after { left: 50%; top: 50%; width: 162px; height: 162px; margin: -81px; border-radius: 50%;
+  animation: funke-atem .5s ease-in-out infinite alternate, funke-notausgang .4s 6s forwards;
+  background: radial-gradient(circle closest-side, #fff8ec 0, rgb(var(--funke-licht)) 6%, rgb(var(--funke-licht) / .5) 11%, rgb(var(--funke-licht) / .26) 16%, rgb(var(--funke-licht) / .07) 45%, transparent); }
+@keyframes funke-atem { to { transform: scale(1.06); } }
+@keyframes funke-notausgang { to { opacity: 0; visibility: hidden; } }

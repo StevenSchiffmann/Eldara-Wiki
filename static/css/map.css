@@ -1,234 +1,234 @@
-/* B17 map panel + lightbox. Themed via tokens.css custom properties, both light/dark modes
-   inherit automatically since every color here is a var(--color-*) reference. */
+/* Maps: the pictures that open the map table (map.js), and the table itself. */
 
-.map-panel-preview {
-  display: block;
-  position: relative;
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  text-decoration: none;
-  box-shadow: var(--shadow-card);
-}
-
-.map-panel-preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.map-panel-caption {
-  display: block;
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: var(--font-size-sm);
-  letter-spacing: 0.02em;
-}
-
-.map-panel-preview:hover .map-panel-caption,
-.map-panel-preview:focus-visible .map-panel-caption {
-  color: var(--color-accent);
-}
-
-/* --- Map room (/karten/) --- */
-
-.map-room-header {
-  max-width: var(--max-width-prose);
-  margin-bottom: var(--space-5);
-}
-
-.map-room-header p {
-  color: var(--color-ink-muted);
-  font-size: var(--font-size-md);
-}
-
-.map-room-grid {
+/* Every map whole, none cropped: a map takes width by its shape, so a row has one height. */
+.map-room {
+  --size: 16rem;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-  gap: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 2.2vw, 2rem);
   margin: 0;
   padding: 0;
 }
 
-/* The chart lifts off the table under the hand. */
-.map-room-item .map-panel-preview {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+.map-room + .map-room { --size: 11rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.map-room > li { flex: var(--ratio) 1 calc(var(--ratio) * var(--size)); }
+
+@media (max-width: 34rem) {
+  .map-room > li { flex-basis: 100%; }
 }
 
-.map-room-item .map-panel-preview:hover,
-.map-room-item .map-panel-preview:focus-visible {
-  transform: translateY(-0.25rem);
-  box-shadow: 0 1rem 2.2rem rgba(0, 0, 0, 0.5), 0 0 0 1px var(--color-accent);
+.map-card { display: block; text-decoration: none; }
+
+.map-card img {
+  width: 100%;
+  height: auto;
+  transition: filter 200ms ease;
 }
 
-.map-room-item .map-panel-preview img {
-  aspect-ratio: 3 / 2;
-  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.map-room-item .map-panel-preview:hover img {
-  transform: scale(1.03);
-}
-
-.map-panel-caption .map-room-name {
+.map-card-name {
   display: block;
-  font-size: var(--font-size-md);
+  margin-top: 0.7rem;
+  font-family: var(--font-display);
+  font-size: var(--display-3);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.1;
 }
 
-.map-panel-caption .map-room-count {
-  display: block;
-  color: var(--color-ink-muted);
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  letter-spacing: 0;
+.map-card-places { color: var(--color-ink-muted); }
+
+.map-card:hover,
+.map-card:focus-visible { color: var(--color-mark); }
+.map-card:hover img,
+.map-card:focus-visible img { filter: brightness(1.2); }
+
+/* --- The map table: a bar with every map, and the chart on dark stone ------------------------ */
+
+.map-table {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0; /* takes the focus only until the first Tab */
+  background: #120d09;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .map-room-item .map-panel-preview,
-  .map-room-item .map-panel-preview img { transition: none; }
-  .map-room-item .map-panel-preview:hover,
-  .map-room-item .map-panel-preview:focus-visible { transform: none; }
-  .map-room-item .map-panel-preview:hover img { transform: none; }
-}
-
-/* Lightbox dialog, injected by map.js */
-.map-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
+.map-table[open] {
   display: flex;
   flex-direction: column;
-  background: rgba(23, 18, 13, 0.92);
 }
 
-.map-lightbox-toolbar {
-  /* Above the torchlight vignette, which would otherwise dim the close button. */
-  position: relative;
-  z-index: 1;
+.map-bar {
   display: flex;
-  align-items: center;
+  flex: none;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-surface);
-  border-bottom: var(--border-width) solid var(--color-border);
+  gap: 1rem;
+  padding: 0.25rem var(--gutter);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.map-lightbox-title {
+.map-bar ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.1rem, 2.4vw, 2.25rem);
+  margin: 0;
+  padding: 0;
+}
+
+.map-bar a {
+  display: block;
+  padding: 0.65rem 0;
+  color: var(--color-ink-muted);
   font-family: var(--font-display);
-  color: var(--color-ink);
-  font-size: var(--font-size-md);
+  font-size: 1.375rem;
+  letter-spacing: var(--display-tracking);
+  line-height: 1.2;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.35em;
 }
 
-.map-lightbox-back,
-.map-lightbox-close {
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
-  color: var(--color-ink);
-  background: var(--color-bg-alt);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-base);
-  padding: var(--space-1) var(--space-3);
+.map-bar a:hover { color: var(--color-mark); }
+.map-bar a[aria-current] { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+
+.map-close {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  place-items: center;
+  margin-right: -0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
   cursor: pointer;
 }
 
-.map-lightbox-back:hover,
-.map-lightbox-close:hover,
-.map-lightbox-back:focus-visible,
-.map-lightbox-close:focus-visible {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-}
+.map-close:hover { color: var(--color-ink); }
 
-.map-lightbox-back[hidden] {
-  display: none;
-}
-
-/* Leaflet applies `leaflet-container` to the SAME element as `map-lightbox-canvas`, not to
-   a child — the old descendant selector matched nothing and Leaflet's own `#ddd` default
-   won, so the map floated on hospital grey inside an otherwise candlelit dialog. Compound
-   selector, and the map table itself is the dark stone the chart lies on. */
-.map-lightbox-canvas,
-.map-lightbox-canvas.leaflet-container {
+/* Leaflet puts `leaflet-container` on this very element, with a light grey ground. */
+.map-canvas,
+.map-canvas.leaflet-container {
   flex: 1;
-  background:
-    radial-gradient(ellipse at 50% 42%, rgba(229, 163, 77, 0.10), transparent 62%),
-    #120d09;
+  min-height: 0;
+  background: radial-gradient(ellipse at 50% 42%, rgba(229, 163, 77, 0.1), transparent 62%), #120d09;
 }
 
-/* Torchlight falling into the chamber: the edges of the dialog stay in shadow so the map
-   reads as lit from above rather than as a screenshot on a page. */
-.map-lightbox::after {
+.map-canvas:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; }
+
+/* The signs, on the map table and on the landing page's map. A sign hangs above or below its
+   point on the map; on the table that point is a stake without a size. */
+.map-sign {
+  --sign: #8a2717;
+  --lettering: #f7f0e1;
   position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 14rem 4rem rgba(9, 6, 4, 0.9);
+  z-index: 1;
+  background: var(--sign);
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  letter-spacing: var(--display-tracking);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.map-sign:is(:hover, :focus-visible) { --sign: #f7f0e1; --lettering: #2b1d10; z-index: 2; }
+
+.map-sign span {
+  display: block;
+  padding: 0.15rem 0.6rem 0.25rem;
+  background: var(--sign);
+  color: var(--lettering);
+}
+
+.map-sign--up { transform: translate(-50%, calc(-100% - 0.7rem)); }
+.map-sign--down { transform: translate(-50%, 0.7rem); }
+
+/* The needle. */
+.map-sign::after {
+  position: absolute;
+  left: 50%;
+  width: 0.8rem;
+  height: 0.75rem;
+  background: inherit;
   content: "";
-  pointer-events: none;
+  transform: translateX(-50%);
 }
 
-.map-marker-icon {
-  width: 28px;
-  height: 28px;
-  filter: drop-shadow(0 0 0.35rem rgba(229, 163, 77, 0.55)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+.map-sign--up::after { top: calc(100% - 0.5px); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.map-sign--down::after { bottom: calc(100% - 0.5px); clip-path: polygon(0 100%, 100% 100%, 50% 0); }
+
+/* A finger needs more than the sign's own height. */
+.map-sign::before { position: absolute; inset: -0.6rem -0.3rem; content: ""; }
+
+/* Where the map itself says the name, a pennant marks it. Its box is the reach of a finger, name
+   included; under the pointer or the focus the pennant unfolds into the sign. */
+.map-sign--painted {
+  width: 3.5rem;
+  height: 3.25rem;
+  background: none;
 }
 
-.leaflet-marker-icon:hover .map-marker-icon,
-.leaflet-marker-icon:focus-visible .map-marker-icon {
-  transform: translateY(-0.15rem) scale(1.12);
-  filter: drop-shadow(0 0 0.7rem rgba(229, 163, 77, 0.95)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7));
+.map-sign--painted.map-sign--up { transform: translate(-50%, -1.75rem); }
+.map-sign--painted.map-sign--down { transform: translate(-50%, -1.5rem); }
+
+.map-sign--painted::before,
+.map-sign--painted::after {
+  inset: auto;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .map-marker-icon { transition: none; }
-  .leaflet-marker-icon:hover .map-marker-icon,
-  .leaflet-marker-icon:focus-visible .map-marker-icon { transform: none; }
+.map-sign--painted::before { width: 1.125rem; height: 1.7rem; background: #f7f0e1; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); }
+.map-sign--painted::after { width: 0.875rem; height: 1.3rem; background: var(--sign); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
+.map-sign--painted.map-sign--up::before { bottom: 1.5rem; }
+.map-sign--painted.map-sign--up::after { top: auto; bottom: 1.775rem; }
+.map-sign--painted.map-sign--down::before { top: 1.5rem; }
+.map-sign--painted.map-sign--down::after { top: 1.625rem; bottom: auto; }
+
+.map-sign--painted span {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  opacity: 0;
+  transform: translateX(-50%);
 }
 
-.map-lightbox-canvas .leaflet-tooltip {
+.map-sign--up span { bottom: 2.2rem; }
+.map-sign--down span { top: 2.2rem; }
+.map-sign--painted:is(:hover, :focus-visible) span { opacity: 1; }
+
+.map-stake:has(.map-sign:is(:hover, :focus-visible)) { z-index: 1000 !important; }
+
+/* Leaflet's zoom buttons, in every state: its own turn white when the zoom ends. */
+.map-canvas .leaflet-bar { margin: 0 var(--gutter) var(--gutter) 0; border: 1px solid var(--color-border); border-radius: 0; box-shadow: none; }
+
+.map-canvas .leaflet-bar a:is(a, .leaflet-disabled) {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 0;
   background: var(--color-surface);
   color: var(--color-ink);
-  border: var(--border-width) solid var(--color-border);
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  box-shadow: var(--shadow-card);
+  font: 1.75rem/2.6rem var(--font-body);
+  text-indent: 0;
 }
 
-.map-lightbox-canvas .leaflet-tooltip-top:before {
-  border-top-color: var(--color-border);
+.map-canvas .leaflet-bar a + a { border-top: 1px solid var(--color-border); }
+.map-canvas .leaflet-bar a:is(:hover, :focus-visible) { color: var(--color-mark); }
+.map-canvas .leaflet-bar a.leaflet-disabled { color: rgba(240, 230, 210, 0.45); cursor: default; }
+
+@media (max-width: 40rem) {
+  .map-bar { gap: 0.5rem; }
+  .map-bar a { font-size: 1.25rem; }
 }
 
-/* Leaflet's own chrome ships white-on-white; left alone it punches two bright holes in the
-   chamber. Brass-on-stone instead, matching the toolbar buttons. */
-.map-lightbox-canvas .leaflet-bar a,
-.map-lightbox-canvas .leaflet-bar a:hover {
-  border-bottom-color: var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-ink);
-}
-
-.map-lightbox-canvas .leaflet-bar a:hover,
-.map-lightbox-canvas .leaflet-bar a:focus-visible {
-  background: var(--color-bg-alt);
-  color: var(--color-accent);
-}
-
-.map-lightbox-canvas .leaflet-bar {
-  border: var(--border-width) solid var(--color-border);
-  box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.6);
-}
-
-.map-lightbox-canvas .leaflet-control-attribution {
-  background: rgba(23, 18, 13, 0.72);
-  color: var(--color-ink-muted);
-  font-family: var(--font-body);
-}
-
-.map-lightbox-canvas .leaflet-control-attribution a {
-  color: var(--color-accent);
+@media (max-width: 40rem), (max-height: 30rem) {
+  .map-sign { font-size: 1.1875rem; }
 }

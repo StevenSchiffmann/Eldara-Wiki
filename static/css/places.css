@@ -1,0 +1,85 @@
+/* /orte/: the places by where they lie (places.html). Each picture is the spot on its map. */
+
+.land + .land { margin-top: clamp(4.5rem, 10vw, 9rem); }
+
+.land-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: end;
+  gap: 1rem clamp(1.5rem, 5vw, 5rem);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.land-head h2 { margin: 0; font-size: var(--display-2); }
+.land-head p { max-width: 36em; margin: 0; font-size: var(--font-size-md); line-height: 1.45; }
+
+.land :is(h2, h3) a { text-decoration: underline transparent 1px; text-underline-offset: 0.15em; }
+.land :is(h2, h3) a:hover,
+.land :is(h2, h3) a:focus-visible { color: var(--color-mark); text-decoration-color: currentColor; }
+
+.land img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: filter 200ms ease; }
+.land a:hover img { filter: brightness(1.15); }
+
+/* A town: its picture, its name, and what stands inside it as a strip below the text. */
+.town {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
+  gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+}
+
+.town + .town,
+.town + .hamlets { margin-top: clamp(3rem, 6vw, 5.5rem); }
+
+.town-picture { grid-row: span 2; }
+.town h3 { margin: 0 0 0.6rem; font-size: clamp(2.125rem, 3.6vw, 3.25rem); }
+.town p { max-width: 36em; margin: 0; font-size: var(--font-size-md); line-height: 1.45; text-wrap: pretty; }
+
+.quarters {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-self: end;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.quarters:not(:has(li:nth-child(3))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.quarters a { display: block; text-decoration: none; }
+.quarters a:hover,
+.quarters a:focus-visible { color: var(--color-mark); }
+
+.quarters span {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  letter-spacing: var(--display-tracking);
+  line-height: 1.15;
+  hyphens: auto;
+}
+
+/* Places that stand alone. */
+.hamlets {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 5vw, 5rem);
+  margin: 0;
+  padding: 0;
+}
+
+.hamlets h3 { margin: 1rem 0 0.4rem; font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
+.hamlets p { max-width: 34em; margin: 0; line-height: 1.45; text-wrap: pretty; }
+
+@media (max-width: 52rem) {
+  .land-head,
+  .town { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .town-picture { grid-row: auto; }
+  .town-picture,
+  .hamlet-picture { display: block; margin-inline: calc(-1 * var(--gutter)); }
+  .quarters { grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 1rem 0.75rem; }
+  .quarters span { font-size: 1.1875rem; }
+}

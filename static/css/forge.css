@@ -1,335 +1,95 @@
-/* Charakterschmiede — the player-facing how-to page.
- *
- * Different job from the rest of the archive: this page is read *while doing something*,
- * on a second screen next to a chat window. So it leans on numbered steps with generous
- * targets and a single loud call to action, rather than the quiet reading column the
- * article pages use. Same materials throughout — tokens only, no new colours.
- */
+/* Charakterschmiede: read while doing it, on a second screen next to a chat window. One clear
+   sequence in large text; the numbers are real steps. */
 
-.forge {
-  max-width: var(--max-width-content);
-  margin: 0 auto;
-  padding: 0 var(--space-3) var(--space-6);
+.forge-intro {
+  max-width: 35em;
+  font-size: clamp(1.1875rem, 1.45vw, 1.375rem);
+  line-height: 1.45;
+  text-shadow: 0 0 1rem rgba(8, 6, 4, 0.9);
 }
 
-/* --- Hero ----------------------------------------------------------------------------
- * Establishes the setting before the instructions start. Capped in height so it never
- * pushes the download button below the fold on a laptop — the page is a tool first.
- */
-
-.forge-hero {
-  margin: 0 0 var(--space-4);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: var(--border-width) solid var(--color-border);
-}
-
-.forge-hero img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 22rem;
-  object-fit: cover;
-  object-position: center 60%;
-}
-
-/* --- Header ------------------------------------------------------------------------- */
-
-.forge-header {
-  max-width: var(--max-width-prose);
-  margin: 0 auto var(--space-5);
-  text-align: center;
-}
-
-.forge-kicker {
-  font-family: var(--font-display);
-  font-size: var(--font-size-sm);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-  margin: 0 0 var(--space-2);
-}
-
-.forge-header h1 {
-  font-size: var(--font-size-2xl);
-  line-height: var(--line-height-tight);
-  margin: 0 0 var(--space-3);
-}
-
-.forge-lede {
-  font-size: var(--font-size-md);
-  color: var(--color-ink-muted);
-  margin: 0;
-}
-
-/* --- Download ------------------------------------------------------------------------
- * The one thing every visitor came for. Given the full accent treatment so it is findable
- * without reading a word, and repeated nowhere else on the page.
- */
+.forge-intro p { margin: 0 0 0.6em; }
 
 .forge-download {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
   align-items: center;
-  justify-content: space-between;
-  padding: var(--space-4);
-  margin: 0 auto var(--space-6);
-  max-width: var(--max-width-prose);
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  gap: 0.6rem 1.25rem;
+  margin: 1.25rem 0 0;
 }
 
-.forge-download-body {
-  flex: 1 1 18rem;
-}
+.forge-download span { color: var(--color-ink-muted); overflow-wrap: anywhere; }
 
-.forge-download-body h2 {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-size-lg);
-}
+.forge { font-size: clamp(1.1875rem, 1.45vw, 1.375rem); line-height: 1.5; }
 
-.forge-download-body p {
-  margin: 0;
-  color: var(--color-ink-muted);
-  font-size: var(--font-size-sm);
-}
+.forge h2 { margin: 0; font-size: var(--display-2); }
+.forge h3 { margin: 0 0 0.5rem; font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
+.forge p { max-width: 34em; margin: 0 0 0.7em; text-wrap: pretty; }
+.forge a { text-decoration: underline var(--color-accent) 1px; text-underline-offset: 0.2em; }
 
-.forge-download-button {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
-  border-radius: var(--radius-base);
-  text-decoration: none;
-  font-family: var(--font-display);
-  text-align: center;
-  flex: 0 1 auto;
-}
+.forge > * + * { margin-top: clamp(4rem, 9vw, 8rem); }
 
-.forge-download-button:hover,
-.forge-download-button:focus-visible {
-  filter: brightness(1.06);
-  text-decoration: none;
-}
+/* Before the first step: how long it takes, and what is in the box. */
+.forge-before { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 7vw, 7rem); }
+.forge-before h2 { margin-bottom: 1rem; font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
 
-.forge-download-label {
-  font-size: var(--font-size-md);
-}
-
-.forge-download-meta {
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  /* Sits on the accent fill, so it must not be lightened into a contrast failure. */
-  opacity: 0.8;
-}
-
-/* --- Warning --------------------------------------------------------------------------
- * Sets the expectation before the first step: this takes a long time on purpose. Uses the
- * existing "warn" status colour as a left rule rather than a filled alert box — the point
- * is to be read, not to look like something went wrong.
- */
-
-.forge-warning {
-  max-width: var(--max-width-prose);
-  margin: 0 auto var(--space-6);
-  padding: var(--space-4);
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-left: 4px solid var(--color-status-warn);
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-}
-
-.forge-warning h2 {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-size-lg);
-  color: var(--color-status-warn);
-}
-
-.forge-warning p {
-  margin: 0 0 var(--space-2);
-}
-
-.forge-warning p:last-child {
-  margin-bottom: 0;
-}
-
-/* --- Steps ---------------------------------------------------------------------------
- * Counter-based numerals rather than the list's own markers: the numbers are part of the
- * page's furniture here, sized and coloured like the display type around them.
- */
-
-.forge-steps {
-  max-width: var(--max-width-prose);
-  margin: 0 auto var(--space-6);
-}
-
-.forge-steps > h2,
-.forge-panels > h2,
-.forge-closing > h2 {
-  font-size: var(--font-size-xl);
-  margin: 0 0 var(--space-4);
-  padding-bottom: var(--space-2);
-  border-bottom: var(--border-width) solid var(--color-border);
-}
-
-.forge-step-list {
-  list-style: none;
-  counter-reset: forge-step;
-  margin: 0;
-  padding: 0;
-}
+.forge-step-list { list-style: none; counter-reset: step; margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; }
 
 .forge-step {
-  counter-increment: forge-step;
-  position: relative;
-  padding: 0 0 var(--space-5) var(--space-5);
-  border-left: var(--border-width) solid var(--color-border);
+  display: grid;
+  grid-template-columns: clamp(4rem, 13vw, 12rem) minmax(0, 1fr);
+  counter-increment: step;
 }
 
-.forge-step:last-child {
-  border-left-color: transparent;
-  padding-bottom: 0;
-}
+.forge-step > * { grid-column: 2; }
+.forge-step + .forge-step { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 
 .forge-step::before {
-  content: counter(forge-step);
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform: translateX(-50%);
-  width: 2rem;
-  height: 2rem;
-  display: grid;
-  place-items: center;
+  grid-row: 1 / span 6;
+  color: var(--color-mark);
+  content: counter(step);
   font-family: var(--font-display);
-  font-size: var(--font-size-base);
-  color: var(--color-ink);
-  background: var(--color-bg);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: 50%;
+  font-size: clamp(4rem, 9vw, 8rem);
+  letter-spacing: -0.04em;
+  line-height: 0.72;
 }
 
-.forge-step h3 {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-tight);
-}
+.forge-note { color: var(--color-ink-muted); }
 
-.forge-step p {
-  margin: 0 0 var(--space-2);
-}
-
-.forge-step code {
-  font-size: 0.9em;
-  padding: 0.1em 0.35em;
-  background: var(--color-bg-alt);
-  border-radius: var(--radius-base);
-}
-
-.forge-note {
-  font-size: var(--font-size-sm);
-  color: var(--color-ink-muted);
-  font-style: italic;
-}
-
-/* The literal sentence to paste into the chat. Set apart so it reads as a quotation of
-   something to be copied, not as prose about it. */
+/* The sentence to paste into the chat: one tap selects it whole. */
 .forge-prompt {
-  margin: var(--space-2) 0 var(--space-3);
-  padding: var(--space-3);
-  background: var(--color-bg-alt);
-  border-left: 3px solid var(--color-accent);
-  border-radius: 0 var(--radius-base) var(--radius-base) 0;
+  width: fit-content;
+  margin: 0.5rem 0 1.25rem;
+  padding: 1rem 1.5rem 1.15rem;
 }
 
-.forge-prompt p {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--font-size-md);
-}
+.forge-prompt p { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2.125rem); line-height: 1.2; user-select: all; }
 
-/* --- Detail panels -------------------------------------------------------------------- */
+.forge-more dl { margin: clamp(2rem, 4vw, 3rem) 0 0; }
 
-.forge-panels {
-  max-width: var(--max-width-content);
-  margin: 0 auto var(--space-6);
-}
-
-.forge-panel-grid {
+.forge-more dl > div {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: minmax(0, 17rem) minmax(0, 34em);
+  gap: 0.25rem clamp(1.5rem, 4vw, 4rem);
 }
 
-.forge-panel {
-  padding: var(--space-3);
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-base);
-}
+.forge-more dl > div + div { margin-top: 1.75rem; }
+.forge-more dt { font-family: var(--font-display); font-size: var(--display-3); letter-spacing: var(--display-tracking); line-height: 1.15; }
+.forge-more dd { margin: 0; }
 
-.forge-panel h3 {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-size-md);
-}
+.forge-closing h2 { margin-bottom: 1rem; }
 
-.forge-panel p {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-ink-muted);
-}
+.forge-legal { font-size: var(--font-size-sm); }
+.forge-legal p { max-width: 46em; color: var(--color-ink-muted); }
 
-/* --- Closing + legal ------------------------------------------------------------------ */
-
-.forge-closing {
-  max-width: var(--max-width-prose);
-  margin: 0 auto var(--space-5);
-}
-
-.forge-closing p {
-  margin: 0;
-}
-
-.forge-legal {
-  max-width: var(--max-width-prose);
-  margin: 0 auto;
-  padding-top: var(--space-3);
-  border-top: var(--border-width) solid var(--color-border);
-}
-
-.forge-legal p {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-ink-muted);
-}
-
-/* --- Narrow screens -------------------------------------------------------------------
- * The table is the primary reading context on a phone; the step rail would eat a quarter
- * of the width, so the numerals move inline above their headings.
- */
-
-@media (max-width: 30rem) {
-  .forge-step {
-    padding-left: var(--space-4);
-  }
-
-  .forge-download {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .forge-download-button {
-    width: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .forge-download-button {
-    transition: filter 120ms ease-out;
-  }
+@media (max-width: 46rem) {
+  .forge-before,
+  .forge-more dl > div { grid-template-columns: minmax(0, 1fr); }
+  .forge-before h2:nth-of-type(2) { margin-top: 2rem; }
+  /* The number stands over its step, so the text keeps the whole width. */
+  .forge-step { grid-template-columns: 3.25rem minmax(0, 1fr); align-items: start; }
+  /* Old-style figures: 3, 4 and 5 hang below the line, so they get the room for it. */
+  .forge-step::before { grid-row: 1; padding-bottom: 0.3em; font-size: 3.5rem; line-height: 0.8; }
+  .forge-step > :not(h3) { grid-column: 1 / -1; }
+  .forge-step h3 { align-self: center; }
 }

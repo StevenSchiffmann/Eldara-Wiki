@@ -1,90 +1,52 @@
-/* World hub: one band per kind of entry. Key art on one side (it wakes up under the cursor,
-   film.js data-loop-hover), the ruled index of entries on the other; bands alternate. */
-.world-hub { display: grid; gap: clamp(3rem, 7vw, 5.5rem); }
+/* World hub: each kind of entry with its picture, the side changing from one to the next. */
 
 .world-group {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: start;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  scroll-margin-top: 7rem;
+  gap: clamp(1.5rem, 5vw, 5rem);
 }
 
-.world-group:nth-child(even) .world-group-art { order: 1; }
+.world-group + .world-group { margin-top: clamp(4rem, 9vw, 8.5rem); }
+.world-group:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.world-group:nth-of-type(even) .world-art { order: 1; }
 
-.world-group-art {
-  position: sticky;
-  top: 7rem;
-  aspect-ratio: 16 / 10;
-}
+/* The pictures keep their subject on the right. */
+.world-art { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 78% 50%; }
 
-.world-group-art .tile-media img,
-.world-group-art .tile-media video { filter: saturate(0.95) brightness(0.9); }
+.world-body h2 { margin: 0 0 clamp(1rem, 2vw, 1.75rem); font-size: var(--display-2); }
 
-.world-group-art .tile-media video {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 700ms ease, filter 500ms ease, transform 1.2s var(--ease-out);
-}
-
-.world-group-art .tile-media video.is-playing { opacity: 1; }
-
-.world-group-count {
-  position: absolute;
-  right: 1.1rem;
-  bottom: 0.7rem;
-  color: var(--gold-light);
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
-  line-height: 1;
-  text-shadow: 0 0.2rem 1.4rem rgba(0, 0, 0, 0.7);
-}
-
-.world-group-body h2 {
-  margin: 0 0 1.1rem;
-  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
-  letter-spacing: 0.02em;
-}
-
-.world-group-body .section-eyebrow { margin-bottom: 0.4rem; }
+.world-body h2 a { text-decoration: underline transparent 1px; text-underline-offset: 0.15em; }
+.world-body h2 a:hover,
+.world-body h2 a:focus-visible { text-decoration-color: var(--color-accent); }
 
 .world-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-  gap: 0 1.5rem;
+  list-style: none;
+  columns: 3 12rem;
+  column-gap: 2rem;
   margin: 0;
   padding: 0;
-  list-style: none;
+  font-size: var(--font-size-md);
 }
 
+.world-list li { break-inside: avoid; line-height: 1.25; }
+
 .world-list a {
-  display: block;
-  padding: 0.55rem 0;
-  border-top: 1px solid var(--color-border);
-  color: var(--color-ink);
-  text-decoration: none;
-  transition: color 180ms ease, padding-left 240ms var(--ease-out);
+  display: inline-block;
+  padding: 0.3rem 0;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.25em;
 }
 
 .world-list a:hover,
-.world-list a:focus-visible {
-  padding-left: 0.45rem;
-  color: var(--color-accent);
-}
+.world-list a:focus-visible { color: var(--color-mark); text-decoration-color: currentColor; }
 
-[data-theme="light"] .world-list a:hover,
-[data-theme="light"] .world-list a:focus-visible { color: var(--color-focus); }
-
-.world-empty-state { padding: var(--space-5); border: 1px solid var(--color-border); text-align: center; }
-.world-empty-state p { color: var(--color-ink-muted); }
+.world-body .register { columns: 1; }
 
 @media (max-width: 52rem) {
-  .world-group { grid-template-columns: 1fr; }
-  .world-group:nth-child(even) .world-group-art { order: 0; }
-  .world-group-art { position: relative; top: 0; aspect-ratio: 21 / 9; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .world-list a { transition: none; }
+  .world-group,
+  .world-group:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .world-group:nth-of-type(even) .world-art { order: 0; }
+  .world-art { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 16 / 9; }
+  .world-list { columns: 2; column-gap: 1.25rem; font-size: var(--font-size-base); }
 }

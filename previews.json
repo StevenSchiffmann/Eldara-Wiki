@@ -1,26 +1,26 @@
 {
   "artefakte/armband-des-letzten-widerstands": {
-    "excerpt": "Armband des letzten Widerstands Armband, das Vale in Session 12 in der Südhöhle fand. Fundort Vale entdeckte das Armband nach dem Kampf gegen die Orcs und Goblins. Eigenschaften sind noch nicht bekann",
+    "excerpt": "Armband, das Vale in Session 12 in der Südhöhle fand. Vale entdeckte das Armband nach dem Kampf gegen die Orcs und Goblins. Eigenschaften sind noch nicht bekannt.",
     "title": "Armband des letzten Widerstands"
   },
   "artefakte/kristallimplantat": {
-    "excerpt": "Ein schmerzhafter Kristall ist in die rechte Hand der SCs eingesetzt. Er wirkt frisch, reagiert auf Stress und kann nicht entfernt werden. Ein Entfernungsversuch führt zu einer tödlichen Explosion. In",
+    "excerpt": "Ein schmerzhafter Kristall ist in die rechte Hand der SCs eingesetzt. Er wirkt frisch, reagiert auf Stress und kann nicht entfernt werden. Ein Entfernungsversuch führt zu einer tödlichen Explosion.",
     "title": "Kristallimplantat"
   },
   "artefakte/sonnengrossschwert": {
-    "excerpt": "Sonnengroßschwert Großschwert, das Mr. Arnold in Session 12 in der Südhöhle fand. Fundort Arnold entdeckte das Sonnengroßschwert nach dem Kampf gegen die Orcs und Goblins. Eigenschaften sind noch nich",
+    "excerpt": "Großschwert, das Mr. Arnold in Session 12 in der Südhöhle fand. Arnold entdeckte das Sonnengroßschwert nach dem Kampf gegen die Orcs und Goblins. Eigenschaften sind noch nicht bekannt.",
     "title": "Sonnengroßschwert"
   },
   "fraktionen/axiom-konklave": {
-    "excerpt": "Eine im Verborgenen operierende Organisation, von der die Öffentlichkeit nichts weiß. Ihr Name taucht nur im Untergrund, in Fragmenten von Symbolen, Gerüchten und alten Aufzeichnungen auf. Sie kontrol",
+    "excerpt": "Eine im Verborgenen operierende Organisation, von der die Öffentlichkeit nichts weiß. Ihr Name taucht nur im Untergrund, in Fragmenten von Symbolen, Gerüchten und alten Aufzeichnungen auf.",
     "title": "Axiom-Konklave"
   },
   "fraktionen/innerer-zirkel": {
-    "excerpt": "- Varrek Goldenberg - Lyrien Vos - Malrec Syn - Seraphine Dhor - Eldric Morvain",
+    "excerpt": "Varrek Goldenberg, Lyrien Vos, Malrec Syn, Seraphine Dhor, Eldric Morvain",
     "title": "Innerer Zirkel"
   },
   "fraktionen/varrekdonalds": {
-    "excerpt": "VarrekDonalds Eine Fastfood-Kette, die in ganz Kharvos verbreitet ist und zur Marke Varrek Goldenbergs gehört. Günstig, allgegenwärtig, beliebt bei der Unterschicht. Aussehen: Einfaches Holzschild mit",
+    "excerpt": "Eine Fastfood-Kette, die in ganz Kharvos verbreitet ist und zur Marke Varrek Goldenbergs gehört. Günstig, allgegenwärtig, beliebt bei der Unterschicht.",
     "title": "VarrekDonalds"
   },
   "kampagnen/krystal-saga/events/bankett": {
@@ -28,7 +28,7 @@
     "title": "Bankett"
   },
   "kampagnen/krystal-saga/events/blutturnier": {
-    "excerpt": "Ein Turnier, welches alle 4 Jahre in Kharvos stattfindet. Es ist eine große Festivität, zu der alle mögliche Händler und Interessenten anreisen und ein Vermögen ausgeben, um als Zuschauer oder Betreib",
+    "excerpt": "Ein Turnier, welches alle 4 Jahre in Kharvos stattfindet. Es ist eine große Festivität, zu der alle mögliche Händler und Interessenten anreisen und ein Vermögen ausgeben, um als Zuschauer oder …",
     "title": "Blutturnier"
   },
   "kampagnen/krystal-saga/handouts/beroea": {
@@ -48,87 +48,87 @@
     "title": "Saki Maki"
   },
   "kampagnen/krystal-saga/quests/modron-problem": {
-    "excerpt": "Elidran Vox' Werkstatt Hinter den verschlossenen Toren von Elidran Vox' Werkstatt rattern Zahnräder, schlagen Metallarme auf Ambosse und ziehen Funken durch die dunklen Fertigungshallen. Was als Versu",
+    "excerpt": "Hinter den verschlossenen Toren von Elidran Vox' Werkstatt rattern Zahnräder, schlagen Metallarme auf Ambosse und ziehen Funken durch die dunklen Fertigungshallen.",
     "title": "Modron Problem"
   },
   "kampagnen/krystal-saga/sessions/session-01": {
-    "excerpt": "Beginn der Kampagne im Kerker Die Gruppe erwachte in einem unterirdischen Gefängnis, ohne Erinnerung an den Vortag. In der rechten Hand steckte bei jedem ein Kristall, frisch eingesetzt und schmerzend",
-    "title": "Session 01"
+    "excerpt": "Die Gruppe erwachte in einem unterirdischen Gefängnis, ohne Erinnerung an den Vortag. In der rechten Hand steckte bei jedem ein Kristall, frisch eingesetzt und schmerzend.",
+    "title": "Sitzung 1"
   },
   "kampagnen/krystal-saga/sessions/session-02": {
-    "excerpt": "Saki Maki versuchte es zuerst auf dem direkten Weg und ging ins Zum Goldenen Reh. Er stand nicht auf der Liste und stand kurz darauf wieder draußen. Ein Mittagessen mit Folgen Die Gruppe kehrte in ein",
-    "title": "Session 02"
+    "excerpt": "Saki Maki versuchte es zuerst auf dem direkten Weg und ging ins Zum Goldenen Reh. Er stand nicht auf der Liste und stand kurz darauf wieder draußen.",
+    "title": "Sitzung 2"
   },
   "kampagnen/krystal-saga/sessions/session-03": {
-    "excerpt": "Bewaffnet mit mehr Zuversicht als Stoff – die Anzüge passten bestenfalls »mit Wohlwollen«, aber das Türpersonal des Zum Goldenen Reh ließ Geld überzeugender sprechen als Schneiderkunst – gelangten Oph",
-    "title": "Session 03"
+    "excerpt": "Bewaffnet mit mehr Zuversicht als Stoff – die Anzüge passten bestenfalls »mit Wohlwollen«, aber das Türpersonal des Zum Goldenen Reh ließ Geld überzeugender sprechen als Schneiderkunst – gelangten …",
+    "title": "Sitzung 3"
   },
   "kampagnen/krystal-saga/sessions/session-04": {
-    "excerpt": "Ein Wagen ohne Fenster Der Planwagen war aus Holz, ringsum abgeschirmt und für Fragen nicht eingerichtet. Zwei Gefangene lagen darin, ohne Habe, ohne Erklärung. Beröa erwachte als Erster, sah sich um,",
-    "title": "Session 04"
+    "excerpt": "Der Planwagen war aus Holz, ringsum abgeschirmt und für Fragen nicht eingerichtet. Zwei Gefangene lagen darin, ohne Habe, ohne Erklärung.",
+    "title": "Sitzung 4"
   },
   "kampagnen/krystal-saga/sessions/session-05": {
-    "excerpt": "Am Morgen fand die Gruppe wieder zusammen und machte sich auf zur Werkstatt. Dort hing ein Zettel: Elidran Vox habe anderes zu erledigen. Man möge sich an Zethis Kahn wenden. Ein Dolch, der schon einm",
-    "title": "Session 05"
+    "excerpt": "Am Morgen fand die Gruppe wieder zusammen und machte sich auf zur Werkstatt. Dort hing ein Zettel: Elidran Vox habe anderes zu erledigen. Man möge sich an Zethis Kahn wenden.",
+    "title": "Sitzung 5"
   },
   "kampagnen/krystal-saga/sessions/session-06": {
-    "excerpt": "Zethis Karn gibt Quest Runen Tabellen zu besorgen die gestohlen wurden. Dafür versiegelt er die Verbindung zu der Quelle und gibt Fähigkeiten durch anbindung der Seele durch doppelten Strang. Jeder en",
-    "title": "Session 06"
+    "excerpt": "Zethis Karn gibt Quest Runen Tabellen zu besorgen die gestohlen wurden. Dafür versiegelt er die Verbindung zu der Quelle und gibt Fähigkeiten durch anbindung der Seele durch doppelten Strang.",
+    "title": "Sitzung 6"
   },
   "kampagnen/krystal-saga/sessions/session-07": {
-    "excerpt": "Mr. Arnold hatte den Zettel aus dem verlassenen Labor die ganze Rast über bei sich getragen. Als die Gruppe ihn endlich las, blieb niemand mehr sitzen. Wenn ihr das hier findet, bin ich entweder fort,",
-    "title": "Session 07"
+    "excerpt": "Mr. Arnold hatte den Zettel aus dem verlassenen Labor die ganze Rast über bei sich getragen. Als die Gruppe ihn endlich las, blieb niemand mehr sitzen.",
+    "title": "Sitzung 7"
   },
   "kampagnen/krystal-saga/sessions/session-08": {
-    "excerpt": "Der Morgen nach dem Erntefest in Gloomfen kam für alle zu früh. Saki Maki erwachte mit der Schmiedin des Dorfes neben sich, die in der Nacht auf ihm gelandet war. Mit einem kleinen Zauber machte er si",
-    "title": "Session 08"
+    "excerpt": "Der Morgen nach dem Erntefest in Gloomfen kam für alle zu früh. Saki Maki erwachte mit der Schmiedin des Dorfes neben sich, die in der Nacht auf ihm gelandet war.",
+    "title": "Sitzung 8"
   },
   "kampagnen/krystal-saga/sessions/session-09": {
-    "excerpt": "Der Wachturm von Gloomfen war die Base der Gruppe, und wie jede Base brauchte er zuerst einmal Arbeit. Am schlimmsten stand es um das Klo, und dort begann der Tag. Eimer, Preise und ein Weinfass Saki ",
-    "title": "Session 09"
+    "excerpt": "Der Wachturm von Gloomfen war die Base der Gruppe, und wie jede Base brauchte er zuerst einmal Arbeit. Am schlimmsten stand es um das Klo, und dort begann der Tag.",
+    "title": "Sitzung 9"
   },
   "kampagnen/krystal-saga/sessions/session-10": {
-    "excerpt": "Die Flucht aus der Südhöhle war noch nicht zu Ende. Hinter der Gruppe rannten die Goblins, und sie waren genauso schnell wie ihre Beute. Ulfgar Eisenherz fehlte, und auf die Frage, wo er sei, kam nur ",
-    "title": "Session 10"
+    "excerpt": "Die Flucht aus der Südhöhle war noch nicht zu Ende. Hinter der Gruppe rannten die Goblins, und sie waren genauso schnell wie ihre Beute.",
+    "title": "Sitzung 10"
   },
   "kampagnen/krystal-saga/sessions/session-11": {
-    "excerpt": "Der Winter war vorbei, und die Gruppe hatte ihn überlebt. Jeder hatte seine Monate gefüllt, so gut es ging. Sevran DVeyl hatte die Händler ersetzt, die am Brunnen gestorben waren, Handelskontakte zu d",
-    "title": "Session 11"
+    "excerpt": "Der Winter war vorbei, und die Gruppe hatte ihn überlebt. Jeder hatte seine Monate gefüllt, so gut es ging.",
+    "title": "Sitzung 11"
   },
   "kampagnen/krystal-saga/sessions/session-12": {
-    "excerpt": "Der Winter war lange vorbei, doch die Rechnung mit den Orks und Goblins war es nicht. In der Südhöhle kam es zum Kampf, und er begann nach Plan, bis er es nicht mehr tat. Die Südhöhle Orks, Goblins un",
-    "title": "Session 12"
+    "excerpt": "Der Winter war lange vorbei, doch die Rechnung mit den Orks und Goblins war es nicht. In der Südhöhle kam es zum Kampf, und er begann nach Plan, bis er es nicht mehr tat.",
+    "title": "Sitzung 12"
   },
   "kampagnen/krystal-saga/spieler/beroea": {
-    "excerpt": "Beröa Ein ruhiger elfischer Mönch aus den Wäldern von Varyss, der seine Umgebung aufmerksam beobachtet und versucht, unnötiges Leid zu vermeiden. Beschreibung Beröa ist ein 31 Jahre alter Elf mit schw",
+    "excerpt": "Ein ruhiger elfischer Mönch aus den Wäldern von Varyss, der seine Umgebung aufmerksam beobachtet und versucht, unnötiges Leid zu vermeiden.",
     "title": "Beröa"
   },
   "kampagnen/krystal-saga/spieler/ikan-breathe": {
-    "excerpt": "IkanBreathe.pdf Ikan Breathe Grunddaten Name: Ikan Breathe Volk: High Elf Klasse: Wizard Hintergrund: Noble Gesinnung: Neutral Good Alter: über 150 Jahre --- Aussehen - Blonde Haare - Blau-grüne Augen",
+    "excerpt": "Ikan Breathe stammt aus einer alten adligen Familie der High Elves. Schon früh zeigte er großes Talent für taktisches Denken, besonders im Schach.",
     "title": "Ikan Breathe"
   },
   "kampagnen/krystal-saga/spieler/lorena": {
-    "excerpt": "Lorena Tiefling-Barbarin, die in Session 12 in der Taverne von Gloomfen auf die Gruppe traf. Bekannte Ereignisse In der Taverne spielte Lorena zusammen mit Pippin Zwieback Glücksspiele. Mr. Arnold gab",
+    "excerpt": "Tiefling-Barbarin, die in Session 12 in der Taverne von Gloomfen auf die Gruppe traf. In der Taverne spielte Lorena zusammen mit Pippin Zwieback Glücksspiele.",
     "title": "Lorena"
   },
   "kampagnen/krystal-saga/spieler/mr-arnold": {
-    "excerpt": "Mr. Arnold Ein Steingoliath aus dem Felsenreich Stonearch, der nach langen Jahren als Einsiedler nach Kharvos aufbrach. Dort sucht er nach seinem verschwundenen Gefährten Guliver und nach einer Spur z",
+    "excerpt": "Ein Steingoliath aus dem Felsenreich Stonearch, der nach langen Jahren als Einsiedler nach Kharvos aufbrach.",
     "title": "Mr. Arnold"
   },
   "kampagnen/krystal-saga/spieler/ophiria-lunara": {
-    "excerpt": "Hier sauber für Obsidian umgearbeitet: Background Story – Ophiria Lunara Kindheit in Bromburg Grove Ophiria Lunara wuchs in Bromburg Grove auf, einem abgeschiedenen, uralten Wald voller stiller Würde.",
+    "excerpt": "Ophiria Lunara wuchs in Bromburg Grove auf, einem abgeschiedenen, uralten Wald voller stiller Würde. Für Fremde wirkte der Ort unzugänglich und beinahe abweisend. Für seine Bewohner war er Heimat.",
     "title": "Ophiria Lunara"
   },
   "kampagnen/krystal-saga/spieler/saki-maki": {
-    "excerpt": "SakiMaki.pdf Hier sauber im gleichen Stil: Saki Maki Grunddaten Name: Saki Maki Volk: Elf Klasse: Rogue Hintergrund: Custom Background Gesinnung: Chaotic Evil Alter: 167 Jahre Herkunft: Grath --- Auss",
+    "excerpt": "Saki Maki stammt aus dem fernen Land Grath. Dort wuchs er auf, bis ein Krieg ausbrach. Während dieses Krieges wurde sein Volk fast vollständig ausgelöscht.",
     "title": "Saki Maki"
   },
   "kampagnen/krystal-saga/spieler/sevran-dveyl": {
-    "excerpt": "Sevran D'Veyl Ein Gelehrter, der den Schlaf ohne Träume erforschte und dabei auf einen Gedanken stieß, der nicht seiner war. Beschreibung Sevran ist ein Mensch Anfang vierzig, etwa einen Meter achtzig",
+    "excerpt": "Ein Gelehrter, der den Schlaf ohne Träume erforschte und dabei auf einen Gedanken stieß, der nicht seiner war.",
     "title": "Sevran DVeyl"
   },
   "kampagnen/krystal-saga/spieler/ulfgar-eisenherz": {
-    "excerpt": "Ulfgar Eisenherz Ein Tiefling, der von einem zwergischen Paladin Moradins aufgezogen wurde und dessen Namen weiterträgt. Er sucht keinen Ruhm, sondern den Beweis, dass Herkunft nicht bestimmt, was ein",
+    "excerpt": "Ein Tiefling, der von einem zwergischen Paladin Moradins aufgezogen wurde und dessen Namen weiterträgt. Er sucht keinen Ruhm, sondern den Beweis, dass Herkunft nicht bestimmt, was ein Wesen wert ist.",
     "title": "Ulfgar Eisenherz"
   },
   "kreaturen/kristalltraeger": {
@@ -136,59 +136,59 @@
     "title": "Kristallträger"
   },
   "kreaturen/modron": {
-    "excerpt": "Erfindung von Elidran Vox. Sind außer Kontrolle geraten. Kommen in Quest Modron Problem vor. !394",
+    "excerpt": "Erfindung von Elidran Vox. Sind außer Kontrolle geraten. Kommen in Quest Modron Problem vor.",
     "title": "Modron"
   },
   "lore/ancient-tongue": {
-    "excerpt": "[!quote] Aus dem verbotenen Traktat Über das Erste Wort „Ehe es Stein gab, ehe das Licht einen Namen trug und ehe die Zeit zu fließen begann, wurde ein Wort gesprochen. Die Welt ist nichts als sein fo",
+    "excerpt": "Die Ancient Tongue ist keine Sprache im gewöhnlichen Sinne. Sie ist jene Sprache, in der die Welt selbst geschaffen wurde. Ihre Worte beschreiben die Wirklichkeit nicht – sie bestimmen sie.",
     "title": "Ancient Tongue"
   },
   "lore/arbeitslager": {
-    "excerpt": "Kristallträger werden in Arbeitslager gesammelt und überwacht. Es ist die einfachste Möglichkeit sie zu kontrollieren und auf sie aufzupassen. Um keine Aufstände zu verursachen, werden die Kristallträ",
+    "excerpt": "Kristallträger werden in Arbeitslager gesammelt und überwacht. Es ist die einfachste Möglichkeit sie zu kontrollieren und auf sie aufzupassen.",
     "title": "Arbeitslager"
   },
   "lore/elarion": {
-    "excerpt": "Elarion Ein abgeschiedenes Elfendorf tief in den Wäldern von Varyss, bewohnt von Mönchen, Gelehrten und Philosophen. In einer einzigen Nacht verschwand es — nicht zerstört, nicht verlassen, sondern fo",
+    "excerpt": "Ein abgeschiedenes Elfendorf tief in den Wäldern von Varyss, bewohnt von Mönchen, Gelehrten und Philosophen. In einer einzigen Nacht verschwand es — nicht zerstört, nicht verlassen, sondern fort.",
     "title": "Elarion"
   },
   "lore/il-shar": {
-    "excerpt": "Il'Shar Eine uralte Stadt, die schon als Ruine in der Wildnis lag, als niemand mehr wusste, warum sie verlassen worden war. Eine Expedition öffnete im Jahr 487 ndFdZ ihre Tore. Von mehreren Tausend Me",
+    "excerpt": "Eine uralte Stadt, die schon als Ruine in der Wildnis lag, als niemand mehr wusste, warum sie verlassen worden war. Eine Expedition öffnete im Jahr 487 ndFdZ ihre Tore.",
     "title": "Il'Shar"
   },
   "lore/mana": {
-    "excerpt": "Mana [!quote] Aus den Schriften des Arkanisten Vaelor „Mana ist weder Feuer noch Licht, weder Leben noch Tod. Es ist das, woraus all diese Dinge werden können.“ Mana ist eine unsichtbare Energie, die ",
+    "excerpt": "Mana ist eine unsichtbare Energie, die die gesamte Welt durchdringt. Sie liegt in der Atmosphäre, fließt durch Erde und Wasser und ist in jedem lebenden Organismus vorhanden.",
     "title": "Mana"
   },
   "lore/relikte": {
-    "excerpt": "Relikte [!quote] Aus dem Kodex der Reliktforscher „Ein Relikt ist kein Schatz. Es ist eine Frage, deren Antwort mehr als ein Menschenleben kosten kann.“ Als Relikte werden Gegenstände aus der Zeit vor",
+    "excerpt": "Als Relikte werden Gegenstände aus der Zeit vor dem Fall der Zivilisation bezeichnet, deren Runen unbekannt oder derart fortgeschritten sind, dass ihre Erforschung mehrere Lebensspannen …",
     "title": "Relikte"
   },
   "lore/runen": {
-    "excerpt": "[!quote] Aus den Fragmenten des Runenmeisters Talvaren „Mana besitzt weder Gestalt noch Willen. Erst das Zeichen weist ihm den Weg, und erst die Hand des Kundigen zwingt es, diesen zu beschreiten.“ Ru",
+    "excerpt": "Runen sind die ältesten bekannten Katalysatoren des Mana, jener unsichtbaren Kraft, die seit Anbeginn der Welt die Atmosphäre durchdringt.",
     "title": "Runen"
   },
   "lore/the-old-ones": {
-    "excerpt": "The old Ones [!quote] Inschrift am Tor von Il'Shar „Nennt sie nicht Götter. Götter verlangen Verehrung. Die Alten verlangten, dass wir verstanden.“ The old Ones sind Wesen unbekannter Herkunft, die be",
+    "excerpt": "The old Ones sind Wesen unbekannter Herkunft, die bereits existiert haben sollen, bevor die ersten Reiche der Sterblichen entstanden.",
     "title": "The old Ones"
   },
   "lore/varyss": {
-    "excerpt": "Varyss Ein ausgedehntes Waldgebiet, in dessen Tiefe abgeschiedene Elfensiedlungen liegen. Bekannt vor allem als Heimat Beröas — und als der Ort, an dem einst Elarion stand. Die Wälder Varyss ist alt u",
+    "excerpt": "Ein ausgedehntes Waldgebiet, in dessen Tiefe abgeschiedene Elfensiedlungen liegen. Bekannt vor allem als Heimat Beröas — und als der Ort, an dem einst Elarion stand.",
     "title": "Varyss"
   },
   "orte/aldaren": {
-    "excerpt": "Aldaren Der ehemalige Königssitz Andurins liegt nördlich von Kharvos und gilt bis heute als politisches und geschichtliches Zentrum des Landes. Breite Straßen, alte Amtsgebäude und befestigte Adelshäu",
+    "excerpt": "Der ehemalige Königssitz Andurins liegt nördlich von Kharvos und gilt bis heute als politisches und geschichtliches Zentrum des Landes.",
     "title": "Aldaren"
   },
   "orte/andurin": {
-    "excerpt": "Andurin Andurin ist ein weitläufiges Land in Eldara, geprägt von fruchtbaren Ebenen, alten Wäldern, befestigten Städten und zahlreichen kleinen Dörfern. Seit dem Zerfall der früheren Königsherrschaft ",
+    "excerpt": "Andurin ist ein weitläufiges Land in Eldara, geprägt von fruchtbaren Ebenen, alten Wäldern, befestigten Städten und zahlreichen kleinen Dörfern.",
     "title": "Andurin"
   },
   "orte/arcadium-nebulus": {
-    "excerpt": "„Wenn du den Weg hierher gefunden hast… wolltest du es so.“ Wird von Nippin Zwieback geführt, ist Pippin Zwieback Bruder. - Ist die Hardcode Black Market Version von seinem Bruder Man gelangt durch da",
+    "excerpt": "„Wenn du den Weg hierher gefunden hast… wolltest du es so.“ Wird von Nippin Zwieback geführt, ist Pippin Zwieback Bruder. Man gelangt durch das Backdoor Portal von Pippin durch zu ihm.",
     "title": "Arcadium Nebulus"
   },
   "orte/arcadium-umbra": {
-    "excerpt": "„Wenn du den Weg hierher gefunden hast… wolltest du es so.“ Wird von Pippin Zwieback geführt, ist Nippin Zwiebacks Bruder. - Ist die Hardcode Black Market Version von seinem Bruder Man gelangt durch d",
+    "excerpt": "„Wenn du den Weg hierher gefunden hast… wolltest du es so.“ Wird von Pippin Zwieback geführt, ist Nippin Zwiebacks Bruder. Man gelangt durch das Backdoor Portal von Pippin durch zu ihm.",
     "title": "Arcadium Umbra"
   },
   "orte/arena": {
@@ -196,231 +196,231 @@
     "title": "Arena"
   },
   "orte/bromburg-grove": {
-    "excerpt": "Allgemein Bromburg Grove ist ein abgeschiedener, uralter Wald in Andurin. Für Fremde wirkt er still, dunkel und schwer zugänglich. Für seine Bewohner war er jedoch Heimat, Schutzraum und heiliger Ort ",
+    "excerpt": "Bromburg Grove ist ein abgeschiedener, uralter Wald in Andurin. Für Fremde wirkt er still, dunkel und schwer zugänglich. Für seine Bewohner war er jedoch Heimat, Schutzraum und heiliger Ort zugleich.",
     "title": "Bromburg Grove"
   },
   "orte/das-rote-fass": {
-    "excerpt": "Einzige Taverne im Schwarzmarkt von Kharvos. Besitzerin ist Mara. Die Getränke sind ungenießbar, da sie mit Blut gestreckt werden. \"Bei einer Übernachtung wird empfohlen ein Schreiben mit eigenem Blut",
+    "excerpt": "Einzige Taverne im Schwarzmarkt von Kharvos. Besitzerin ist Mara. Die Getränke sind ungenießbar, da sie mit Blut gestreckt werden.",
     "title": "Das Rote Fass"
   },
   "orte/eldara": {
-    "excerpt": "Eldara Eldara ist die bekannte Welt, in der zahlreiche Reiche, Völker und Kulturen zwischen den Ruinen einer untergegangenen Zivilisation entstanden sind. Auf den ersten Blick wirkt sie wie eine klass",
+    "excerpt": "Eldara ist die bekannte Welt, in der zahlreiche Reiche, Völker und Kulturen zwischen den Ruinen einer untergegangenen Zivilisation entstanden sind.",
     "title": "Eldara"
   },
   "orte/gloomfen": {
-    "excerpt": "Gloomfen Ein Dorf östlich von Kharvos, hinter einem dichten Wald, der bis heute vom Schwarzen Regen gezeichnet ist. Nach ihrer Flucht aus Kharvos fand die Gruppe hier Unterschlupf. Beschreibung Gloomf",
+    "excerpt": "Ein Dorf östlich von Kharvos, hinter einem dichten Wald, der bis heute vom Schwarzen Regen gezeichnet ist. Nach ihrer Flucht aus Kharvos fand die Gruppe hier Unterschlupf.",
     "title": "Gloomfen"
   },
   "orte/grosses-hospital": {
-    "excerpt": "Das Große Hospital ist das Herzstück der Weiße Hand und die bekannteste medizinische Einrichtung Andurins. Tausende Patienten werden hier jedes Jahr behandelt. Hunderte Ärzte, Heiler und Chirurgen arb",
+    "excerpt": "Das Große Hospital ist das Herzstück der Weiße Hand und die bekannteste medizinische Einrichtung Andurins. Tausende Patienten werden hier jedes Jahr behandelt.",
     "title": "Großes Hospital"
   },
   "orte/kharvos": {
-    "excerpt": "Kharvos Eine der größten und einflussreichsten Städte Andurins. Kharvos ist ein Zentrum des Handels, der Unterhaltung und politischer Macht, in dem beinahe alles einen Preis und jeder Erfolg eine Gege",
+    "excerpt": "Eine der größten und einflussreichsten Städte Andurins. Kharvos ist ein Zentrum des Handels, der Unterhaltung und politischer Macht, in dem beinahe alles einen Preis und jeder Erfolg eine …",
     "title": "Kharvos"
   },
   "orte/lighthaven": {
-    "excerpt": "Lighthaven Lighthaven ist eine mittelgroße Stadt im Südwesten Andurins und gilt als Zentrum für Heilkunst, Bildung und medizinische Forschung. Obwohl sie deutlich kleiner als Kharvos ist, besitzt sie ",
+    "excerpt": "Lighthaven ist eine mittelgroße Stadt im Südwesten Andurins und gilt als Zentrum für Heilkunst, Bildung und medizinische Forschung.",
     "title": "Lighthaven"
   },
   "orte/marktviertel": {
-    "excerpt": "Hier für den normalen Markt als Ortsbeschreibung: Normaler Markt von Kharvos Allgemein Der normale Markt ist das lebendige Handelszentrum von Kharvos. Hier kaufen Bürger, Reisende, Händler und Abenteu",
+    "excerpt": "Der normale Markt ist das lebendige Handelszentrum von Kharvos. Hier kaufen Bürger, Reisende, Händler und Abenteurer alles, was man für den Alltag oder die nächste Reise braucht.",
     "title": "Marktviertel"
   },
   "orte/moosgrund": {
-    "excerpt": "Im Zentrum von Bromburg Grove lag der Moosgrund. Der Moosgrund war eine weiche, offene Lichtung und das Herz der Gemeinschaft. Dort wurde gelernt, gegessen, beraten und gemeinsam geschwiegen. Für Ophi",
+    "excerpt": "Im Zentrum von Bromburg Grove lag der Moosgrund. Der Moosgrund war eine weiche, offene Lichtung und das Herz der Gemeinschaft. Dort wurde gelernt, gegessen, beraten und gemeinsam geschwiegen.",
     "title": "Moosgrund"
   },
   "orte/schwarze-station": {
-    "excerpt": "Die Schwarze Station existiert offiziell nicht. Tief unter ausgewählten Einrichtungen in Lighhtaven der Weiße Hand befinden sich verborgene Operationssäle, Forschungslabore und Verwahrungsbereiche. Nu",
+    "excerpt": "Die Schwarze Station existiert offiziell nicht. Tief unter ausgewählten Einrichtungen in Lighhtaven der Weiße Hand befinden sich verborgene Operationssäle, Forschungslabore und Verwahrungsbereiche.",
     "title": "Schwarze Station"
   },
   "orte/schwarzmarkt": {
-    "excerpt": "Hier direkt für Obsidian: Schwarzmarkt von Kharvos Tief unter Kharvos liegt ein Ort, den keine Stadtwache betritt und über den niemand bei Tageslicht spricht. Der Schwarzmarkt ist kein normaler Markt,",
+    "excerpt": "Tief unter Kharvos liegt ein Ort, den keine Stadtwache betritt und über den niemand bei Tageslicht spricht.",
     "title": "Schwarzmarkt"
   },
   "orte/steinrat-von-xenthar": {
-    "excerpt": "Der Steinrat von Xenthar ist keine dauerhafte Regierung. Er tritt zusammen, wenn Entscheidungen mehrere Clans oder das gesamte Land betreffen. Jeder bedeutende Clan entsendet einen Sprecher nach Khar-",
+    "excerpt": "Der Steinrat von Xenthar ist keine dauerhafte Regierung. Er tritt zusammen, wenn Entscheidungen mehrere Clans oder das gesamte Land betreffen.",
     "title": "Steinrat von Xenthar"
   },
   "orte/suedhoehle": {
-    "excerpt": "Südhöhle Eine Höhle südlich von Gloomfen, in der sich Goblins eingenistet haben. Beschreibung Carl Blueberry beauftragte die Gruppe, die Goblins dort zu vertreiben oder zu töten. Es sollen 15 bis 20 s",
+    "excerpt": "Eine Höhle südlich von Gloomfen, in der sich Goblins eingenistet haben. Carl Blueberry beauftragte die Gruppe, die Goblins dort zu vertreiben oder zu töten.",
     "title": "Südhöhle"
   },
   "orte/tor-vhar": {
-    "excerpt": "Handel mit dem Haus Dhor Das Haus Dhor besitzt keinen Anspruch auf die Minen Xenthars. Der Handel beruht auf Verträgen mit einzelnen Clans und dem Steinrat. Der größte Austausch findet in Tor Vhar sta",
+    "excerpt": "Das Haus Dhor besitzt keinen Anspruch auf die Minen Xenthars. Der Handel beruht auf Verträgen mit einzelnen Clans und dem Steinrat. Der größte Austausch findet in Tor Vhar statt.",
     "title": "Tor Vhar"
   },
   "orte/waldorf": {
-    "excerpt": "Waldorf Ein kleines Dorf in den ausgedehnten Wäldern westlich von Kharvos. Die Bewohner leben zurückgezogen, versorgen sich weitgehend selbst und betrachten den Schutz des Waldes als gemeinsame Verant",
+    "excerpt": "Ein kleines Dorf in den ausgedehnten Wäldern westlich von Kharvos. Die Bewohner leben zurückgezogen, versorgen sich weitgehend selbst und betrachten den Schutz des Waldes als gemeinsame Verantwortung.",
     "title": "Waldorf"
   },
   "orte/xenthar": {
-    "excerpt": "Xenthar Ein karges Land aus steinigen Ebenen, tiefen Schluchten und trockenen Gebirgen östlich von Andurin. Xenthar wird von Orks bewohnt, deren Kultur ohne eigene Magie entstand und deren Reichtum au",
+    "excerpt": "Ein karges Land aus steinigen Ebenen, tiefen Schluchten und trockenen Gebirgen östlich von Andurin.",
     "title": "Xenthar"
   },
   "orte/xentharid": {
-    "excerpt": "Da die Orks Xenthars das Mana des Landes nicht weben, wird es über lange Zeit von Erde und Gestein aufgenommen. An Orten mit besonders hoher Manadichte bilden sich schließlich Kristalle. Diese werden ",
+    "excerpt": "Da die Orks Xenthars das Mana des Landes nicht weben, wird es über lange Zeit von Erde und Gestein aufgenommen. An Orten mit besonders hoher Manadichte bilden sich schließlich Kristalle.",
     "title": "Xentharid"
   },
   "orte/zum-goldenen-reh": {
-    "excerpt": "Das vorzüglichste Etablissement in ganz Kharvos. Ein Aufenthalt wird der Luxuslounge beim Blutturnier dazugebucht. Es werden darin Wetten, sowie Geschäft abgeschlossen. Außerhalb der Turnierfestivität",
+    "excerpt": "Das vorzüglichste Etablissement in ganz Kharvos. Ein Aufenthalt wird der Luxuslounge beim Blutturnier dazugebucht. Es werden darin Wetten, sowie Geschäft abgeschlossen.",
     "title": "Zum Goldenen Reh"
   },
   "personen/baltimore": {
-    "excerpt": "Baltimore Ein verhüllter Mann, der Gefangene des Axiom-Konklave befreit und sie gegen das bestehende System aufbringt. Seine Hilfe ist wertvoll, doch seine Absichten bleiben undurchsichtig. Beschreibu",
+    "excerpt": "Ein verhüllter Mann, der Gefangene des Axiom-Konklave befreit und sie gegen das bestehende System aufbringt. Seine Hilfe ist wertvoll, doch seine Absichten bleiben undurchsichtig.",
     "title": "Baltimore"
   },
   "personen/bern-tolly": {
-    "excerpt": "Bern Tolly Priester in Gloomfen, der die Gruppe als Heiler zur Südhöhle begleitete. Rolle in Gloomfen Bern traf Ulfgar Eisenherz, Mr. Arnold und Sevran zusammen mit Bram in der Taverne. Dort kaufte di",
+    "excerpt": "Priester in Gloomfen, der die Gruppe als Heiler zur Südhöhle begleitete. Bern traf Ulfgar Eisenherz, Mr. Arnold und Sevran zusammen mit Bram in der Taverne.",
     "title": "Bern Tolly"
   },
   "personen/berta": {
-    "excerpt": "Berta 89-jährige Einwohnerin von Gloomfen, die ihr Haus durch Regen verlor und nun im Wachturm der Gruppe lebt und kocht. Rolle in Gloomfen Beröa traf Berta im Rathaus und lud sie ein. Sevran begleite",
+    "excerpt": "89-jährige Einwohnerin von Gloomfen, die ihr Haus durch Regen verlor und nun im Wachturm der Gruppe lebt und kocht. Beröa traf Berta im Rathaus und lud sie ein.",
     "title": "Berta"
   },
   "personen/boblin": {
-    "excerpt": "Boblin Ein kleiner Goblin aus der Südhöhle, der Sakis Kleider zum Wachturm brachte und der Gruppe verriet, wie es drinnen aussieht. Rolle in der Südhöhle Der Ork-König schickte Boblin mit Sakis Kleidu",
+    "excerpt": "Ein kleiner Goblin aus der Südhöhle, der Sakis Kleider zum Wachturm brachte und der Gruppe verriet, wie es drinnen aussieht. Der Ork-König schickte Boblin mit Sakis Kleidung zum Wachturm.",
     "title": "Boblin"
   },
   "personen/borik-eisenherz": {
-    "excerpt": "Borik Eisenherz Ein zwergischer Paladin Moradins, der einen Tiefling-Säugling aus den Trümmern einer überfallenen Karawane zog und ihn als seinen Sohn großzog. Ziehvater von Ulfgar Eisenherz. Beschrei",
+    "excerpt": "Ein zwergischer Paladin Moradins, der einen Tiefling-Säugling aus den Trümmern einer überfallenen Karawane zog und ihn als seinen Sohn großzog. Ziehvater von Ulfgar Eisenherz.",
     "title": "Borik Eisenherz"
   },
   "personen/bram": {
-    "excerpt": "Bram Ein Bewohner von Gloomfen, der die Gruppe nach ihrer Flucht aus Kharvos als Erster ins Dorf brachte. Beschreibung Bram traf die Gruppe bei einem Haus vor dem Dorf. Viele Fragen stellte er nicht: ",
+    "excerpt": "Ein Bewohner von Gloomfen, der die Gruppe nach ihrer Flucht aus Kharvos als Erster ins Dorf brachte. Bram traf die Gruppe bei einem Haus vor dem Dorf.",
     "title": "Bram"
   },
   "personen/caelum-virex": {
-    "excerpt": "Caelum Virex Der gefürchtete Anführer des Axiom-Konklave und Schöpfer des Kristallprojekt. Für die meisten Menschen ist er ein Tyrann, der unzählige Leben einem unbekannten Ziel opfert. Beschreibung C",
+    "excerpt": "Der gefürchtete Anführer des Axiom-Konklave und Schöpfer des Kristallprojekt. Für die meisten Menschen ist er ein Tyrann, der unzählige Leben einem unbekannten Ziel opfert.",
     "title": "Caelum Virex"
   },
   "personen/carl-blueberry": {
-    "excerpt": "Carl Blueberry Ein Bewohner aus der Umgebung von Gloomfen, an den die Gruppe nach ihrer Flucht aus Kharvos verwiesen wurde. Beschreibung Carl lebt auf dem Weg zum Dorf in einer kleinen, unauffälligen ",
+    "excerpt": "Ein Bewohner aus der Umgebung von Gloomfen, an den die Gruppe nach ihrer Flucht aus Kharvos verwiesen wurde.",
     "title": "Carl Blueberry"
   },
   "personen/eldric-morvain": {
-    "excerpt": "Eldric Morvain Ein uralter Mann, der freiwillig im Kerker verbleibt und jede Rettung ablehnt. Er ist der lebende Schlüssel zum letzten stabilen Zugang zu Caelum Virex. Beschreibung Eldric ist ein ausg",
+    "excerpt": "Ein uralter Mann, der freiwillig im Kerker verbleibt und jede Rettung ablehnt. Er ist der lebende Schlüssel zum letzten stabilen Zugang zu Caelum Virex.",
     "title": "Eldric Morvain"
   },
   "personen/elidran-vox": {
-    "excerpt": "Elidran Vox Ein nervöser Gelehrter und ehemaliger Arkanmechaniker, der die Gruppe mit seltsamen Fragen prüft. Hinter seinem zerstreuten Auftreten steckt ein scharfer Verstand und ein tiefes Misstrauen",
+    "excerpt": "Ein nervöser Gelehrter und ehemaliger Arkanmechaniker, der die Gruppe mit seltsamen Fragen prüft.",
     "title": "Elidran Vox"
   },
   "personen/erwin": {
-    "excerpt": "Erwin Gorms Sohn aus Gloomfen, der beim Goblin-Überfall seinen Vater verlor und nun Knappe von Mr. Arnold ist. Rolle in Gloomfen Erwin überlebte den Kampf am Brunnen in Gloomfen, bei dem sein Vater Go",
+    "excerpt": "Gorms Sohn aus Gloomfen, der beim Goblin-Überfall seinen Vater verlor und nun Knappe von Mr. Arnold ist. Erwin überlebte den Kampf am Brunnen in Gloomfen, bei dem sein Vater Gorm fiel.",
     "title": "Erwin"
   },
   "personen/gildam-blauschild": {
-    "excerpt": "Gildam Blauschild Ein einflussreicher Händler aus Kharvos, der als Gast zum Bankett eingeladen war. Während eines Gnollüberfalls wurden seine Wachen überwältigt; Gildam kam in den Flammen ums Leben. B",
+    "excerpt": "Ein einflussreicher Händler aus Kharvos, der als Gast zum Bankett eingeladen war. Während eines Gnollüberfalls wurden seine Wachen überwältigt; Gildam kam in den Flammen ums Leben.",
     "title": "Gildam Blauschild"
   },
   "personen/grix": {
-    "excerpt": "Grix Ein Händler aus den tiefen Bereichen des Schwarzmarkts von Kharvos, der mit Erinnerungen, Emotionen und Seelenfragmenten handelt. Kein Gesicht, nur Schatten — und eine Stimme, die aus mehreren Ri",
+    "excerpt": "Ein Händler aus den tiefen Bereichen des Schwarzmarkts von Kharvos, der mit Erinnerungen, Emotionen und Seelenfragmenten handelt.",
     "title": "Grix"
   },
   "personen/gruk": {
-    "excerpt": "Gruk Goblinboss, den die Gruppe in Session 12 im Kerker der Südhöhle traf. Begegnung in der Südhöhle Nach dem Kampf sprach die Gruppe im Kerker mit Gruk, fütterte ihn und zeigte ihm Godrick als Gefang",
+    "excerpt": "Goblinboss, den die Gruppe in Session 12 im Kerker der Südhöhle traf. Nach dem Kampf sprach die Gruppe im Kerker mit Gruk, fütterte ihn und zeigte ihm Godrick als Gefangenen.",
     "title": "Gruk"
   },
   "personen/harek": {
-    "excerpt": "Harek Ein alter, barfüßiger Mann aus Gloomfen, den das ganze Dorf als „alten Verrückten“ kennt. Die Prophezeiung Auf dem Erntefest erschien Harek und warf drei kleine Knochenstücke auf einen Tisch, in",
+    "excerpt": "Ein alter, barfüßiger Mann aus Gloomfen, den das ganze Dorf als „alten Verrückten“ kennt.",
     "title": "Harek"
   },
   "personen/hendrick-gogolo": {
-    "excerpt": "Hendrick Gogolo Ein gesuchter Serienmörder aus der Umgebung von Kharvos. Auf seinen Kopf war eine Belohnung von 50 Gold ausgesetzt. Beschreibung Hendrick Gogolo war ein hagerer und verwahrloster Mann ",
+    "excerpt": "Ein gesuchter Serienmörder aus der Umgebung von Kharvos. Auf seinen Kopf war eine Belohnung von 50 Gold ausgesetzt. Hendrick Gogolo war ein hagerer und verwahrloster Mann mit schmutziger Kleidung.",
     "title": "Hendrick Gogolo"
   },
   "personen/herbert": {
-    "excerpt": "Herbert Der örtliche Trinker der Gute Stube in Kharvos. Hält Reden von bemerkenswerter Überzeugungskraft, solange jemand anderes die Rechnung übernimmt — und vergisst nie, wenn das ausbleibt. Beschrei",
+    "excerpt": "Der örtliche Trinker der Gute Stube in Kharvos. Hält Reden von bemerkenswerter Überzeugungskraft, solange jemand anderes die Rechnung übernimmt — und vergisst nie, wenn das ausbleibt.",
     "title": "Herbert"
   },
   "personen/liandra-schwarzbart": {
-    "excerpt": "Liandra Schwarzbart Wirtin der Gute Stube, einer Zwergentaverne in Kharvos, die für Zwerge gebaut wurde und das auch so meint. Verheiratet mit dem Händler Marek Schwarzbart. Beschreibung Liandra führt",
+    "excerpt": "Wirtin der Gute Stube, einer Zwergentaverne in Kharvos, die für Zwerge gebaut wurde und das auch so meint. Verheiratet mit dem Händler Marek Schwarzbart.",
     "title": "Liandra Schwarzbart"
   },
   "personen/magdilda": {
-    "excerpt": "Zahnlose Kräuterfrau Eine ältere, zahnlose Frau, die allein in einer kleinen Hütte am Weg nach Kharvos lebt. Reisenden bietet sie Kräuter, Unterkunft und gegen Bezahlung auch intimere Dienste an. Besc",
+    "excerpt": "Eine ältere, zahnlose Frau, die allein in einer kleinen Hütte am Weg nach Kharvos lebt.",
     "title": "Magdilda"
   },
   "personen/mara": {
-    "excerpt": "Mara Wirtin der Taverne „Zum roten Hirsch“ in Gloomfen, auch Tamara genannt. Rolle in Gloomfen Mara ist 50 Jahre alt und seit dem Kampf am Brunnen verwitwet. Sie führt den Roten Hirsch, in dem die Gru",
+    "excerpt": "Wirtin der Taverne „Zum roten Hirsch“ in Gloomfen, auch Tamara genannt. Mara ist 50 Jahre alt und seit dem Kampf am Brunnen verwitwet.",
     "title": "Mara"
   },
   "personen/marek-schwarzbart": {
-    "excerpt": "Marek Schwarzbart Zwergischer Händler auf dem Marktplatz von Kharvos, spezialisiert auf gebrauchte Ausrüstung. Verheiratet mit Liandra Schwarzbart, der Wirtin der Gute Stube. Beschreibung Marek verkau",
+    "excerpt": "Zwergischer Händler auf dem Marktplatz von Kharvos, spezialisiert auf gebrauchte Ausrüstung. Verheiratet mit Liandra Schwarzbart, der Wirtin der Gute Stube.",
     "title": "Marek Schwarzbart"
   },
   "personen/nippin-zwieback": {
-    "excerpt": "Nippin Zwieback Besitzer des Arcadium Nebulus, eines versteckten Geschäfts auf dem Schwarzmarkt von Kharvos. Er ist der Bruder von Pippin Zwieback. Rolle in Kharvos Nippin führt das Arcadium Nebulus, ",
+    "excerpt": "Besitzer des Arcadium Nebulus, eines versteckten Geschäfts auf dem Schwarzmarkt von Kharvos. Er ist der Bruder von Pippin Zwieback.",
     "title": "Nippin Zwieback"
   },
   "personen/nira-glutbrand": {
-    "excerpt": "Nira Glutbrand Schmiedin von Gloomfen, die beim Erntefest das Wettsaufen gegen Saki Maki gewann. Beschreibung Nira ist klein und gedrungen und hat erkennbar zwergische Züge. Nach dem Erntefest wachte ",
+    "excerpt": "Schmiedin von Gloomfen, die beim Erntefest das Wettsaufen gegen Saki Maki gewann. Nira ist klein und gedrungen und hat erkennbar zwergische Züge.",
     "title": "Nira Glutbrand"
   },
   "personen/orc-anfuehrer": {
-    "excerpt": "Orc-Anführer Anführer der Orcs in der Südhöhle, der dort ein Goblin-Bataillon befehligt und Ulfgar Eisenherz getötet hat. Rolle in der Südhöhle Die Gruppe traf den Anführer hinter einem Gang mit Schie",
+    "excerpt": "Anführer der Orcs in der Südhöhle, der dort ein Goblin-Bataillon befehligt und Ulfgar Eisenherz getötet hat.",
     "title": "Orc-Anführer"
   },
   "personen/peter": {
-    "excerpt": "Peter Beröas Verhandlungspartner, der mit ihm nach Gloomfen zurückkam und seither für ihn Handel treibt. Rolle in Gloomfen Peter kam in Session 11 mit Beröa zum Wachturm, als dieser nach Monaten zurüc",
+    "excerpt": "Beröas Verhandlungspartner, der mit ihm nach Gloomfen zurückkam und seither für ihn Handel treibt. Peter kam in Session 11 mit Beröa zum Wachturm, als dieser nach Monaten zurückkehrte.",
     "title": "Peter"
   },
   "personen/pippin-zwieback": {
-    "excerpt": "Pippin Zwieback Besitzer des Arcadium Umbra in Kharvos und Bruder von Nippin Zwieback. Rolle in Kharvos Pippin Zwieback führt das Arcadium Umbra in Kharvos. Sein Bruder Nippin Zwieback betreibt mit de",
+    "excerpt": "Besitzer des Arcadium Umbra in Kharvos und Bruder von Nippin Zwieback. Pippin Zwieback führt das Arcadium Umbra in Kharvos.",
     "title": "Pippin Zwieback"
   },
   "personen/seraphine-dhor": {
-    "excerpt": "Seraphine Dhor Die Herrin des Hauses Dhor und eine der einflussreichsten Diplomatinnen des östlichen Andurin. Seraphine kontrolliert den Handel mit den magischen Kristallen aus Xenthar und besitzt die",
+    "excerpt": "Die Herrin des Hauses Dhor und eine der einflussreichsten Diplomatinnen des östlichen Andurin.",
     "title": "Seraphine Dhor"
   },
   "personen/tavor": {
-    "excerpt": "Tavor Wirt einer Schenke am Marktplatz von Kharvos. Verlangt den vollen Preis, auch um vier Uhr morgens, und hat eine Tochter, die im Haus mithilft. Beschreibung Tavor führt ein unauffälliges Haus in ",
+    "excerpt": "Wirt einer Schenke am Marktplatz von Kharvos. Verlangt den vollen Preis, auch um vier Uhr morgens, und hat eine Tochter, die im Haus mithilft. Tavor führt ein unauffälliges Haus in guter Lage.",
     "title": "Tavor"
   },
   "personen/varlon": {
-    "excerpt": "Varlon Ein Bauer, der als Gefangener nach Kharvos gebracht wurde und den Wagen nie verließ. Sein goldener Erbdolch überlebte ihn und tauchte kurz darauf auf dem Markt wieder auf. Beschreibung Varlon w",
+    "excerpt": "Ein Bauer, der als Gefangener nach Kharvos gebracht wurde und den Wagen nie verließ. Sein goldener Erbdolch überlebte ihn und tauchte kurz darauf auf dem Markt wieder auf.",
     "title": "Varlon"
   },
   "personen/varrek-goldenberg": {
-    "excerpt": "Varrek Goldenberg Ein wohlhabender Händler, Sammler und Netzwerker aus Kharvos. Hinter seinem öffentlichen Erfolg verbirgt sich ein Mann, der große Teile der Stadt durch Handel, Informationen und Abhä",
+    "excerpt": "Ein wohlhabender Händler, Sammler und Netzwerker aus Kharvos. Hinter seinem öffentlichen Erfolg verbirgt sich ein Mann, der große Teile der Stadt durch Handel, Informationen und Abhängigkeiten …",
     "title": "Varrek Goldenberg"
   },
   "personen/viktor-hain": {
-    "excerpt": "Viktor Hain Ein dürrer Kettenmeister der Grauen Vollstrecker, der auf die Gefangennahme und den sicheren Transport lebender Ziele spezialisiert ist. Beschreibung Viktor Hain ist ein dürrer, blasser Ma",
+    "excerpt": "Ein dürrer Kettenmeister der Grauen Vollstrecker, der auf die Gefangennahme und den sicheren Transport lebender Ziele spezialisiert ist.",
     "title": "Viktor Hain"
   },
   "personen/wenna-hask": {
-    "excerpt": "Wenna Hask Junge Witwe in Gloomfen, bei der Beröa nach dem Erntefest aufwachte. Beschreibung Wenna lebt mit ihrem neunjährigen Sohn Tam in einem Haus am Rand des Dorfes. Ihr Mann starb vor Kurzem bei ",
+    "excerpt": "Junge Witwe in Gloomfen, bei der Beröa nach dem Erntefest aufwachte. Wenna lebt mit ihrem neunjährigen Sohn Tam in einem Haus am Rand des Dorfes. Ihr Mann starb vor Kurzem bei einem Unfall.",
     "title": "Wenna Hask"
   },
   "zeitlinie/bekannte-zeitachse": {
-    "excerpt": "Zeitachse Andurins Eine Übersicht über die bekannten Epochen, Kriege und Katastrophen der Weltgeschichte. Jeder Eintrag verweist auf eine eigene Seite, auf der das Ereignis später ausführlicher beschr",
+    "excerpt": "Eine Übersicht über die bekannten Epochen, Kriege und Katastrophen der Weltgeschichte. Jeder Eintrag verweist auf eine eigene Seite, auf der das Ereignis später ausführlicher beschrieben werden kann.",
     "title": "Bekannte Zeitachse"
   },
   "zeitlinie/das-schweigen-von-il-shar": {
-    "excerpt": "Das Schweigen von Il'Shar Eine Expedition öffnete erstmals seit dem Fall die Tore der alten Stadt Il'Shar. Drei Tage später verstummte jedes Geräusch innerhalb ihrer Mauern. Von mehreren Tausend Mensc",
+    "excerpt": "Eine Expedition öffnete erstmals seit dem Fall die Tore der alten Stadt Il'Shar. Drei Tage später verstummte jedes Geräusch innerhalb ihrer Mauern. Von mehreren Tausend Menschen kehrte niemand zurück.",
     "title": "Das Schweigen von Il'Shar"
   },
   "zeitlinie/der-erste-krieg-gegen-das-tieflingische-reich": {
-    "excerpt": "Der Erste Krieg gegen das tieflingische Reich Nach dem Tag ohne Mana führten die Spuren zu den Tieflingen. Ein Bündnis aus Menschen, Elfen, Zwergen und vielen weiteren Reichen zog gegen ihr Reich zu F",
+    "excerpt": "Nach dem Tag ohne Mana führten die Spuren zu den Tieflingen. Ein Bündnis aus Menschen, Elfen, Zwergen und vielen weiteren Reichen zog gegen ihr Reich zu Felde und zerschlug es. Angeführt wurde die …",
     "title": "Der Erste Krieg gegen das tieflingische Reich"
   },
   "zeitlinie/der-fall-der-zivilisation": {
-    "excerpt": "Der Fall der Zivilisation [!quote] Aus den Chroniken des Aschengrauen Zeitalters „Die Welt endete nicht an einem einzigen Tag. Doch es gab einen Tag, nach dem sie niemals wieder dieselbe war.“ Der Fal",
+    "excerpt": "Der Fall der Zivilisation bezeichnet jenes welterschütternde Ereignis, bei dem ein Großteil allen bekannten Lebens ausgelöscht wurde und die hoch entwickelten Reiche der alten Welt zugrunde gingen.",
     "title": "Der Fall der Zivilisation"
   },
   "zeitlinie/der-schwarze-regen": {
-    "excerpt": "Der Schwarze Regen Im Jahr 1432 ndFdZ zogen tiefschwarze Wolken über den Westen Eldaras. Der Regen, der aus ihnen fiel, war mit instabilem Mana durchsetzt und veränderte Landschaften, Lebewesen und ga",
+    "excerpt": "Im Jahr 1432 ndFdZ zogen tiefschwarze Wolken über den Westen Eldaras. Der Regen, der aus ihnen fiel, war mit instabilem Mana durchsetzt und veränderte Landschaften, Lebewesen und ganze Gemeinschaften.",
     "title": "Der Schwarze Regen"
   },
   "zeitlinie/der-tag-ohne-mana": {
-    "excerpt": "Der Tag ohne Mana Für einen einzigen Tag versiegte in großen Teilen Eldaras das Mana. Zauber versagten, magische Artefakte wurden wertlos, selbst göttliche Magie verstummte. Am folgenden Morgen kehrte",
+    "excerpt": "Für einen einzigen Tag versiegte in großen Teilen Eldaras das Mana. Zauber versagten, magische Artefakte wurden wertlos, selbst göttliche Magie verstummte.",
     "title": "Der Tag ohne Mana"
   },
   "zeitlinie/siebenjaehriger-krieg-von-andurin": {
-    "excerpt": "Siebenjähriger Krieg von Andurin Der Siebenjährige Krieg beendete den letzten ernsthaften Versuch, Andurin unter einer gemeinsamen Krone zu vereinen. Aus dem Konflikt ging kein Sieger hervor, sondern ",
+    "excerpt": "Der Siebenjährige Krieg beendete den letzten ernsthaften Versuch, Andurin unter einer gemeinsamen Krone zu vereinen.",
     "title": "Siebenjähriger Krieg von Andurin"
   }
 }

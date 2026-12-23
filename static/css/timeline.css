@@ -1,0 +1,87 @@
+/* /zeitlinie/: the era in the margin, its years as rubric numerals, the events beside them. */
+
+.era {
+  display: grid;
+  grid-template-columns: minmax(12rem, 19rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+
+.era + .era { margin-top: clamp(4rem, 9vw, 8rem); }
+
+.era > h2 {
+  position: sticky;
+  top: 9rem;
+  align-self: start;
+  margin: 0;
+  font-size: clamp(2.125rem, 3.6vw, 3.25rem);
+}
+
+.era ol { list-style: none; margin: 0; padding: 0; }
+
+.era li {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 36rem);
+  align-items: baseline;
+  gap: 0 2rem;
+}
+
+.era li + li { margin-top: clamp(2rem, 4vw, 3.25rem); }
+
+.era-year {
+  margin: 0;
+  color: var(--color-mark);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.15;
+}
+
+.era h3 { margin: 0 0 0.4rem; font-size: clamp(1.625rem, 2.3vw, 2.125rem); }
+
+/* Events without a page of their own are plain titles here, not missing links. */
+.era h3 .unresolved { text-decoration: none; cursor: auto; }
+
+.era li p:not(.era-year) { margin: 0 0 0.6em; font-size: var(--font-size-md); line-height: 1.5; text-wrap: pretty; }
+
+.era a { text-decoration: underline var(--color-accent) 1px; text-underline-offset: 0.2em; }
+.era a:hover,
+.era a:focus-visible { color: var(--color-mark); }
+
+@media (max-width: 70rem) {
+  .era { display: block; }
+
+  /* The era stays in sight as a second line of the header, right under its breadcrumbs. */
+  .era > h2 {
+    top: 6.3rem;
+    z-index: 1;
+    margin: 0 calc(-1 * var(--gutter)) 1.25rem;
+    padding: 0.4rem var(--gutter) 0.6rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+    font-size: clamp(1.5rem, 7vw, 2.125rem);
+  }
+}
+
+/* Without JS the header scrolls away here (frame.css). */
+@media (max-width: 70rem) and (scripting: none) {
+  .era > h2 { top: 0; }
+}
+
+@media (max-width: 46rem) {
+  .era li { grid-template-columns: minmax(0, 1fr); }
+  .era-year { margin-bottom: 0.15rem; }
+  .era h3 { font-size: 1.4375rem; }
+}
+
+/* The open book is the brightest picture of the site: the title needs more night over it. */
+@media (min-width: 46.01rem) {
+  .stage-veil {
+    background:
+      linear-gradient(90deg, rgba(8, 6, 4, 0.94) 0%, rgba(8, 6, 4, 0.8) 42%, rgba(8, 6, 4, 0.1) 78%),
+      linear-gradient(180deg, rgba(8, 6, 4, 0.62) 0%, rgba(8, 6, 4, 0) 26%);
+  }
+}
+
+@media (max-width: 46rem) {
+  .stage-veil { background: linear-gradient(180deg, rgba(8, 6, 4, 0.72), rgba(8, 6, 4, 0.86) 40%, rgba(8, 6, 4, 0.95)); }
+}

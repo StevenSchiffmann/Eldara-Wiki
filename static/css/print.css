@@ -1,0 +1,44 @@
+/* On paper: the name, the facts, the portrait and the text, black on white. */
+.site-header,
+.site-footer,
+.stage,
+.story-cast,
+.neighbours,
+.contents,
+.people-tools,
+.ways,
+.button,
+.map-panel,
+.fact--map,
+dialog { display: none !important; }
+
+:root,
+.page-head,
+.nacht,
+.pergament {
+  --color-bg: #fff;
+  --color-ink: #000;
+  --color-ink-muted: #333;
+  --color-mark: #000;
+  --color-border: #999;
+  --color-status-alive: #000;
+  --color-status-gone: #000;
+  --color-status-warn: #000;
+  --ink-strong: #000;
+}
+
+body { background: #fff !important; color: #000; font-size: 11pt; }
+
+.page-head { min-height: 0 !important; padding: 0 0 1rem; }
+.page-head * { text-shadow: none !important; }
+.page-head h1 { font-size: 30pt !important; }
+.page-head-figure { width: 9rem !important; }
+.page-head-figure img { box-shadow: none !important; }
+.sheet { padding: 0; background: none !important; }
+.sheet::before { display: none !important; }
+.article-layout,
+.story { display: block; }
+.article-body { font-size: 11pt; }
+.article-rail { margin-top: 1.5rem; }
+.recap { margin: 1.5rem 0 0; padding: 0; background: none !important; box-shadow: none; }
+a { color: inherit !important; text-decoration: none !important; }

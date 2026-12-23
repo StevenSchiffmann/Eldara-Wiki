@@ -1,0 +1,141 @@
+/* A session, set like a chapter of a book (session.html). The head is its title page. */
+
+.scenes {
+  list-style: none;
+  max-width: 62rem;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3125rem, 1.7vw, 1.625rem);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.2;
+  text-shadow: 0 0 1rem rgba(8, 6, 4, 0.9);
+}
+
+.scenes:has(li:nth-child(6)) { columns: 2; column-gap: 3rem; max-width: 48rem; }
+.scenes li { break-inside: avoid; }
+
+.scenes a {
+  display: inline-block;
+  padding: 0.28rem 0;
+  text-decoration: underline var(--color-accent) 1px;
+  text-underline-offset: 0.25em;
+}
+
+.scenes a:hover,
+.scenes a:focus-visible { color: var(--color-mark); text-decoration-color: currentColor; }
+
+.scenes-recap { font-style: italic; }
+
+/* --- The story: 65 characters a line, indented paragraphs, an initial --------------------------- */
+
+.story {
+  display: grid;
+  /* The page's left edge carries title, story and reminder list; the faces stand where the
+     articles keep their margin column. */
+  grid-template-columns: minmax(0, 38rem) minmax(14rem, 22rem);
+  justify-content: space-between;
+  gap: clamp(2.5rem, 7vw, 7rem);
+}
+
+.story--alone { grid-template-columns: minmax(0, 38rem); }
+
+.story-text {
+  font-size: clamp(1.25rem, 1.5vw, 1.4375rem);
+  line-height: 1.55;
+}
+
+.story-text p { margin: 0; }
+.story-text p + p { text-indent: 1.4em; }
+
+.story-text h2 {
+  clear: both;
+  margin: 1.7em 0 0.6em;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+}
+
+.story-text > h2:first-child { margin-top: 0; }
+
+/* The first scene gave the page its title; on the screen it is not said twice. */
+.story--titled .story-text h2:first-of-type { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.story--titled .story-text h2:first-of-type + p { margin-top: 1.4em; text-indent: 0; }
+
+/* Links in a story stay in the voice of the text until the hand is on them. */
+.story-text a { text-decoration-color: color-mix(in srgb, var(--color-accent) 55%, transparent); }
+
+.story-text > p:first-of-type { min-height: 4.65em; }
+
+.story-text > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.06em 0.01em 0 -0.04em;
+  color: var(--color-mark);
+  font-family: var(--font-display);
+  font-size: 5.1em;
+  line-height: 0.82;
+}
+
+.story-cast { position: sticky; top: 9rem; align-self: start; }
+.story-cast h2 { margin: 0 0 1rem; font-size: 1.75rem; }
+.story-cast .faces-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* --- The reminder list: a loose leaf laid on the page ------------------------------------------- */
+
+.recap {
+  margin: clamp(4rem, 8vw, 7rem) 0 0;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 5rem);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.45);
+  font-size: clamp(1.1875rem, 1.4vw, 1.3125rem);
+  line-height: 1.45;
+}
+
+.recap h2 { margin: 0 0 1.5rem; font-size: clamp(2rem, 4vw, 3.5rem); }
+.recap ul { columns: 2 24rem; column-gap: 4rem; margin: 0; padding-left: 1.1em; }
+.recap li { margin-bottom: 0.55em; break-inside: avoid; }
+.recap li::marker { color: var(--color-accent); }
+.recap p { margin: 1.25rem 0 0; white-space: pre-line; }
+.recap hr { display: none; }
+.recap a { text-decoration: underline var(--color-accent) 1px; text-underline-offset: 0.2em; }
+.recap a:hover,
+.recap a:focus-visible { color: var(--color-accent); }
+
+/* --- The sessions before and after --------------------------------------------------------------- */
+
+.neighbours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  margin: clamp(3.5rem, 7vw, 6rem) 0 0;
+}
+
+.neighbour { text-decoration: none; }
+.neighbour--next { grid-column: 2; text-align: right; }
+.neighbour span { display: block; color: var(--color-ink-muted); }
+
+.neighbour strong {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: var(--display-tracking);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.neighbour:hover strong,
+.neighbour:focus-visible strong { color: var(--color-mark); }
+
+@media (max-width: 64rem) {
+  .story { grid-template-columns: minmax(0, 38rem); }
+  .story-cast { position: static; }
+  .story-cast .faces-row { grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); }
+}
+
+@media (max-width: 46rem) {
+  .scenes:has(li:nth-child(6)) { columns: 1; }
+  .scenes { font-size: 1.25rem; }
+  .scenes a { min-height: 2.75rem; align-content: center; padding: 0; }
+  .recap { margin-inline: calc(-1 * var(--gutter)); }
+  .neighbours { grid-template-columns: 1fr; }
+  .neighbour--next { grid-column: 1; }
+}

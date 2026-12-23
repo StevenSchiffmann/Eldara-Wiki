@@ -15,51 +15,48 @@
   --gold: #e5a34d;
   --gold-light: #f2c07a;
   --line-gold: rgba(229, 163, 77, 0.28);
+  --glow: rgba(229, 163, 77, 0.075);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  /* The text column, aligned with the header's brand (header-bar keeps 1.5rem padding). */
-  --column: calc(var(--max-width-content) - 3rem);
+  /* The one page grid: header, page heads, sheets, landing sections and footer share it. */
+  --column: 92rem;
 }
 
-/* No library wallpaper any more: the stage is the backdrop. */
 body { background: var(--color-bg); }
 
-/* --- Header: floats over the stage, turns solid once the page moves (header.js) ------------- */
-
-.site-header {
-  position: fixed;
-  inset: 0 0 auto;
-  border-bottom-color: transparent;
-  background: linear-gradient(180deg, rgba(8, 6, 4, 0.82), rgba(8, 6, 4, 0));
-  box-shadow: none;
-  transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
-}
-
-/* Over the stage the header is candlelit in both themes (search field included). */
-body:not(.is-scrolled) .site-header {
-  --color-bg: #17120d;
+/* --- Two materials, whatever the theme ------------------------------------------------------
+   .nacht: candlelit dark, for everything that stands on a picture (films, forge, footer).
+   .pergament: a page of the book under the candle, for the chronicle. Both only re-value the
+   colour tokens, so anything built from tokens can stand on either. */
+.nacht {
+  --color-bg: #0d0a07;
   --color-bg-alt: #241b12;
-  --color-surface: rgba(23, 18, 13, 0.6);
-  --color-border: rgba(229, 163, 77, 0.32);
-  --color-ink: #f4ecdb;
-  --color-ink-muted: #d6c8ab;
+  --color-surface: #1c150e;
+  --color-ink: #f0e6d2;
+  --color-ink-muted: #cdbfa4;
+  --color-accent: #e5a34d;
+  --color-accent-contrast: #17120d;
+  --color-border: rgba(229, 163, 77, 0.28);
+  --color-focus: #e5a34d;
+  --color-mark: #f2c07a;
+  color: var(--color-ink);
 }
 
-.is-scrolled .site-header {
-  border-bottom-color: var(--color-border);
-  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: 0 0.35rem 1.6rem rgba(0, 0, 0, 0.35);
+.pergament {
+  --color-bg: #d9c398;
+  --color-bg-alt: #cbb283;
+  --color-surface: #e3d0a8;
+  --color-ink: #2b1d10;
+  --color-ink-muted: #5a4224;
+  --color-accent: #8a2717;
+  --color-accent-contrast: #f7f0e1;
+  --color-border: rgba(74, 48, 20, 0.32);
+  --color-focus: #8a2717;
+  --color-mark: #8a2717;
+  --paper: linear-gradient(rgba(216, 194, 156, 0.72), rgba(216, 194, 156, 0.72)), url("../../assets/textures/parchment-light.webp");
+  background: var(--paper);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
 }
-
-/* A menu or search unfolded over the stage needs a floor under it. */
-.header-bar.is-menu-open,
-.header-bar.is-search-open {
-  background: color-mix(in srgb, #17120d 94%, transparent);
-}
-
-.breadcrumbs a:hover,
-.breadcrumbs a:focus-visible { color: var(--gold-light); }
 
 /* --- Stage ------------------------------------------------------------------------------------ */
 
@@ -101,6 +98,8 @@ body:not(.is-scrolled) .site-header {
     linear-gradient(180deg, rgba(8, 6, 4, 0.62) 0%, rgba(8, 6, 4, 0) 26%);
 }
 
+.stage picture { display: contents; }
+
 /* Deepens as the reader scrolls into the content. */
 .stage-veil::after {
   position: absolute;
@@ -110,303 +109,214 @@ body:not(.is-scrolled) .site-header {
   opacity: calc(var(--scroll, 0) * 0.5);
 }
 
-/* --- Page head --------------------------------------------------------------------------------- */
+/* --- Page head: the title, what a reader came to look up, and the picture ---------------------- */
 
 .page-head {
   /* The head is a stage, never a reading surface: candlelit in both themes. */
   --color-ink: #f0e6d2;
-  --color-ink-muted: #cdbfa4;
+  --color-ink-muted: #d6c8ab;
   --color-border: rgba(229, 163, 77, 0.3);
-  --color-surface: rgba(14, 10, 7, 0.55);
+  --color-focus: #e5a34d;
   --color-accent: #e5a34d;
-  --color-status-alive: #9fd08a;
-  --color-status-gone: #f0a0a0;
+  --color-mark: #f2c07a;
+  --color-status-alive: #a9d796;
+  --color-status-gone: #f3aaa5;
   --color-status-warn: #f2c07a;
   position: relative;
   display: grid;
   align-content: end;
-  min-height: clamp(30rem, 72svh, 50rem);
-  padding: clamp(8rem, 16svh, 10rem) var(--gutter) clamp(2.5rem, 7svh, 4.5rem);
+  min-height: clamp(28rem, 70svh, 48rem);
+  padding: 8.5rem var(--gutter) clamp(1.75rem, 4svh, 3rem);
   color: var(--color-ink);
 }
 
-.page-head--article { min-height: clamp(26rem, 58svh, 40rem); }
-.page-head--compact { min-height: clamp(22rem, 46svh, 32rem); }
+.page-head--article { min-height: clamp(20rem, 52svh, 36rem); }
+.page-head--compact { min-height: clamp(18rem, 42svh, 28rem); }
+.page-head--full { min-height: 100svh; }
 
+/* Night behind the words, whatever picture stands there: every fact stays above 4.5 : 1. */
+.page-head::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 72% 78% at 0 100%, rgba(8, 6, 4, 0.82) 30%, rgba(8, 6, 4, 0) 100%),
+    linear-gradient(180deg, rgba(8, 6, 4, 0) 45%, rgba(8, 6, 4, 0.72) 100%);
+  content: "";
+  pointer-events: none;
+}
+
+/* In the dark theme that night ends in the colour of the page, so no edge shows. The light of
+   the picture runs on into the page: one half of it here, the other half on the sheet. */
+[data-theme="dark"] .page-head::before {
+  background:
+    radial-gradient(ellipse 58rem 26rem at 80% 100%, var(--glow), rgba(229, 163, 77, 0)),
+    linear-gradient(180deg, rgba(22, 17, 12, 0) 50%, rgba(22, 17, 12, 0.7) 78%, color-mix(in srgb, var(--color-bg) 95%, transparent) 100%),
+    radial-gradient(ellipse 72% 78% at 0 100%, rgba(8, 6, 4, 0.82) 30%, rgba(8, 6, 4, 0) 100%);
+}
+
+/* Two rows, one picture: the title above the facts, the portrait beside both. */
 .page-head-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
   align-items: end;
-  gap: clamp(1.25rem, 4vw, 3.5rem);
+  gap: clamp(1rem, 2.4svh, 1.75rem) clamp(1.5rem, 5vw, 5rem);
   width: min(100%, var(--column));
   margin-inline: auto;
 }
 
-.page-head-text { max-width: 46rem; }
-
-.page-head-kicker {
-  margin: 0 0 clamp(0.6rem, 1.4vw, 1.1rem);
-  color: var(--gold-light);
-  font-family: var(--font-display);
-  font-size: clamp(0.7rem, 0.95vw, 0.8rem);
-  letter-spacing: 0.38em;
-  text-transform: uppercase;
-}
+.page-head-title,
+.page-head-text { grid-column: 1; }
 
 .page-head h1 {
-  max-width: 18ch;
-  margin: 0 0 clamp(0.8rem, 1.6vw, 1.3rem);
+  max-width: 15ch;
+  margin: 0 0 0 -0.03em;
   color: var(--ink-strong);
-  font-size: clamp(2.3rem, min(6.4vw, 9svh), 5.2rem);
-  line-height: 1.03;
-  letter-spacing: 0.015em;
-  text-shadow: 0 0.2rem 2.4rem rgba(0, 0, 0, 0.6);
-  text-wrap: balance;
+  font-size: clamp(3rem, 7.4vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.022em;
+  text-shadow: 0 0.1rem 1.6rem rgba(8, 6, 4, 0.75);
+}
+
+.page-head--article h1 { font-size: clamp(2.75rem, 5.6vw, 5.5rem); }
+
+/* The number of a session, above its title and part of it. */
+.page-head-kicker {
+  display: block;
+  margin: 0 0 0.35em 0.03em;
+  color: var(--color-mark);
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  letter-spacing: var(--display-tracking);
+  line-height: 1;
 }
 
 .page-head-lede {
-  max-width: 36ch;
-  margin: 0 0 clamp(1.2rem, 2.4vw, 1.8rem);
-  color: var(--ink-soft);
-  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
-  line-height: 1.5;
+  max-width: 34em;
+  margin: clamp(0.9rem, 2svh, 1.4rem) 0 0;
+  font-size: clamp(1.1875rem, 1.5vw, 1.4375rem);
+  line-height: 1.45;
+  text-shadow: 0 0 1rem rgba(8, 6, 4, 0.9);
 }
 
-.page-head-text > :last-child { margin-bottom: 0; }
-
-/* Arrival: kicker, title and the rest rise in one after another. */
-.page-head-text > *,
 .page-head-figure {
-  animation: rise-in 1.1s var(--ease-out) both;
+  grid-row: 1 / -1;
+  grid-column: 2;
+  width: clamp(15rem, 25vw, 22rem);
 }
 
-.page-head-text > :nth-child(2) { animation-delay: 120ms; }
-.page-head-text > :nth-child(3) { animation-delay: 240ms; }
-.page-head-text > :nth-child(n + 4) { animation-delay: 340ms; }
-.page-head-figure { animation-delay: 200ms; }
-
-@keyframes rise-in {
-  from { opacity: 0; transform: translate3d(0, 1.1rem, 0); }
-  to   { opacity: 1; transform: none; }
-}
-
-/* Portrait or emblem beside the title, framed like a painting in the archive. */
-.page-head-figure {
-  position: relative;
-  width: clamp(9rem, 17vw, 15rem);
-}
-
-.page-head-figure .infobox-portrait {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-.page-head-figure img {
+.page-head-figure .portrait,
+.page-head-figure .blank-portrait {
   width: 100%;
-  margin: 0;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border: 1px solid rgba(229, 163, 77, 0.55);
-  border-radius: 2px;
-  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.6), 0 0 3rem rgba(229, 163, 77, 0.12);
+  object-position: 50% 0;
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.7);
 }
 
-.page-head-figure .infobox-emblem img {
-  aspect-ratio: 1;
-  object-fit: contain;
-  border: 0;
-  box-shadow: none;
-  filter: drop-shadow(0 0.8rem 1.8rem rgba(0, 0, 0, 0.6)) drop-shadow(0 0 1.4rem rgba(229, 163, 77, 0.25));
-  animation: emblem-breathe 7s ease-in-out infinite;
-}
+/* On paper the deep shadow of the stage would look like a stain. */
+[data-theme="light"] .page-head-figure :is(.portrait, .blank-portrait) { box-shadow: 0 0.5rem 1.75rem rgba(0, 0, 0, 0.55); }
 
-@keyframes emblem-breathe {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-0.35rem); }
-}
+.page-head-figure .emblem { width: 100%; filter: drop-shadow(0 0.8rem 1.8rem rgba(0, 0, 0, 0.6)); }
 
-/* The inner ruled frame of an illuminated page. */
-.page-head-figure .infobox-portrait:not(.infobox-emblem)::after {
-  position: absolute;
-  inset: 0.5rem;
-  border: 1px solid rgba(242, 192, 122, 0.35);
-  content: "";
-  pointer-events: none;
-}
-
-/* Facts in the head: a ruled ledger line, the answer before anything else. */
-.page-head .fact-bar {
-  gap: 0.6rem clamp(1.4rem, 3vw, 2.6rem);
+/* The facts are the answer, so they are set large; what they mean stands small above them. */
+.fact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem clamp(1.75rem, 3.4vw, 3.25rem);
   margin: 0;
-  padding: 0.85rem 0 0.9rem;
-  border-top: 1px solid var(--line-gold);
-  border-bottom: 1px solid var(--line-gold);
+  text-shadow: 0 0 1rem rgba(8, 6, 4, 0.9);
 }
 
-.page-head .fact dt {
-  color: var(--gold-light);
-  font-family: var(--font-display);
-  font-size: 0.66rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
+.fact dt { color: var(--color-ink-muted); font-size: var(--font-size-sm); line-height: 1.3; }
 
-.page-head .fact dd {
+.fact dd {
+  margin: 0;
   color: var(--ink-strong);
-  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.15;
 }
 
-/* Ways onward from a head: a hand-ruled index, as on the landing. */
-.head-index {
+.fact a { text-decoration: underline var(--color-accent) 1px; text-underline-offset: 0.2em; }
+.fact a:hover,
+.fact a:focus-visible { color: var(--color-mark); }
+
+.fact--status-lebend dd { color: var(--color-status-alive); }
+.fact--status-tot dd { color: var(--color-status-gone); }
+.fact--status-gefangen dd { color: var(--color-status-warn); }
+
+/* Ways onward from a head: a running line of links, never a row of buttons. */
+.ways {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-  gap: 0 clamp(1rem, 2.5vw, 2rem);
-  max-width: 44rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem clamp(1.25rem, 2.2vw, 2rem);
+  max-width: 62rem;
   margin: 0;
   padding: 0;
-}
-
-.head-index a {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: 0.7rem 0;
-  border-top: 1px solid var(--line-gold);
-  color: #f0e6d2;
   font-family: var(--font-display);
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  line-height: 1.15;
-  text-decoration: none;
-  transition: color 200ms ease, padding-left 260ms var(--ease-out);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.3;
 }
 
-.head-index a::after {
-  color: var(--gold);
-  content: "\203A";
-  opacity: 0;
-  transform: translateX(-0.4rem);
-  transition: opacity 200ms ease, transform 260ms var(--ease-out);
+.ways a {
+  display: inline-block;
+  padding: 0.2rem 0;
+  text-decoration: underline var(--color-accent) 1px;
+  text-shadow: 0 0 1rem rgba(8, 6, 4, 0.9);
+  text-underline-offset: 0.28em;
 }
 
-.head-index a:hover,
-.head-index a:focus-visible {
-  padding-left: 0.6rem;
-  color: #fff6e4;
-}
-
-.head-index a:hover::after,
-.head-index a:focus-visible::after {
-  opacity: 1;
-  transform: none;
-}
-
-.head-index-count {
-  margin-left: auto;
-  color: var(--ink-soft);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-}
+.ways a:hover,
+.ways a:focus-visible { color: var(--color-mark); }
 
 /* --- Sheet: the reading surface under the head ------------------------------------------------- */
 
-.site-main:not(.site-main--landing) {
-  max-width: none;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-}
-
-.site-main:not(.site-main--landing)::before { display: none; }
+.site-main:not(.site-main--landing) { min-height: 0; }
 
 .sheet {
+  --sheet: color-mix(in srgb, var(--color-bg) 95%, transparent);
   position: relative;
-  padding: clamp(2.5rem, 6vw, 4.5rem) max(var(--gutter), (100% - var(--column)) / 2) clamp(4rem, 9vw, 7rem);
-  background:
-    linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--color-bg) 93%, transparent) 9rem);
+  padding: clamp(2rem, 4.5vw, 4rem) max(var(--gutter), (100% - var(--column)) / 2) clamp(4rem, 9vw, 7rem);
+  background: var(--sheet);
 }
 
-/* Light theme: parchment all the way, nothing moving under the text. */
+[data-theme="dark"] .sheet { background: radial-gradient(ellipse 58rem 34rem at 80% 0, var(--glow), rgba(229, 163, 77, 0)), var(--sheet); }
+
+/* A map carries lettering, which must not shimmer through behind the text. */
+.stage:has(picture) ~ .sheet { --sheet: var(--color-bg); }
+
+/* By daylight the page is a sheet of paper lying on the picture: grain, and a shadow above. */
 [data-theme="light"] .sheet {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 0%, transparent) 0, var(--color-bg) 1.5rem);
+  background: linear-gradient(rgba(240, 230, 210, 0.82), rgba(240, 230, 210, 0.9)), url("../../assets/textures/parchment-light.webp") var(--color-bg);
+  box-shadow: 0 -0.75rem 2.5rem rgba(20, 12, 4, 0.55);
 }
 
-/* A hairline of gold where the sheet meets the stage. */
-.sheet::before {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(100% - 2 * var(--gutter), var(--column));
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--line-gold) 20%, var(--line-gold) 80%, transparent);
-  content: "";
-  transform: translateX(-50%);
-}
+.page-head { z-index: 1; }
+
+/* A page that is only its head (404, a campaign that has not begun). */
+.sheet:not(:has(*)) { display: none; }
 
 .site-main--landing .sheet { display: contents; }
-.site-main--landing .sheet::before { display: none; }
-
-/* Dust in the candlelight drifts over every page, slow enough to read as air. Points only, no
-   surfaces, so it never touches legibility; dark theme only. */
-.site-main::after {
-  position: fixed;
-  inset: -30% 0 0;
-  z-index: 2;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 226, 178, 0.38), transparent 60%),
-    radial-gradient(1px 1px at 27% 64%, rgba(255, 232, 190, 0.3), transparent 60%),
-    radial-gradient(1.5px 1.5px at 44% 38%, rgba(255, 226, 178, 0.26), transparent 60%),
-    radial-gradient(1px 1px at 58% 82%, rgba(255, 232, 190, 0.3), transparent 60%),
-    radial-gradient(1.5px 1.5px at 71% 18%, rgba(255, 226, 178, 0.34), transparent 60%),
-    radial-gradient(1px 1px at 83% 56%, rgba(255, 232, 190, 0.28), transparent 60%),
-    radial-gradient(1.5px 1.5px at 92% 88%, rgba(255, 226, 178, 0.3), transparent 60%),
-    radial-gradient(1px 1px at 6% 76%, rgba(255, 232, 190, 0.24), transparent 60%);
-  background-size: 100% 50%;
-  content: "";
-  pointer-events: none;
-  animation: dust-drift 60s linear infinite;
-}
-
-@keyframes dust-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-2%, -23%, 0); }
-}
-
-[data-theme="light"] .site-main::after { display: none; }
 
 /* --- Shared pieces (landing and every other page) -------------------------------------------- */
-
-.section-eyebrow {
-  margin: 0 0 0.9rem;
-  color: var(--gold-light);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
-}
-
-[data-theme="light"] .sheet .section-eyebrow { color: #8a5a12; }
 
 .button {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  min-height: 2.9rem;
-  padding: 0.6rem 1.35rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.5rem 0.6rem;
   border: 1px solid rgba(229, 163, 77, 0.55);
   border-radius: 2px;
   background: rgba(14, 10, 7, 0.45);
   color: #f4ecdb;
   font-family: var(--font-display);
-  font-size: 0.92rem;
-  letter-spacing: 0.06em;
+  font-size: 1.375rem;
+  letter-spacing: var(--display-tracking);
   text-decoration: none;
   transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--ease-out), box-shadow 200ms ease;
 }
@@ -429,157 +339,125 @@ body:not(.is-scrolled) .site-header {
   box-shadow: 0 0.5rem 1.8rem rgba(229, 163, 77, 0.35);
 }
 
-.head-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+/* --- People: one way to show a person everywhere (partials/people.html) ------------------------ */
+
+.faces-row {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: 1.25rem 0.75rem;
+  margin: 0;
+  padding: 0;
 }
 
-.head-actions .button { white-space: nowrap; }
+.faces-row--party { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2.5rem 1.25rem; }
 
-/* Reveal on arrival (film.js adds .js-reveal, then .is-visible per element). Only for
-   things below the first screen: the answer is never hidden behind an animation. */
-.js-reveal [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 2rem, 0);
-  transition:
-    opacity 900ms var(--ease-out) calc(var(--i, 0) * 70ms),
-    transform 1100ms var(--ease-out) calc(var(--i, 0) * 70ms);
-}
-
-.js-reveal [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Gilded tiles: an image card with a ruled inner frame that draws in on hover (landing
-   chapters, world index, campaign pages). */
-.tile {
-  position: relative;
+.face a {
   display: block;
-  overflow: hidden;
-  border: 1px solid rgba(229, 163, 77, 0.2);
-  border-radius: 3px;
-  background: #120d09;
-  color: #f4ecdb;
   text-decoration: none;
-  isolation: isolate;
-  transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), border-color 300ms ease;
 }
 
-.tile-media {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-}
-
-.tile-media img,
-.tile-media video {
+.face img,
+.face .blank-portrait {
   width: 100%;
-  height: 100%;
-  max-width: none;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  filter: saturate(0.85) brightness(0.72);
-  transition: filter 500ms ease, transform 1.2s var(--ease-out);
+  object-position: 50% 0;
 }
 
-.tile::after {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(8, 6, 4, 0.3) 0%, rgba(8, 6, 4, 0) 32%, rgba(8, 6, 4, 0.25) 55%, rgba(8, 6, 4, 0.94) 100%);
-  content: "";
+.face-name {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.15;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
-.tile::before {
-  position: absolute;
-  inset: 0.55rem;
-  z-index: 1;
-  border: 1px solid rgba(229, 163, 77, 0);
-  content: "";
-  pointer-events: none;
-  transition: border-color 400ms ease, inset 500ms var(--ease-out);
+.face-line,
+.face-status {
+  display: block;
+  color: var(--color-ink-muted);
+  font-size: 1rem;
+  line-height: 1.25;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
-.tile:hover,
-.tile:focus-visible {
-  border-color: rgba(229, 163, 77, 0.55);
-  box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.55), 0 0 2.5rem rgba(229, 163, 77, 0.12);
-  transform: translateY(-0.35rem);
+.face-status { font-style: italic; }
+
+:is(.people, .faces-row--party) .face-name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  letter-spacing: var(--display-tracking);
 }
 
-.tile:hover::before,
-.tile:focus-visible::before {
-  inset: 0.7rem;
-  border-color: rgba(229, 163, 77, 0.5);
+.faces-row--party .face-name { font-size: var(--display-3); }
+.faces-row--party :is(.face-line, .face-status) { font-size: var(--font-size-base); }
+
+.face--dead :is(img, .blank-portrait) { filter: grayscale(1) brightness(0.72); }
+
+.face a:hover,
+.face a:focus-visible { color: var(--color-mark); }
+
+.face a:hover img,
+.face a:focus-visible img { filter: brightness(1.18); }
+
+/* No portrait yet: the initial on dark paper, in the place and size of the picture. */
+.blank-portrait {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, rgba(196, 160, 104, 0.24), rgba(196, 160, 104, 0.08)), #1d150d url("../../assets/textures/parchment-dark.webp") center / cover;
+  color: #d9c398;
+  container-type: inline-size;
 }
 
-.tile:hover .tile-media img,
-.tile:focus-visible .tile-media img,
-.tile:hover .tile-media video,
-.tile:focus-visible .tile-media video {
-  filter: saturate(1) brightness(0.92);
-  transform: scale(1.05);
+.blank-portrait span {
+  font-family: var(--font-display);
+  font-size: 62cqw;
+  line-height: 1;
 }
 
 /* --- Phones ------------------------------------------------------------------------------------ */
 
 @media (max-width: 46rem) {
-  .page-head { padding-top: 7rem; }
-  .page-head--article { min-height: clamp(24rem, 62svh, 34rem); }
-
-  .page-head-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-  }
-
-  /* The portrait moves up beside the title instead of pushing the facts down. */
-  .page-head-figure {
-    grid-row: 1;
-    grid-column: 2;
-    width: clamp(5.5rem, 26vw, 7.5rem);
-  }
-
-  .page-head-text { grid-row: 1; grid-column: 1; }
+  .page-head { min-height: clamp(24rem, 66svh, 36rem); padding-top: 7.25rem; }
+  .page-head--article,
+  .page-head--compact { min-height: clamp(18rem, 46svh, 26rem); }
+  .page-head--full { min-height: 100svh; }
 
   /* Long German compounds (Charakterschmiede) must fit a phone line. */
-  .page-head h1 {
-    font-size: clamp(1.8rem, 8.4vw, 2.8rem);
-    hyphens: auto;
-    overflow-wrap: break-word;
-  }
+  .page-head h1 { font-size: clamp(2.4rem, 12.2vw, 3.75rem); }
+  .page-head--article h1 { font-size: clamp(2.1rem, 10vw, 3rem); }
 
-  .page-head-lede,
-  .page-head .fact-bar { text-shadow: 0 0.1rem 0.8rem rgba(0, 0, 0, 0.85); }
+  /* Name and picture side by side, the facts below across the whole width. */
+  .page-head-inner { grid-template-rows: auto auto; column-gap: 1.25rem; }
+  .page-head-kicker { text-shadow: 0 0 0.5rem rgba(8, 6, 4, 0.9), 0 0 1rem rgba(8, 6, 4, 0.9); }
+  .page-head-figure { grid-row: 1; width: clamp(8rem, 38vw, 11rem); }
+  .page-head-text { grid-column: 1 / -1; }
+  .fact-bar { gap: 0.6rem 1.75rem; }
 
   .stage-veil {
     background:
-      linear-gradient(180deg, rgba(8, 6, 4, 0.62) 0%, rgba(8, 6, 4, 0.34) 26%, rgba(8, 6, 4, 0.7) 56%, rgba(8, 6, 4, 0.95) 100%);
+      linear-gradient(180deg, rgba(8, 6, 4, 0.78) 0%, rgba(8, 6, 4, 0.74) 12%, rgba(8, 6, 4, 0.34) 24%, rgba(8, 6, 4, 0.7) 50%, rgba(8, 6, 4, 0.95) 100%);
   }
+
+  /* The words reach across the whole width here, and up to the middle of the picture. */
+  .page-head::before { background: linear-gradient(180deg, rgba(8, 6, 4, 0.1) 26%, rgba(8, 6, 4, 0.78) 66%, rgba(8, 6, 4, 0.88) 100%); }
+  [data-theme="dark"] .page-head::before { background: linear-gradient(180deg, rgba(22, 17, 12, 0) 26%, rgba(22, 17, 12, 0.78) 66%, color-mix(in srgb, var(--color-bg) 95%, transparent) 100%); }
+  [data-theme="dark"] .sheet { background: var(--sheet); }
+
+  .people { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 0.6rem; }
+  .people .face-name { font-size: 1.1875rem; }
+  .faces-row--party { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 0.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-head-text > *,
-  .page-head-figure,
-  .page-head-figure .infobox-emblem img,
-  .site-main::after { animation: none; }
-
   .stage-poster,
   .stage-video { transform: scale(1.02); }
 
-  .head-index a,
-  .head-index a::after,
-  .tile,
-  .tile::before,
-  .tile-media img,
   .button { transition: none; }
 
-  .tile:hover,
-  .tile:focus-visible,
   .button:hover,
   .button:focus-visible { transform: none; }
 }
-
-/* Under a fact ledger the sheet needs no second rule. */
-.page-head:has(.fact-bar) ~ .sheet::before { display: none; }

@@ -1,50 +1,39 @@
 /* --- The archive entrance (landing) ----------------------------------------------------
    The one page allowed to be a showpiece (PRODUCT.md, "Startseite"). Two scroll films carry
-   it: walking into the archive, then the book's map turning into the land. Everything is
-   dark regardless of the theme switch: it is a stage, not a reading surface.
+   it: walking into the archive, then the book's map turning into the land. Between them the
+   chronicle, the faces and the map, each in its own format.
 
-   Without film.js (no JS, reduced motion) every film is a single screen with its poster
-   and the text set statically; nothing is hidden behind the animation.
+   Everything on a picture is .nacht, the chronicle is .pergament (both stage.css); the faces
+   follow the theme switch. Without film.js (no JS, reduced motion) every film is a single
+   screen with its poster and the text set statically; nothing hides behind the animation.
 --------------------------------------------------------------------------------------- */
 
-/* Shared tokens, the floating header, buttons, reveals and tiles live in stage.css. */
 .page-landing { background: #0d0a07; }
+[data-theme="light"] .page-landing { background: var(--color-bg); }
 
-/* The landing stays candlelit even when the reader picked the light theme. */
 .site-main--landing {
-  --color-bg: #17120d;
-  --color-bg-alt: #241b12;
-  --color-surface: #2a2015;
-  --color-ink: #f0e6d2;
-  --color-ink-muted: #bbaa88;
-  --color-accent: #e5a34d;
-  --color-accent-contrast: #17120d;
-  --color-border: #4a3b28;
-  --color-focus: #e5a34d;
   max-width: none;
   margin: 0;
   padding: 0;
-  color: var(--color-ink);
+  /* Left edge of the page grid, for everything set directly on a film. */
+  --edge: max(var(--gutter), (100% - var(--column)) / 2);
 }
-
-.site-main--landing::before { display: none; }
 
 /* --- Scroll film ----------------------------------------------------------------------- */
 
 .film {
   position: relative;
-  background: #0b0806;
+  background: var(--color-bg);
 }
 
-.js-film .film--archiv { height: 330svh; }
+.js-film .film--archiv { height: 420svh; }
 .js-film .film--welt { height: 300svh; }
 
 .film-stage {
   position: sticky;
   top: 0;
-  display: grid;
   height: 100svh;
-  min-height: 34rem;
+  min-height: 36rem;
   overflow: hidden;
   isolation: isolate;
 }
@@ -52,43 +41,7 @@
 .film picture { display: contents; }
 
 .film-poster,
-.film-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-}
-
-.film-canvas {
-  z-index: -2;
-  opacity: 0;
-  transition: opacity 700ms ease;
-}
-
-.is-film-ready .film-canvas { opacity: 1; }
-
-.film-veil {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(8, 6, 4, calc(0.88 - var(--p, 0) * 0.6)) 0%, rgba(8, 6, 4, calc(0.55 - var(--p, 0) * 0.4)) 34%, rgba(8, 6, 4, 0) 62%),
-    linear-gradient(180deg, rgba(8, 6, 4, 0.7) 0%, rgba(8, 6, 4, 0) 22%, rgba(8, 6, 4, 0) 66%, rgba(8, 6, 4, 0.94) 100%);
-}
-
-/* Even darkening for centred type; it deepens as the land comes into view. */
-.film-veil--even {
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(8, 6, 4, calc(0.12 + var(--p, 0) * 0.4)), rgba(8, 6, 4, calc(0.4 + var(--p, 0) * 0.3))),
-    linear-gradient(180deg, #0b0806 0%, rgba(8, 6, 4, 0) 14%, rgba(8, 6, 4, 0) 84%, #0d0a07 100%);
-}
-
-/* Background loops inside the films: the hall breathes before the walk begins, the land
-   lives once the map has become it. They fade with the scroll position, never on their own. */
+.film-canvas,
 .film-loop {
   position: absolute;
   inset: 0;
@@ -97,6 +50,20 @@
   height: 100%;
   max-width: none;
   object-fit: cover;
+}
+
+.film-poster { z-index: -3; }
+
+.film-canvas {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.is-film-ready .film-canvas { opacity: 1; }
+
+/* Background loops inside the films: the hall breathes before the walk begins, the land
+   lives once the map has become it. They fade with the scroll position, never on their own. */
+.film-loop {
   opacity: 0;
   pointer-events: none;
   transition: opacity 400ms ease;
@@ -105,705 +72,708 @@
 .film-loop--start.is-playing { opacity: clamp(0, calc(1 - var(--p, 0) * 30), 1); }
 .film-loop--end.is-playing { opacity: clamp(0, calc((var(--p, 0) - 0.94) * 25), 1); }
 
-/* Every other loop on the page fades in over its still once it really runs. */
-.forge-invite-plate video,
-.landing-skyline video,
-.campaign-card-loop {
-  opacity: 0;
-  transition: opacity 1.2s ease;
-}
+/* The stills hold the fine detail (1672 px, the loops were rendered at half that), so a loop
+   shows only where something moves: the beam with its candle, and the water. */
+.film-loop--start { mask-image: radial-gradient(ellipse 15% 62% at 54% 34%, #000 55%, transparent 100%); }
+.film-loop--end { mask-image: linear-gradient(0deg, #000 20%, transparent 42%); }
 
-.forge-invite-plate video.is-playing,
-.landing-skyline video.is-playing,
-.campaign-card-loop.is-playing { opacity: 1; }
-
-.campaign-card-loop {
+/* Type on a film stands in the lower left, where every frame has floor, stone or rock, and
+   never on the book. The veil darkens that corner; the picture keeps the rest. */
+.film-veil {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Dust in the light: sparse points drifting up, slow enough to read as air. */
-.film-motes {
-  position: absolute;
-  inset: -20% 0 0;
   z-index: -1;
   pointer-events: none;
-  background-image:
-    radial-gradient(1.5px 1.5px at 52% 18%, rgba(255, 232, 190, 0.55), transparent 60%),
-    radial-gradient(1px 1px at 58% 42%, rgba(255, 232, 190, 0.45), transparent 60%),
-    radial-gradient(1.5px 1.5px at 46% 70%, rgba(255, 226, 178, 0.4), transparent 60%),
-    radial-gradient(1px 1px at 41% 58%, rgba(255, 232, 190, 0.35), transparent 60%),
-    radial-gradient(1.5px 1.5px at 61% 30%, rgba(255, 226, 178, 0.5), transparent 60%),
-    radial-gradient(1px 1px at 55% 84%, rgba(255, 232, 190, 0.3), transparent 60%),
-    radial-gradient(1px 1px at 72% 64%, rgba(255, 232, 190, 0.3), transparent 60%),
-    radial-gradient(1.5px 1.5px at 34% 36%, rgba(255, 226, 178, 0.35), transparent 60%);
-  animation: motes-drift 42s linear infinite;
+  background:
+    radial-gradient(ellipse 88% 80% at 0% 100%, rgba(8, 6, 4, 0.94) 0%, rgba(8, 6, 4, 0.8) 42%, rgba(8, 6, 4, 0) 100%),
+    linear-gradient(180deg, rgba(8, 6, 4, 0.6) 0%, rgba(8, 6, 4, 0) 18%, rgba(8, 6, 4, 0) 80%, var(--color-bg) 100%);
 }
 
-@keyframes motes-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-1.5%, -20%, 0); }
-}
-
-/* Text beats: each fades in and out over its own stretch [--a, --b] of the film. */
-.film-beat {
+/* The hall opens darker: title and registers stand in the upper left. */
+.film--archiv .film-veil::before {
   position: absolute;
   inset: 0;
-  display: none;
-  place-items: center;
+  background:
+    radial-gradient(ellipse 36% 38% at 92% 100%, rgba(8, 6, 4, 0.88) 0%, rgba(8, 6, 4, 0.7) 50%, rgba(8, 6, 4, 0) 100%),
+    linear-gradient(90deg, rgba(8, 6, 4, 0.9) 0%, rgba(8, 6, 4, 0.6) 34%, rgba(8, 6, 4, 0) 58%);
+  content: "";
+  opacity: clamp(0, calc(1 - var(--p, 0) * 6), 1);
+}
+
+.film-beat,
+.film-finale {
+  position: absolute;
+  bottom: clamp(3rem, 9svh, 6.5rem);
+  left: var(--edge);
   margin: 0;
-  padding: 0 var(--gutter);
-  color: var(--ink-strong);
+}
+
+.film-beat {
+  display: none;
+  max-width: min(100% - 2 * var(--gutter), 15ch);
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 5.4vw, 4.8rem);
-  line-height: 1.08;
-  letter-spacing: 0.015em;
-  text-align: center;
-  text-shadow: 0 0.2rem 2.4rem rgba(0, 0, 0, 0.75);
+  font-size: var(--display-2);
+  letter-spacing: var(--display-tracking);
+  line-height: 1;
   text-wrap: balance;
   pointer-events: none;
-  isolation: isolate;
-  --fade: clamp(0, min(calc((var(--p, 0) - var(--a)) * 12), calc((var(--b) - var(--p, 0)) * 12)), 1);
-  opacity: var(--fade);
-  transform: translate3d(0, calc((1 - var(--fade)) * 1.6rem), 0) scale(calc(0.97 + var(--fade) * 0.03));
+  opacity: clamp(0, min(calc((var(--p, 0) - var(--a)) * 60), calc((var(--b) - var(--p, 0)) * 60)), 1);
 }
 
-.js-film .film-beat { display: grid; }
+/* film.js: the title now standing in the film can be clicked, the hidden ones cannot. */
+a.film-beat { color: inherit; text-decoration: none; }
+a.film-beat.is-on { pointer-events: auto; }
+a.film-beat:hover { color: var(--color-mark); }
 
-/* A pool of shadow behind each line, so it reads over the brightest frames. */
-.film-beat::before {
-  position: absolute;
-  inset: 32% 4%;
-  z-index: -1;
-  background: radial-gradient(ellipse closest-side, rgba(8, 6, 4, 0.62), rgba(8, 6, 4, 0));
-  content: "";
+.js-film .film-beat { display: block; }
+
+.film-beat-title { display: block; }
+
+.film-beat-line {
+  display: block;
+  margin-top: 0.7rem;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  letter-spacing: 0;
+  line-height: 1.6;
+  text-decoration: underline var(--color-accent) 1px;
+  text-underline-offset: 0.3em;
 }
 
 /* --- First film: the hall --------------------------------------------------------------- */
 
-.hero-content {
-  align-self: center;
-  width: min(100% - 2 * var(--gutter), var(--max-width-content));
-  margin-inline: auto;
-  padding-top: 4.5rem;
-  color: #f4ecdb;
+/* The flame's place in frame 001 (share of the picture), carried through object-fit: cover:
+   the picture is scaled to fill the frame and centred. Portrait phones have their own frame. */
+.flame-frame {
+  --flame-x: 0.597;
+  --flame-y: 0.5512;
+  --ratio: 16 / 9;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  container-type: size;
+  pointer-events: none;
 }
 
-.js-film .hero-content,
-.js-film .hero-latest {
-  opacity: clamp(0, calc(1 - var(--p, 0) * 6.5), 1);
+@media (max-aspect-ratio: 4/5) {
+  .flame-frame {
+    --flame-x: 0.5826;
+    --flame-y: 0.5488;
+    --ratio: 9 / 16;
+  }
+}
+
+.flame,
+.flame-frame::before {
+  --w: max(100cqw, 100cqh * var(--ratio));
+  --h: max(100cqh, 100cqw / (var(--ratio)));
+  --x: calc(50cqw + (var(--flame-x) - 0.5) * var(--w));
+  --y: calc(50cqh + (var(--flame-y) - 0.5) * var(--h));
+  position: absolute;
+}
+
+/* On arrival the hall lies dark and the candle's light reaches out into it. The words stand
+   above this layer and are readable from the first moment. */
+@property --reach {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 140%;
+}
+
+.flame-frame::before {
+  inset: 0;
+  background: radial-gradient(circle at var(--x) var(--y), rgba(8, 5, 3, 0) 0, rgba(8, 5, 3, 0.55) calc(var(--reach) * 0.6), rgba(8, 5, 3, 0.97) var(--reach));
+  content: "";
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-lighting .flame-frame::before { animation: light-up 2.2s cubic-bezier(0.3, 0, 0.3, 1); }
+}
+
+@keyframes light-up {
+  0%   { --reach: 5%; opacity: 1; }
+  75%  { opacity: 1; }
+  100% { --reach: 140%; opacity: 0; }
+}
+
+.flame {
+  top: var(--y);
+  left: var(--x);
+  width: 0.75rem;
+  height: 1.5rem;
+  transform: translate(-50%, -50%);
+}
+
+.hero-head,
+.hero-foot {
+  position: absolute;
+  right: var(--edge);
+  left: var(--edge);
+}
+
+.hero-head { top: clamp(5.5rem, 15svh, 10rem); }
+
+.hero-foot {
+  bottom: clamp(1.75rem, 6svh, 4rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem 4rem;
+}
+
+.js-film .hero-head,
+.js-film .hero-foot {
+  opacity: clamp(0, calc(1 - var(--p, 0) * 9), 1);
   transform: translate3d(0, calc(var(--p, 0) * -14vh), 0);
 }
 
-.js-film .is-past-intro .hero-content,
-.js-film .is-past-intro .hero-latest { visibility: hidden; }
-.js-film .hero-content:focus-within,
-.js-film .hero-latest:focus-visible { opacity: 1; visibility: visible; transform: none; }
+.js-film .is-past-intro :is(.hero-head, .hero-foot) { visibility: hidden; }
 
-.hero-seal {
-  width: clamp(3.25rem, 5vw, 4.5rem);
-  height: auto;
-  margin-bottom: clamp(0.75rem, 2vw, 1.4rem);
-  filter: drop-shadow(0 0 1.2rem rgba(229, 163, 77, 0.35));
-  animation: seal-arrive 1.6s var(--ease-out) both;
+.hero-head h1 {
+  margin: 0 0 clamp(1.25rem, 3svh, 2rem);
+  font-size: clamp(3.5rem, min(9.4vw, 17svh), 10rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
 }
 
-@keyframes seal-arrive {
-  from { opacity: 0; transform: rotate(-45deg) scale(0.8); }
-  to   { opacity: 1; transform: none; }
-}
-
-.hero-kicker {
-  margin: 0 0 clamp(0.75rem, 1.6vw, 1.4rem);
-  /* A shade lighter than the accent: at this size the token itself sits right on 4.5:1
-     against the darkest shadow, with no margin for the flicker. */
-  color: var(--gold-light);
-  font-family: var(--font-display);
-  font-size: clamp(0.72rem, 1vw, 0.85rem);
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-}
-
-.hero-content h1 {
-  max-width: 14ch;
-  margin: 0 0 clamp(1rem, 2vw, 1.6rem);
-  color: var(--ink-strong);
-  font-size: clamp(2.7rem, min(7.6vw, 9.5svh), 5.8rem);
-  line-height: 1.02;
-  letter-spacing: 0.015em;
-  text-wrap: balance;
-}
-
-.hero-lede {
-  max-width: 30ch;
-  margin: 0 0 clamp(1.5rem, 3vw, 2.4rem);
-  color: var(--ink-soft);
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+/* The registers as a sentence: how much there is, and each figure is the way to it. */
+.hero-registers {
+  max-width: 25em;
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: clamp(1.25rem, 1.75vw, 1.625rem);
   line-height: 1.5;
 }
 
-/* Arrival: title, lede and index rise in one after another. */
-.hero-kicker,
-.hero-content h1,
-.hero-lede,
-.hero-index li,
-.hero-latest {
-  animation: rise-in 1.2s var(--ease-out) both;
+.hero-registers a {
+  color: var(--color-ink);
+  text-decoration: underline var(--color-accent) 1px;
+  text-underline-offset: 0.25em;
 }
 
-.hero-kicker { animation-delay: 150ms; }
-.hero-content h1 { animation-delay: 280ms; }
-.hero-lede { animation-delay: 420ms; }
-.hero-index li:nth-child(1) { animation-delay: 540ms; }
-.hero-index li:nth-child(2) { animation-delay: 610ms; }
-.hero-index li:nth-child(3) { animation-delay: 680ms; }
-.hero-index li:nth-child(4) { animation-delay: 750ms; }
-.hero-index li:nth-child(5) { animation-delay: 820ms; }
-.hero-latest { animation-delay: 950ms; }
+.hero-registers a:hover,
+.hero-registers a:focus-visible { color: var(--color-mark); }
 
-/* The index: a hand-ruled table of contents, not a row of buttons. */
-.hero-index ul {
-  list-style: none;
-  display: grid;
-  max-width: 22rem;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line-gold);
-}
-
-.hero-index a {
+.hero-search {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: clamp(0.6rem, 1.2vw, 0.85rem) 0;
-  border-bottom: 1px solid var(--line-gold);
-  color: #f0e6d2;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(100%, 31rem);
+  padding: 0.5rem 0 0.75rem;
+  border: 0;
+  border-bottom: 2px solid var(--color-accent);
+  background: none;
+  color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.9vw, 1.45rem);
-  line-height: 1.15;
-  text-decoration: none;
-  transition: color 200ms ease, padding-left 260ms var(--ease-out);
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  letter-spacing: var(--display-tracking);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 200ms ease;
 }
 
-.hero-index a::after {
-  color: var(--gold);
-  content: "\203A";
-  opacity: 0;
-  transform: translateX(-0.4rem);
-  transition: opacity 200ms ease, transform 260ms var(--ease-out);
-}
+.hero-search[hidden] { display: none; }
+.hero-search svg { flex: none; color: var(--color-accent); }
+.hero-search:hover { border-color: var(--color-ink); }
 
-.hero-index a:hover,
-.hero-index a:focus-visible {
-  padding-left: 0.7rem;
-  color: #fff6e4;
-}
-
-.hero-index a:hover::after,
-.hero-index a:focus-visible::after {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* "What happened last time?" — the most asked question at the table, one tap away.
-   Desktop: a card in the lower right of the hall; phones: its own row under the index. */
+/* "What happened last time?", the most asked question at the table. */
 .hero-latest {
-  position: absolute;
-  right: var(--gutter);
-  bottom: clamp(4.5rem, 10svh, 6.5rem);
-  display: grid;
-  gap: 0.2rem;
-  width: min(20rem, 100% - 2 * var(--gutter));
-  padding: 0.85rem 1rem 0.9rem;
-  border: 1px solid var(--line-gold);
-  border-left: 2px solid var(--gold);
-  background: rgba(14, 10, 7, 0.55);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: #f0e6d2;
+  max-width: 28rem;
+  color: var(--color-ink);
   text-decoration: none;
-  transition: background-color 200ms ease, border-color 200ms ease;
-}
-
-.hero-latest:hover,
-.hero-latest:focus-visible {
-  background: rgba(30, 21, 13, 0.75);
-  border-color: rgba(229, 163, 77, 0.6);
-}
-
-.hero-latest-kicker {
-  color: var(--gold-light);
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
 }
 
 .hero-latest-title {
+  display: block;
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: clamp(1.9rem, 3.1vw, 2.9rem);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.15;
+  text-decoration: underline var(--color-accent) 1px;
+  text-underline-offset: 0.18em;
 }
 
-.hero-latest-action {
-  color: var(--ink-soft);
-  font-size: 0.92rem;
+.hero-latest-line { display: block; }
+
+.hero-latest:hover,
+.hero-latest:focus-visible { color: var(--color-mark); }
+
+/* --- The chronicle: a page of the book ---------------------------------------------------- */
+
+.chronicle {
+  background-image:
+    radial-gradient(ellipse 75% 34rem at 82% 0, rgba(255, 240, 205, 0.6), rgba(255, 240, 205, 0)),
+    linear-gradient(90deg, rgba(74, 42, 14, 0.3) 0, rgba(74, 42, 14, 0) 14%, rgba(74, 42, 14, 0) 88%, rgba(74, 42, 14, 0.24) 100%),
+    linear-gradient(180deg, rgba(74, 42, 14, 0) 60%, rgba(74, 42, 14, 0.3) 100%),
+    var(--paper);
 }
 
-.hero-scroll {
+.chronicle-page {
+  width: min(100% - 2 * var(--gutter), var(--column));
+  margin-inline: auto;
+  padding: clamp(4rem, 9vw, 8.5rem) 0 clamp(4rem, 8vw, 7.5rem);
+}
+
+.chronicle h2 {
+  margin: 0;
+  font-size: var(--display-1);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+
+.chronicle-lede {
+  margin: 1.5rem 0 clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(1.25rem, 1.75vw, 1.625rem);
+}
+
+.chronicle a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+/* Two facing pages, read down the left and on down the right. */
+.chronicle-contents {
+  list-style: none;
+  columns: 2;
+  column-gap: clamp(3rem, 7vw, 7rem);
+  column-rule: 1px solid var(--color-border);
+  margin: 0;
+  padding: 0;
+}
+
+.chronicle-contents li {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(3.25rem, 5vw, 4.75rem) minmax(0, 1fr);
+  align-items: baseline;
+  padding-bottom: clamp(1.5rem, 2.4vw, 2.25rem);
+  break-inside: avoid;
+}
+
+/* Numerals in rubric red, as printers set them. They are the session numbers players use. */
+.chronicle-number {
+  grid-row: span 2;
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* The ribbon lies where the story stands. */
+.chronicle-contents .is-latest::before {
   position: absolute;
-  right: var(--gutter);
-  bottom: clamp(1.1rem, 3vw, 2.2rem);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--ink-soft);
-  font-family: var(--font-display);
-  font-size: var(--font-size-sm);
-  letter-spacing: 0.16em;
+  top: -0.4rem;
+  right: 0;
+  width: 1.5rem;
+  height: 3.75rem;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  content: "";
+}
+
+.is-latest h3 { padding-right: 3rem; }
+
+.chronicle-contents h3 {
+  margin: 0;
+  font-size: var(--display-3);
+  line-height: 1.12;
+}
+
+.chronicle-contents h3 a { text-decoration-color: transparent; }
+
+.chronicle-contents h3 a:hover,
+.chronicle-contents h3 a:focus-visible {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+.chronicle-contents p {
+  grid-column: 2;
+  margin: 0.4rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 1.1875rem;
+  line-height: 1.42;
+}
+
+/* A campaign that has not begun: the next, still empty page. */
+.chronicle-next {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) auto;
+  align-content: center;
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--color-border);
+  justify-content: start;
   text-decoration: none;
-  text-transform: uppercase;
-  opacity: clamp(0, calc(1 - var(--p, 0) * 8), 1);
 }
 
-.hero-scroll:hover,
-.hero-scroll:focus-visible { color: var(--gold); }
-
-.hero-scroll-arrow { animation: beckon 2.6s ease-in-out infinite; }
-
-@keyframes beckon {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(0.3rem); }
+.chronicle-next img {
+  grid-row: span 2;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
-/* --- Second film: the map comes alive ---------------------------------------------------- */
-
-.film-finale {
-  align-self: center;
-  justify-self: center;
-  width: min(100% - 2 * var(--gutter), 40rem);
-  text-align: center;
+.chronicle-next-title {
+  align-self: end;
+  font-family: var(--font-display);
+  font-size: var(--display-2);
+  letter-spacing: var(--display-tracking);
+  line-height: 1;
 }
+
+.chronicle-next:hover .chronicle-next-title { color: var(--color-accent); }
+
+/* --- Faces: recognising someone is faster than remembering the name ------------------------ */
+
+.faces {
+  width: min(100% - 2 * var(--gutter), var(--column));
+  margin-inline: auto;
+  padding: clamp(4.5rem, 10vw, 9rem) 0;
+}
+
+.faces-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.faces h2 {
+  margin: 0;
+  font-size: var(--display-2);
+}
+
+.faces-head p { margin: 0; }
+
+.faces h3 {
+  margin: clamp(2rem, 4vw, 3rem) 0 1rem;
+  font-size: var(--display-3);
+}
+
+.faces a {
+  text-decoration: underline var(--color-accent) 1px;
+  text-underline-offset: 0.3em;
+}
+
+.faces-row--large { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
+.faces-row--small { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
+
+.faces-row--large img { aspect-ratio: 3 / 4; }
+
+.faces-row--large .face-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: var(--display-tracking);
+}
+
+.faces-unseen { margin: 1rem 0 0; color: var(--color-ink-muted); }
+
+/* --- Second film: the map becomes the land ------------------------------------------------- */
+
+.film-finale { max-width: min(100% - 2 * var(--gutter), 44rem); }
 
 .js-film .film-finale {
-  --fade: clamp(0, calc((var(--p, 0) - var(--a)) * 7), 1);
-  opacity: var(--fade);
-  transform: translate3d(0, calc((1 - var(--fade)) * 2rem), 0);
+  opacity: clamp(0, calc((var(--p, 0) - var(--a)) * 8), 1);
   visibility: hidden;
 }
 
 .js-film .is-finale .film-finale { visibility: visible; }
 
 .film-finale h2 {
-  margin: 0 0 0.4em;
-  color: var(--ink-strong);
-  font-size: clamp(3.4rem, 12vw, 9rem);
-  line-height: 0.95;
-  letter-spacing: 0.06em;
-  text-shadow: 0 0.3rem 3rem rgba(0, 0, 0, 0.7);
+  margin: 0 0 0 -0.04em;
+  font-size: clamp(6rem, 21vw, 20rem);
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+  text-shadow: 0 0 3rem rgba(8, 6, 4, 0.6); /* the bay glitters right behind the letters */
 }
 
-.film-finale-lede {
-  max-width: 32ch;
-  margin: 0 auto clamp(1.5rem, 3vw, 2.2rem);
-  color: #e6dac2;
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  text-shadow: 0 0.1rem 1.2rem rgba(0, 0, 0, 0.8);
+.film-finale p {
+  max-width: 27em;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.45;
 }
 
-.film-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
+.film-finale a {
+  text-decoration: underline var(--color-accent) 1px;
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
 }
 
-/* --- Shared landing pieces ---------------------------------------------------------------- */
+/* --- Atlas: the real map, its places pinned, the legend as a cartouche ---------------------- */
 
-.section-head {
-  max-width: 40rem;
-  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
-  text-align: center;
+.atlas {
+  position: relative;
+  background: #0d0a07;
 }
 
-.section-head h2 {
-  margin: 0 0 0.6rem;
-  color: var(--ink-strong);
-  font-size: clamp(2rem, 4.6vw, 3.5rem);
-  letter-spacing: 0.02em;
+.atlas-view {
+  height: min(66.6vw, 94svh);
+  overflow: hidden;
 }
 
-.section-head p:last-child {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+.atlas-map {
+  position: relative;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
 }
 
-/* --- Chapters ------------------------------------------------------------------------------ */
-
-.chapters {
-  width: min(100% - 2 * var(--gutter), 80rem);
-  margin: 0 auto;
-  padding: clamp(5rem, 12vw, 9rem) 0 clamp(4rem, 9vw, 7rem);
+.atlas-map > img {
+  width: 100%;
+  height: 100%;
 }
 
-.chapter-list {
+.atlas-view::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0d0a07 0, rgba(13, 10, 7, 0) 16%, rgba(13, 10, 7, 0) 84%, #0d0a07 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.atlas-legend {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: var(--gutter);
+  width: clamp(21rem, 29vw, 27rem);
+  padding: 1.75rem 1.75rem 1.5rem;
+  transform: translateY(-50%);
+  background-image: var(--paper);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.6);
+}
+
+.atlas-legend h2 {
+  margin: 0 0 0.75rem;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.atlas-legend ul {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  grid-auto-flow: column;
-  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  columns: 2;
+  column-gap: 1.25rem;
   margin: 0;
   padding: 0;
 }
 
-.chapter a {
+.atlas-legend li { break-inside: avoid; line-height: 1.25; }
+
+.atlas-legend a {
+  display: inline-block;
+  padding: 0.2rem 0;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.2em;
+}
+
+.atlas-legend a:hover,
+.atlas-legend a:focus-visible { color: var(--color-accent); text-decoration-color: currentColor; }
+
+.atlas-legend .atlas-world {
+  display: block;
+  margin-top: 1.25rem;
+  text-decoration-color: currentColor;
+}
+
+/* The world map with this region boxed, as an atlas shows where its plate belongs. */
+.atlas-locator {
   position: relative;
   display: block;
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border: 1px solid rgba(229, 163, 77, 0.2);
-  border-radius: 3px;
-  background: #120d09;
-  color: #f4ecdb;
-  text-decoration: none;
-  isolation: isolate;
-  transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), border-color 300ms ease;
+  margin-bottom: 0.6rem;
 }
 
-.chapter-media {
+.atlas-locator img { width: 100%; }
+
+.atlas-locator span {
   position: absolute;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
+  width: 19%;
+  height: 26%;
+  outline: 2px solid #f7f0e1;
+  outline-offset: 1px;
+  background: rgba(247, 240, 225, 0.12);
+  transform: translate(-50%, -50%);
 }
 
-.chapter-media img {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  filter: saturate(0.85) brightness(0.78);
-  transform: scale(1.12);
-  transition: filter 500ms ease;
-}
+.atlas--plain { padding: 0 var(--gutter); }
+.atlas--plain .atlas-legend { position: static; width: auto; max-width: var(--column); margin: 4rem auto; transform: none; }
 
-.chapter a::after {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(8, 6, 4, 0.35) 0%, rgba(8, 6, 4, 0) 30%, rgba(8, 6, 4, 0.2) 55%, rgba(8, 6, 4, 0.92) 100%);
-  content: "";
-}
+/* --- The forge: the one call to go and do something ----------------------------------------- */
 
-/* The inner ruled frame of an illuminated page, drawn in on hover. */
-.chapter a::before {
-  position: absolute;
-  inset: 0.55rem;
-  z-index: 1;
-  border: 1px solid rgba(229, 163, 77, 0);
-  content: "";
-  pointer-events: none;
-  transition: border-color 400ms ease, inset 500ms var(--ease-out);
-}
-
-.chapter a:hover,
-.chapter a:focus-visible {
-  border-color: rgba(229, 163, 77, 0.55);
-  box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.55), 0 0 2.5rem rgba(229, 163, 77, 0.12);
-  transform: translateY(-0.4rem);
-}
-
-.chapter a:hover::before,
-.chapter a:focus-visible::before {
-  inset: 0.7rem;
-  border-color: rgba(229, 163, 77, 0.5);
-}
-
-.chapter a:hover .chapter-media img,
-.chapter a:focus-visible .chapter-media img { filter: saturate(1) brightness(0.95); }
-
-.chapter-number {
-  position: absolute;
-  top: 1.1rem;
-  left: 1.2rem;
-  color: var(--gold-light);
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: 0.24em;
-}
-
-.chapter-text {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: grid;
-  gap: 0.35rem;
-  padding: 1.25rem 1.2rem 1.35rem;
-}
-
-.chapter-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.55vw, 1.45rem);
-  line-height: 1.1;
-}
-
-.chapter-line {
-  color: var(--ink-soft);
-  font-size: 0.98rem;
-  line-height: 1.35;
-}
-
-/* Phone and tablet: the chapters become a row you swipe through. */
-@media (max-width: 56rem) {
-  .chapter-list {
-    grid-template-columns: none;
-    grid-auto-columns: min(68%, 17rem);
-    margin-inline: calc(-1 * var(--gutter));
-    padding: 0 var(--gutter) 0.75rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-padding-inline: var(--gutter);
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .chapter-list::-webkit-scrollbar { display: none; }
-  .chapter { scroll-snap-align: start; }
-}
-
-/* --- Campaigns ----------------------------------------------------------------------------- */
-
-.site-main--landing .campaign-section {
-  width: min(100% - 2 * var(--gutter), 72rem);
-  margin: 0 auto;
-  padding: clamp(5rem, 12vw, 9rem) 0 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-}
-
-.site-main--landing .campaign-section-heading { max-width: none; }
-
-.site-main--landing .campaign-card {
-  aspect-ratio: 16 / 10;
-  border-color: rgba(229, 163, 77, 0.22);
-}
-
-.site-main--landing .campaign-card-cover img { transition: transform 900ms var(--ease-out); }
-
-.site-main--landing .campaign-card:hover img,
-.site-main--landing .campaign-card:focus-visible img { transform: scale(1.05); }
-
-/* --- Charakterschmiede invite -------------------------------------------------------------
-   The landing's one outbound call to action, now a full-width band lit by the forge. */
-
-.forge-invite {
+.forge {
   position: relative;
   display: grid;
   align-items: center;
-  min-height: clamp(30rem, 82svh, 46rem);
-  margin: clamp(5rem, 12vw, 9rem) 0 0;
+  min-height: min(56rem, 92svh);
   overflow: hidden;
+  background: var(--color-bg);
   isolation: isolate;
 }
 
-.forge-invite-media {
+.forge-media {
   position: absolute;
   inset: 0;
-  z-index: -3;
-  overflow: hidden;
+  z-index: -1;
 }
 
-.forge-invite-plate {
-  position: absolute;
-  inset: 0;
-  transform: scale(1.12);
-}
-
-.forge-invite-plate img,
-.forge-invite-plate video {
+.forge-media img,
+.forge-media video,
+.skyline video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: 72% center;
 }
 
-.forge-invite::before {
+.forge-media :is(img, video) { object-position: 72% center; }
+
+.forge-media::after {
   position: absolute;
   inset: 0;
-  z-index: -2;
   background:
-    linear-gradient(90deg, rgba(10, 7, 5, 0.94) 0%, rgba(10, 7, 5, 0.7) 40%, rgba(10, 7, 5, 0.15) 75%),
-    linear-gradient(180deg, #0d0a07 0%, rgba(13, 10, 7, 0) 18%, rgba(13, 10, 7, 0) 80%, #0d0a07 100%);
+    linear-gradient(90deg, rgba(10, 7, 5, 0.94) 0%, rgba(10, 7, 5, 0.82) 34%, rgba(10, 7, 5, 0) 66%),
+    linear-gradient(180deg, #0d0a07 0%, rgba(13, 10, 7, 0) 20%, rgba(13, 10, 7, 0) 78%, #0d0a07 100%);
   content: "";
 }
 
-/* Embers rising from the forge. */
-.forge-invite-embers {
-  position: absolute;
-  inset: 0 0 -30%;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 62% 80%, rgba(255, 170, 80, 0.9), transparent 60%),
-    radial-gradient(1.5px 1.5px at 70% 60%, rgba(255, 190, 110, 0.8), transparent 60%),
-    radial-gradient(2px 2px at 78% 88%, rgba(255, 150, 60, 0.85), transparent 60%),
-    radial-gradient(1px 1px at 66% 40%, rgba(255, 200, 120, 0.7), transparent 60%),
-    radial-gradient(1.5px 1.5px at 84% 52%, rgba(255, 160, 70, 0.7), transparent 60%),
-    radial-gradient(1px 1px at 74% 24%, rgba(255, 200, 120, 0.5), transparent 60%);
-  animation: embers-rise 9s linear infinite;
-}
-
-@keyframes embers-rise {
-  from { transform: translate3d(0, 0, 0); opacity: 1; }
-  to   { transform: translate3d(2%, -30%, 0); opacity: 0.35; }
-}
-
-.forge-invite-body {
-  width: min(100% - 2 * var(--gutter), 72rem);
+.forge-body {
+  width: min(100% - 2 * var(--gutter), var(--column));
   margin-inline: auto;
 }
 
-.forge-invite-body > * { max-width: 32rem; }
-
-.forge-invite-kicker {
-  margin: 0 0 0.9rem;
-  color: var(--gold-light);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
+.forge-body h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.6rem, 7vw, 7rem);
+  line-height: 0.95;
 }
 
-.forge-invite-body h2 {
-  margin: 0 0 1rem;
-  color: var(--ink-strong);
-  font-size: clamp(2.1rem, 5vw, 3.6rem);
-  line-height: 1.05;
-}
-
-.forge-invite-body p {
-  margin: 0 0 1.8rem;
-  color: #ddd0b6;
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+.forge-body p {
+  max-width: 29em;
+  margin: 0 0 2rem;
+  font-size: var(--font-size-md);
 }
 
 /* --- Closing skyline over the footer ------------------------------------------------------- */
 
-.landing-skyline {
-  margin-top: clamp(3rem, 8vw, 6rem);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 80%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 80%, transparent 100%);
+.skyline {
+  position: relative;
+  height: clamp(13rem, 34vw, 34rem);
+  background: var(--color-bg);
 }
 
-.landing-skyline { position: relative; }
-
-.landing-skyline video {
+.skyline::after {
   position: absolute;
   inset: 0;
+  background: linear-gradient(180deg, #0d0a07 0%, rgba(13, 10, 7, 0) 30%, rgba(13, 10, 7, 0) 72%, #0d0a07 100%);
+  content: "";
+}
+
+.skyline img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 60%;
 }
 
-.landing-skyline img {
-  width: 100%;
-  max-width: none;
-  height: clamp(12rem, 34vw, 30rem);
-  object-fit: cover;
-  object-position: center 60%;
+.skyline :is(img, video) { object-position: center 60%; }
+
+/* Loops outside the films fade in over their still once they really run. */
+.forge-media video,
+.skyline video {
+  opacity: 0;
+  transition: opacity 1.2s ease;
 }
 
-.page-landing .site-footer {
-  margin-top: 0;
-  border-top: 0;
-}
+.forge-media video.is-playing,
+.skyline video.is-playing { opacity: 1; }
 
 /* --- Narrow screens -------------------------------------------------------------------------- */
 
-@media (max-height: 52rem) and (min-width: 46.01rem) {
-  .hero-seal { display: none; }
+@media (max-width: 70rem) {
+  .faces-row--large { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .faces-row--small { grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); }
+}
+
+/* Too narrow for map and legend side by side: the legend would cover the pins. */
+@media (max-width: 78rem) {
+  .atlas-view { position: relative; }
+  /* Never so small that the painted names blur: on tablets the edges give way, not the towns. */
+  .atlas-map { width: max(100%, 67rem); margin-left: min(0px, 50vw - 29.5rem); }
+
+  .atlas-legend {
+    position: static;
+    width: auto;
+    padding: 2.5rem var(--gutter);
+    transform: none;
+    box-shadow: none;
+  }
+
+  .atlas-legend ul { columns: 4 8.5rem; }
+  .atlas-locator { max-width: 32rem; }
+  .chronicle-contents .is-latest::before { width: 1.1rem; height: 2.4rem; }
+
+  /* The text runs almost to the edge here, so the edge darkens only beside it. */
+  .chronicle {
+    background-image:
+      linear-gradient(90deg, rgba(74, 42, 14, 0.3) 0, rgba(74, 42, 14, 0) var(--gutter), rgba(74, 42, 14, 0) calc(100% - var(--gutter)), rgba(74, 42, 14, 0.24) 100%),
+      linear-gradient(180deg, rgba(74, 42, 14, 0) 85%, rgba(74, 42, 14, 0.3) 100%),
+      var(--paper);
+  }
+}
+
+@media (max-width: 60rem) {
+  /* The forge stands above its text instead of under it. */
+  .forge { min-height: 0; padding-bottom: 3rem; }
+  .forge-media { position: relative; height: min(88vw, 60svh); }
+  .forge-media::after { background: linear-gradient(180deg, #0d0a07 0%, rgba(13, 10, 7, 0) 25%, rgba(13, 10, 7, 0) 60%, #0d0a07 100%); }
+  .forge-body h2 { font-size: clamp(2.3rem, 11.6vw, 6.5rem); margin-top: -0.6em; }
+}
+
+/* Portrait screens get the portrait films: words at the top and the bottom, light between. */
+@media (max-aspect-ratio: 4/5) {
+  .film-veil { background: linear-gradient(180deg, rgba(8, 6, 4, 0.6) 0%, rgba(8, 6, 4, 0) 18%, rgba(8, 6, 4, 0) 46%, rgba(8, 6, 4, 0.82) 74%, var(--color-bg) 100%); }
+  .film--archiv .film-veil::before { background: linear-gradient(180deg, rgba(8, 6, 4, 0.86) 0%, rgba(8, 6, 4, 0.76) 38%, rgba(8, 6, 4, 0) 52%); }
 }
 
 @media (max-width: 46rem) {
-  .film--archiv .film-stage { grid-template-rows: minmax(0, 1fr) auto; }
+  .hero-head { top: 5.25rem; }
+  .hero-head h1 { font-size: clamp(3rem, 16.4vw, 5rem); margin-bottom: 1rem; }
+  .hero-registers { line-height: 1.55; }
 
-  .hero-content {
-    align-self: end;
-    padding-top: 4rem;
-    padding-bottom: 1rem;
+  .hero-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+    bottom: 1.75rem;
   }
 
-  .hero-latest {
-    position: static;
-    justify-self: center;
-    width: calc(100% - 2 * var(--gutter));
-    margin-bottom: clamp(1.5rem, 6vw, 2.5rem);
+  .chronicle-contents { columns: 1; }
+
+  .chronicle-next { grid-template-columns: 1fr; }
+  .chronicle-next img { grid-row: auto; margin-bottom: 1rem; }
+
+  /* The company becomes a row to swipe, running off the edge so it shows there is more. */
+  /* Shelves to push sideways, so the map comes within one more screen. */
+  .faces-row--large,
+  .faces-row--small {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 42vw;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
   }
 
-  .film--archiv .film-veil {
-    background: linear-gradient(180deg, rgba(8, 6, 4, 0.7) 0%, rgba(8, 6, 4, 0.2) 26%, rgba(8, 6, 4, calc(0.88 - var(--p, 0) * 0.6)) 58%, rgba(8, 6, 4, calc(0.97 - var(--p, 0) * 0.3)) 100%);
-  }
+  .faces-row .face { scroll-snap-align: start; }
+  .faces-row--small { grid-template-rows: repeat(2, auto); grid-auto-columns: 27vw; }
 
-  .hero-seal { display: none; }
-
-  .hero-content h1,
-  .hero-lede,
-  .hero-index ul,
-  .hero-latest { max-width: 100%; }
-
-  .hero-index a { padding-block: 0.7rem; }
-
-  .hero-scroll { display: none; }
-
-  /* The portrait map is bright all over: more shadow behind the centred lines. */
-  .film-veil--even {
-    background:
-      radial-gradient(ellipse 90% 50% at 50% 50%, rgba(8, 6, 4, calc(0.42 + var(--p, 0) * 0.25)), rgba(8, 6, 4, calc(0.5 + var(--p, 0) * 0.2))),
-      linear-gradient(180deg, #0b0806 0%, rgba(8, 6, 4, 0) 14%, rgba(8, 6, 4, 0) 84%, #0d0a07 100%);
-  }
-
-  .film-beat::before { inset: 22% -10%; background: radial-gradient(ellipse closest-side, rgba(8, 6, 4, 0.8), rgba(8, 6, 4, 0)); }
-
-  .forge-invite-body h2 {
-    font-size: clamp(1.8rem, 8.4vw, 2.6rem);
-    hyphens: auto;
-    overflow-wrap: break-word;
-  }
+  /* A phone sees the middle of the map, cropped to where all the pins are. */
+  .atlas-view { height: 122vw; }
+  .atlas-map { width: 225vw; margin-left: -51vw; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .film-motes,
-  .forge-invite-embers,
-  .hero-scroll-arrow,
-  .hero-seal,
-  .hero-kicker,
-  .hero-content h1,
-  .hero-lede,
-  .hero-index li,
-  .hero-latest { animation: none; }
-
-  .hero-index a,
-  .hero-index a::after,
-  .chapter a,
-  .chapter a::before,
-  .button { transition: none; }
-
-  .chapter a:hover,
-  .chapter a:focus-visible,
-  .button:hover,
-  .button:focus-visible { transform: none; }
-}
-
-.site-main--landing .campaign-card-loop { transition: opacity 1.2s ease, transform 900ms var(--ease-out); }
-.site-main--landing .campaign-card:hover .campaign-card-loop,
-.site-main--landing .campaign-card:focus-visible .campaign-card-loop { transform: scale(1.05); }

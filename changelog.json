@@ -1,35 +1,4 @@
 {
-  "additions": [
-    {
-      "campaign": null,
-      "slug": "artefakte/armband-des-letzten-widerstands",
-      "title": "Armband des letzten Widerstands",
-      "type": "artifact"
-    },
-    {
-      "campaign": null,
-      "slug": "artefakte/sonnengrossschwert",
-      "title": "Sonnengroßschwert",
-      "type": "artifact"
-    },
-    {
-      "campaign": "krystal-saga",
-      "slug": "kampagnen/krystal-saga/sessions/session-12",
-      "title": "Session 12",
-      "type": "session"
-    },
-    {
-      "campaign": "krystal-saga",
-      "slug": "kampagnen/krystal-saga/spieler/lorena",
-      "title": "Lorena",
-      "type": "player"
-    },
-    {
-      "campaign": null,
-      "slug": "personen/gruk",
-      "title": "Gruk",
-      "type": "npc"
-    }
-  ],
-  "baseline_session": "kampagnen/krystal-saga/sessions/session-11"
+  "additions": [],
+  "baseline_session": "kampagnen/krystal-saga/sessions/session-12"
 }
