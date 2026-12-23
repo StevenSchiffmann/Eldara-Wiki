@@ -149,6 +149,23 @@ body:not(.is-scrolled) .site-header {
 .header-search[hidden],
 .header-tool[hidden] { display: none; }
 
+/* The players' way in: a word where there is room, the figure alone where there is not. */
+.header-runde {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 2.75rem;
+  margin-right: 0.35rem;
+  font-size: 1.1875rem;
+  text-decoration: none;
+}
+
+@media (max-width: 87rem) {
+  .header-runde-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}
+
 /* Light shows the moon (switch to dark), dark shows the sun. */
 .header-tool--theme .icon-sun,
 [data-theme="light"] .header-tool--theme .icon-moon { display: none; }
@@ -236,6 +253,13 @@ body:not(.is-scrolled) .site-header {
   .header-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .brand { gap: 0.6rem; }
   .brand-mark { width: 2.4rem; height: 2.4rem; }
+}
+
+/* Four tools beside the name: the narrowest phones have no room to spare between them. */
+@media (max-width: 24rem) {
+  .header-bar { column-gap: 0.5rem; }
+  .header-tools { gap: 0; }
+  .header-runde { margin-right: 0; }
 }
 
 .breadcrumbs {
